@@ -1,0 +1,22 @@
+{
+  "name": "海拉鲁互动地图 · 塞尔达传说：旷野之息",
+  "short_name": "海拉鲁地图",
+  "description": "旷野之息全神庙 / 塔 / 神兽 / 回忆 / 呀哈哈互动地图，支持进度追踪与 B 站攻略视频直达。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "botw-hyrule-map",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#05090e",
+  "theme_color": "#05090e",
+  "categories": ["games", "utilities", "reference"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

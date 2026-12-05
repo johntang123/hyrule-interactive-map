@@ -1,0 +1,22 @@
+# 构建中间产物
+*.zip
+*.apk
+*.apk.idsig
+*.keystore
+out/
+node_modules/
+_sdk/
+jdk*/
+bt/
+plat/
+
+# 受版权保护的素材，不随公开仓库分发
+data/basemap.jpg
+data/icons/
+data/totk-*.jpg
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
