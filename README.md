@@ -159,6 +159,8 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 1. **Origin 必须是发布域名**：WebView 的 origin 设为应用发布域，`shouldInterceptRequest` 把页面资源映射到 `assets/www/`，仅 `.cloud/` 前缀放行给真实网络。这样既满足服务端 Origin 校验，`crypto.subtle` 也因 https 而可用。
 2. **`window.open` 在 WebView 中无效**：注入替换为 JS 桥，交给系统浏览器或哔哩哔哩客户端。
 3. **登录页必须留在 WebView 内**：`www.workbuddy.cn` 不能踢到系统浏览器，否则回跳拿不到会话。
+4. **返回键不退历史**：`onBackPressed` 只调用页面暴露的 `window.__shellBack()`——先关闭详情卡、图鉴、云面板、设置等界面层；无界面层可关时才是「再按一次退出」。不调用 `goBack()`，并在每次 `onPageFinished` 执行 `clearHistory()`，避免回退把页面带回旧状态（分享链接、登录页）而污染存档。
+5. **安全退出**：设置页「应用 → 安全退出」调用 `NativeBridge.exitApp()`，退出前先执行 `window.__flushSave()` 跳过 200ms 防抖直接落盘。
 
 `sw.js` 在 APK 内被拦截返回 404——资源随包分发，Service Worker 只会让升级后仍显示旧缓存。
 

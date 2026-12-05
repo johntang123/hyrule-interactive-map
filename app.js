@@ -1306,6 +1306,16 @@
     });
 
     $("btnSetting").addEventListener("click", () => $("settings").classList.add("open"));
+
+    /* 仅安卓壳内提供安全退出：先落盘，再关闭 Activity */
+    if ($("btnExit") && typeof window.NativeBridge !== "undefined") {
+      $("secExit").style.display = "";
+      $("btnExit").addEventListener("click", () => {
+        window.__flushSave();
+        try { window.NativeBridge.exitApp(); }
+        catch (e) { toast("当前环境不支持退出"); }
+      });
+    }
     $("btnCloseSetting").addEventListener("click", () => $("settings").classList.remove("open"));
 
     $("segVideo").addEventListener("click", (e) => {
@@ -1400,6 +1410,29 @@
 
   /* ---------------- 供云同步调用 ---------------- */
   window.__toast = toast;
+
+  /* 安卓壳的系统返回键：优先关闭已打开的界面层，全部关闭后由壳决定是否退出。
+     不再依赖 WebView 历史回退——回退会把页面退回旧状态，造成存档污染。 */
+  window.__shellBack = function () {
+    try {
+      const overlays = ["sheet", "drawer", "cloudPanel", "ratePanel", "settings"];
+      for (let i = 0; i < overlays.length; i++) {
+        const el = $(overlays[i]);
+        if (el && el.classList.contains("open")) {
+          if (overlays[i] === "sheet") closeSheet();
+          else el.classList.remove("open");
+          return true;
+        }
+      }
+      return false;
+    } catch (e) { return false; }
+  };
+
+  /* 退出前立即落盘，跳过 200ms 防抖，避免进程被杀丢最后一次勾选 */
+  window.__flushSave = function () {
+    clearTimeout(saveTimer);
+    try { localStorage.setItem(SKEY, JSON.stringify(store)); } catch (e) { /* 忽略 */ }
+  };
   window.MAP = {
     snapshot: function () {
       return { done: store.done, names: store.names, links: store.links };

@@ -17,6 +17,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.ValueCallback;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
@@ -168,6 +169,10 @@ public class MainActivity extends Activity {
 
         @Override
         public void onPageFinished(WebView view, String url) {
+            /* 本站页面不保留历史：任何回退都可能把状态带回旧时刻 */
+            if (url != null && url.startsWith(HOST)) {
+                view.clearHistory();
+            }
             /* 替换 window.open：WebView 无多窗口，改为交给系统浏览器 / 哔哩哔哩客户端 */
             view.evaluateJavascript(
                     "(function(){try{window.open=function(u){try{NativeBridge.open(String(u));}catch(e){}return null;};" +
@@ -201,22 +206,50 @@ public class MainActivity extends Activity {
         public void open(String url) {
             openUrl(url);
         }
+
+        /* 应用内「安全退出」：页面已先行落盘，这里只负责结束 Activity */
+        @JavascriptInterface
+        public void exitApp() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    finishAndRemoveTask();
+                }
+            });
+        }
     }
 
     @Override
     public void onBackPressed() {
-        /* 登录/授权页在 WebView 内打开，先回退历史，否则用户会卡在外部页面 */
-        if (web != null && web.canGoBack()) {
-            web.goBack();
+        if (web == null) {
+            finish();
             return;
         }
+        /* 先让页面关闭详情卡 / 抽屉等界面层；不调用 goBack——
+           回退历史会把页面退回旧状态（例如分享链接、登录页），进而造成存档污染。 */
+        web.evaluateJavascript(
+                "(function(){try{return window.__shellBack?window.__shellBack():false}catch(e){return false}})()",
+                new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String value) {
+                        if (value != null && value.contains("true")) return;
+                        confirmExit();
+                    }
+                });
+    }
+
+    /* 双击退出：底部提示一次，2 秒内再按才真的结束 */
+    private void confirmExit() {
         long now = SystemClock.uptimeMillis();
         if (now - lastBack < 2000) {
-            super.onBackPressed();
+            if (web != null) {
+                web.evaluateJavascript("try{window.__flushSave&&window.__flushSave()}catch(e){}", null);
+            }
+            finishAndRemoveTask();
             return;
         }
         lastBack = now;
-        android.widget.Toast.makeText(this, "再按一次退出", android.widget.Toast.LENGTH_SHORT).show();
+        android.widget.Toast.makeText(this, "再按一次退出应用", android.widget.Toast.LENGTH_SHORT).show();
     }
 
     @Override

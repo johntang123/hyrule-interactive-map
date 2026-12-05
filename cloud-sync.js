@@ -224,7 +224,7 @@
       '<div class="item"><div class="it"><div class="in">自动同步</div>' +
       '<div class="is">勾选变化后约 3 秒上传；重新打开时先比对云端，不一致会让你选择</div></div></div>' +
       '<div class="acts" style="margin-top:10px">' +
-      '<button class="btn btn-primary" onclick="__cloudPush()">立即上传</button>' +
+      '<button class="btn btn-primary" onclick="__cloudPush()">立即上传本机</button>' +
       '<button class="btn btn-ghost" onclick="__cloudPull()">从云端恢复</button>' +
       "</div>" +
       '<div class="acts" style="margin-top:8px">' +
@@ -364,7 +364,7 @@
     if (!b) return;
     await applyRemote(b.data || {});
     toast("已恢复该备份，尚未上传");
-    render("已恢复「" + b.kind + "」（" + fmtTime(b.at) + "）。如需同步到云端，点「立即上传」。");
+    render("已恢复「" + b.kind + "」（" + fmtTime(b.at) + "）。如需同步到云端，点「立即上传本机」。");
   };
 
   window.__cloudUseRemote = async function () {
