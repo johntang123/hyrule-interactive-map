@@ -23,8 +23,14 @@ import android.widget.FrameLayout;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MainActivity extends Activity {
 
@@ -188,8 +194,140 @@ public class MainActivity extends Activity {
         if (url.startsWith(HOST)) return false;
         /* WorkBuddy 登录/授权页必须留在 WebView 内，否则回跳会落到系统浏览器，会话拿不到 */
         if (url.contains("//" + AUTH_HOST)) return false;
-        openUrl(url);
+        if (url.startsWith("bilibili://")) { openBiliOrWeb(url); return true; }
+        openSmart(url);
         return true;
+    }
+
+    /* ---------------- 哔哩哔哩深链 ---------------- */
+
+    private static final String BILI_PKG = "tv.danmaku.bili";      /* 哔哩哔哩主客户端 */
+    private static final String BILI_HD  = "tv.danmaku.bilibilihd"; /* 哔哩哔哩 HD */
+    private static final Pattern RE_BV  = Pattern.compile("(?i)(BV[0-9A-Za-z]{10})");
+    private static final Pattern RE_AV  = Pattern.compile("(?i)(?:/video/|^av|bilibili://video/)(?:av)?(\\d{3,})");
+
+    private static boolean isBili(String url) {
+        if (url == null) return false;
+        String u = url.toLowerCase();
+        return u.startsWith("bilibili://")
+                || u.contains("bilibili.com")
+                || u.contains("b23.tv");
+    }
+
+    /* 从链接里取视频号：BV 优先，其次 av 号 */
+    private static String videoId(String url) {
+        if (url == null) return null;
+        Matcher m = RE_BV.matcher(url);
+        if (m.find()) return m.group(1);
+        Matcher a = RE_AV.matcher(url);
+        if (a.find()) return "av" + a.group(1);
+        return null;
+    }
+
+    private static String queryParam(String url, String key) {
+        try {
+            Uri u = Uri.parse(url);
+            String v = u.getQueryParameter(key);
+            if (v != null && v.length() > 0) return v;
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    private Intent intentFor(String data, String pkg) {
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(data));
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (pkg != null) i.setPackage(pkg);
+        return i;
+    }
+
+    /* 依次尝试候选 Intent，第一个能解析的就启动；全部失败回退系统浏览器 */
+    private void tryIntents(List<Intent> list, String fallback) {
+        for (Intent i : list) {
+            /* 直接 startActivity + 捕获异常：Android 11+ 的包可见性会让 resolveActivity 误报 null */
+            try {
+                startActivity(i);
+                return;
+            } catch (android.content.ActivityNotFoundException e) {
+                /* 该候选无人受理，试下一个 */
+            } catch (Exception ignored) {
+            }
+        }
+        openUrl(fallback);
+    }
+
+    private void openSmart(String url) {
+        if (url == null) return;
+        if (!isBili(url)) { openUrl(url); return; }
+        openBiliOrWeb(url);
+    }
+
+    private void openBiliOrWeb(final String url) {
+        if (url == null) return;
+        /* b23.tv 短链需要先解析出真实地址，放到子线程，避免阻塞 UI */
+        if (url.toLowerCase().contains("b23.tv")) {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    final String real = resolveRedirect(url);
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() { launchBili(real, url); }
+                    });
+                }
+            }).start();
+            return;
+        }
+        launchBili(url, url);
+    }
+
+    private void launchBili(String target, String fallback) {
+        String vid = videoId(target);
+        String kw = queryParam(target, "keyword");
+        List<Intent> cands = new ArrayList<Intent>();
+
+        if (vid != null) {
+            /* 官方深链：bilibili://video/{BV 或 av}，社区与官方小程序文档一致用法 */
+            String deep = "bilibili://video/" + vid;
+            cands.add(intentFor(deep, BILI_PKG));
+            cands.add(intentFor(deep, BILI_HD));
+            cands.add(intentFor(deep, null));
+        } else if (kw != null) {
+            String deep = "bilibili://search?keyword=" + Uri.encode(kw);
+            cands.add(intentFor(deep, BILI_PKG));
+            cands.add(intentFor(deep, BILI_HD));
+            cands.add(intentFor(deep, null));
+        }
+
+        if (target.startsWith("http")) {
+            /* 指定包名的 https 交给 App 处理，可避免落到系统浏览器 */
+            cands.add(intentFor(target, BILI_PKG));
+            cands.add(intentFor(target, BILI_HD));
+            cands.add(intentFor(target, null));
+        } else {
+            cands.add(intentFor("https://www.bilibili.com", null));
+        }
+
+        tryIntents(cands, fallback.startsWith("http") ? fallback : "https://www.bilibili.com");
+    }
+
+    /* 跟随重定向取最终地址，超时 3 秒；失败则原样返回 */
+    private String resolveRedirect(String url) {
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL(url).openConnection();
+            c.setInstanceFollowRedirects(true);
+            c.setConnectTimeout(3000);
+            c.setReadTimeout(3000);
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
+            c.getResponseCode();
+            String u = c.getURL().toString();
+            return (u == null || u.length() == 0) ? url : u;
+        } catch (Exception e) {
+            return url;
+        } finally {
+            if (c != null) c.disconnect();
+        }
     }
 
     private void openUrl(String url) {
@@ -204,7 +342,13 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface
         public void open(String url) {
-            openUrl(url);
+            openSmart(url);
+        }
+
+        /* 页面显式声明「这是 B 站内容」：优先走 App 深链，失败再回退浏览器 */
+        @JavascriptInterface
+        public void openVideo(String url) {
+            openBiliOrWeb(url == null ? "" : url);
         }
 
         /* 应用内「安全退出」：页面已先行落盘，这里只负责结束 Activity */

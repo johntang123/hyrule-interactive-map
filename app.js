@@ -863,10 +863,22 @@
 
   function openBili(m) {
     const custom = store.links[m.id];
-    if (custom) { window.open(custom, "_blank"); return; }
+    const bridge = window.NativeBridge;
+
+    /* 安卓壳：交给原生决定 —— 已装 B 站则拉起 App 视频页，未装才回退浏览器 */
+    if (custom) {
+      if (bridge && bridge.openVideo) bridge.openVideo(custom);
+      else window.open(custom, "_blank");
+      return;
+    }
+
     const kw = encodeURIComponent(buildKw(m));
     if (store.set.videoMode !== "app") {
       window.open("https://search.bilibili.com/all?keyword=" + kw, "_blank");
+      return;
+    }
+    if (bridge && bridge.openVideo) {
+      bridge.openVideo("https://search.bilibili.com/all?keyword=" + kw);
       return;
     }
     let left = false;

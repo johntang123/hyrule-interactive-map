@@ -8,6 +8,21 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Android 11 起需显式声明可见性，否则 resolveActivity 恒为 null -->
+    <queries>
+        <package android:name="tv.danmaku.bili" />
+        <package android:name="tv.danmaku.bilibilihd" />
+        <package android:name="com.bilibili.app.in" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="bilibili" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
     <supports-screens
         android:largeScreens="true"
         android:normalScreens="true"

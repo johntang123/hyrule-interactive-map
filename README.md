@@ -161,6 +161,10 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 3. **登录页必须留在 WebView 内**：`www.workbuddy.cn` 不能踢到系统浏览器，否则回跳拿不到会话。
 4. **返回键不退历史**：`onBackPressed` 只调用页面暴露的 `window.__shellBack()`——先关闭详情卡、图鉴、云面板、设置等界面层；无界面层可关时才是「再按一次退出」。不调用 `goBack()`，并在每次 `onPageFinished` 执行 `clearHistory()`，避免回退把页面带回旧状态（分享链接、登录页）而污染存档。
 5. **安全退出**：设置页「应用 → 安全退出」调用 `NativeBridge.exitApp()`，退出前先执行 `window.__flushSave()` 跳过 200ms 防抖直接落盘。
+6. **B 站视频走原生深链**：页面不再把 B 站链接交给系统默认处理。`NativeBridge.openVideo(url)` 由原生按以下顺序尝试，全部失败才回退浏览器：
+   `bilibili://video/{BV|av}`（指定 `tv.danmaku.bili`）→ 同上换 `tv.danmaku.bilibilihd` → 同上不指定包名 → `https://…`（指定包名）→ 系统浏览器。
+   搜索页走 `bilibili://search?keyword=`；`b23.tv` 短链先在子线程跟随 302 取真实地址再解析，超时 3 秒。
+   清单声明 `<queries>` 包可见性（Android 11+ 必需），启动采用 `startActivity` + 捕获 `ActivityNotFoundException`，不依赖 `resolveActivity`。
 
 `sw.js` 在 APK 内被拦截返回 404——资源随包分发，Service Worker 只会让升级后仍显示旧缓存。
 
