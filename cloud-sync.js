@@ -17,7 +17,8 @@
     available: false,
     reason: "",
     busy: false,
-    timer: 0
+    timer: 0,
+    pending: null   /* 首登或换设备时，云端与本机不一致，等待用户选择 */
   };
 
   function byId(id) { return document.getElementById(id); }
@@ -49,6 +50,74 @@
 
   function hostAllowed() {
     return !!endpointFor();
+  }
+
+  /* ---------------- 存档概况 ---------------- */
+
+  function countKeys(o) {
+    if (!o) return 0;
+    return Object.keys(o).filter(function (k) { return o[k]; }).length;
+  }
+
+  function summarize(done) {
+    if (window.MAP && window.MAP.summarize) return window.MAP.summarize(done || {});
+    return { marked: countKeys(done), known: 0, other: 0, total: 0, parts: [] };
+  }
+
+  /* 一行式进度描述：已标记 N / 总数 · 神庙 x · 呀哈哈 y … */
+  function sumLine(sm, names, links) {
+    var bits = [];
+    (sm.parts || []).slice(0, 3).forEach(function (p) { bits.push(p.name + " " + p.n); });
+    if (sm.other) bits.push("其他 " + sm.other);
+    var line = "已标记 " + sm.marked + (sm.total ? " / " + sm.total : "");
+    if (bits.length) line += " · " + bits.join(" · ");
+    if (names) line += " · 名称校正 " + names;
+    if (links) line += " · 绑定视频 " + links;
+    return line;
+  }
+
+  var LSK_BACKUP = "map.backups";
+
+  /* 覆盖前留底：被替换的一份存入本机，最多保留 3 份 */
+  function keepBackup(kind, data) {
+    try {
+      var list = JSON.parse(localStorage.getItem(LSK_BACKUP) || "[]");
+      list.unshift({ kind: kind, at: new Date().toISOString(), data: data || {} });
+      localStorage.setItem(LSK_BACKUP, JSON.stringify(list.slice(0, 3)));
+    } catch (e) { /* 容量不足则放弃留底 */ }
+  }
+
+  function readBackups() {
+    try { return JSON.parse(localStorage.getItem(LSK_BACKUP) || "[]"); } catch (e) { return []; }
+  }
+
+  function sameSave(a, b) {
+    if (!a || !b) return false;
+    var ka = Object.keys(a.done || {}).filter(function (k) { return a.done[k]; }).sort().join(",");
+    var kb = Object.keys(b.done || {}).filter(function (k) { return b.done[k]; }).sort().join(",");
+    if (ka !== kb) return false;
+    var na = Object.keys(a.names || {}).sort().join(",");
+    var nb = Object.keys(b.names || {}).sort().join(",");
+    if (na !== nb) return false;
+    var la = Object.keys(a.links || {}).sort().join(",");
+    var lb = Object.keys(b.links || {}).sort().join(",");
+    return la === lb;
+  }
+
+  function backupsHtml() {
+    var bs = readBackups();
+    if (!bs.length) return "";
+    var h = '<div class="sec"><h3>本机备份</h3>' +
+      '<div class="item" style="display:block"><div class="is" style="line-height:1.7">' +
+      "覆盖操作前自动留底，最多保留 3 份。恢复只写本机，不上传。</div></div>";
+    bs.forEach(function (b, i) {
+      var sm = summarize((b.data || {}).done);
+      h += '<div class="item"><div class="it"><div class="in">' + b.kind + "</div>" +
+        '<div class="is">' + sumLine(sm, 0, 0) + " · " + fmtTime(b.at) + "</div></div>" +
+        '<button class="btn btn-ghost" style="flex:0 0 auto;min-width:0;height:30px;font-size:11.5px;padding:0 10px" ' +
+        'onclick="__cloudRestoreBackup(' + i + ')">恢复</button></div>';
+    });
+    return h + "</div>";
   }
 
   /* ---------------- 状态渲染 ---------------- */
@@ -121,12 +190,39 @@
     }
 
     var name = user.name || user.email || "已登录用户";
+
+    /* 有未决冲突时，先让用户选存档，不展示会误覆盖的快捷按钮 */
+    if (S.pending) {
+      var p = S.pending;
+      box.innerHTML = head +
+        '<div class="sec"><h3>选择存档</h3>' +
+        '<div class="item" style="display:block"><div class="is" style="line-height:1.75">' +
+        "本机与云端的进度不一致。<b>在你选择之前不会上传任何内容</b>，云端存档不会被自动覆盖。" +
+        "</div></div>" +
+        '<div class="item"><div class="it"><div class="in">云端存档</div>' +
+        '<div class="is">' + sumLine(p.remoteSum, countKeys(p.remote.names), countKeys(p.remote.links)) + "</div>" +
+        '<div class="is" style="opacity:.72">更新于 ' + fmtTime(p.remote.updated_at) + "</div></div></div>" +
+        '<div class="item"><div class="it"><div class="in">本机存档</div>' +
+        '<div class="is">' + sumLine(p.localSum, p.localNames, p.localLinks) + "</div>" +
+        '<div class="is" style="opacity:.72">最后修改 ' + fmtTime(p.localTs) + "</div></div></div>" +
+        '<div class="acts" style="margin-top:10px">' +
+        '<button class="btn btn-primary" onclick="__cloudUseRemote()">使用云端存档</button>' +
+        '<button class="btn btn-ghost" onclick="__cloudUseLocal()">使用本机存档</button>' +
+        "</div>" +
+        '<div class="mini" style="text-align:left;padding:10px 4px;line-height:1.7">' +
+        "使用云端：以云端进度覆盖本机。<br>使用本机：以本机进度覆盖云端。<br>" +
+        "两种选择都会替换另一方；被替换的一份会自动留在下方「本机备份」。" +
+        (msg ? "<br>" + msg : "") +
+        "</div>" + backupsHtml() + "</div>";
+      return;
+    }
+
     box.innerHTML = head +
       '<div class="sec"><h3>账号</h3>' +
       '<div class="item"><div class="it"><div class="in">' + name + "</div>" +
       '<div class="is">上次同步：' + fmtTime(last) + "</div></div></div>" +
       '<div class="item"><div class="it"><div class="in">自动同步</div>' +
-      '<div class="is">勾选变化后约 3 秒上传，页面重新打开时自动对齐</div></div></div>' +
+      '<div class="is">勾选变化后约 3 秒上传；重新打开时先比对云端，不一致会让你选择</div></div></div>' +
       '<div class="acts" style="margin-top:10px">' +
       '<button class="btn btn-primary" onclick="__cloudPush()">立即上传</button>' +
       '<button class="btn btn-ghost" onclick="__cloudPull()">从云端恢复</button>' +
@@ -134,8 +230,9 @@
       '<div class="acts" style="margin-top:8px">' +
       '<button class="btn btn-ghost" onclick="__cloudSignOut()">退出登录</button>' +
       "</div>" +
+      backupsHtml() +
       '<div class="mini" style="text-align:left;padding:10px 4px;line-height:1.7">' +
-      (msg || "「从云端恢复」会用云端记录覆盖当前设备，请确认后再执行。") +
+      (msg || "「从云端恢复」会用云端记录覆盖当前设备；覆盖前的本机会自动留底。") +
       "</div></div>";
   }
 
@@ -179,15 +276,43 @@
     localStorage.setItem(LSK_LAST_SYNC, new Date().toISOString());
   }
 
+  /* 登录或启动后只做比对，不自动写入任何一侧；
+     云端为空才上传本机，本机为空才取云端，双方都有内容且不同则交给用户决定。 */
   async function initialSync() {
     try {
       var remote = await pull();
-      var localTs = +(localStorage.getItem(LSK_LAST_LOCAL) || 0);
-      if (!remote) { await push(true); render(); return; }
-      var rt = new Date(remote.updated_at).getTime();
-      if (rt > localTs) { await applyRemote(remote); toast("已从云端恢复进度"); }
-      else { await push(true); }
+      var local = (window.MAP && window.MAP.snapshot) ? window.MAP.snapshot() : { done: {}, names: {}, links: {} };
+      if (!remote) { S.pending = null; await push(true); render(); return; }
+
+      if (sameSave(local, remote)) {
+        S.pending = null;
+        localStorage.setItem(LSK_LAST_SYNC, new Date().toISOString());
+        render();
+        return;
+      }
+
+      var localN = countKeys(local.done);
+      var remoteN = countKeys(remote.done);
+
+      if (!remoteN && localN) { S.pending = null; await push(true); render(); return; }
+      if (!localN && remoteN) {
+        S.pending = null;
+        await applyRemote(remote);
+        toast("已从云端恢复进度");
+        render();
+        return;
+      }
+
+      S.pending = {
+        remote: remote,
+        remoteSum: summarize(remote.done),
+        localSum: summarize(local.done),
+        localNames: countKeys(local.names),
+        localLinks: countKeys(local.links),
+        localTs: +(localStorage.getItem(LSK_LAST_LOCAL) || 0)
+      };
       render();
+      toast("云端与本机存档不一致，请选择使用哪一份");
     } catch (e) {
       render("同步失败：" + (e && e.message ? e.message : "未知错误"));
     }
@@ -233,7 +358,39 @@
     render("已退出登录，进度仍保存在本机。");
   };
 
+  window.__cloudRestoreBackup = async function (i) {
+    var bs = readBackups();
+    var b = bs[i];
+    if (!b) return;
+    await applyRemote(b.data || {});
+    toast("已恢复该备份，尚未上传");
+    render("已恢复「" + b.kind + "」（" + fmtTime(b.at) + "）。如需同步到云端，点「立即上传」。");
+  };
+
+  window.__cloudUseRemote = async function () {
+    if (!S.pending) return;
+    var remote = S.pending.remote;
+    var local = window.MAP.snapshot();
+    keepBackup("覆盖前的本机存档", { done: local.done, names: local.names, links: local.links });
+    S.pending = null;
+    try {
+      await applyRemote(remote);
+      toast("已使用云端存档");
+      render("已用云端存档覆盖本机。");
+    } catch (e) { toast("写入失败：" + (e && e.message ? e.message : "")); }
+  };
+
+  window.__cloudUseLocal = async function () {
+    if (!S.pending) return;
+    var r = S.pending.remote;
+    keepBackup("覆盖前的云端存档", { done: r.done, names: r.names, links: r.links });
+    S.pending = null;
+    var ok = await push(false);
+    render(ok ? "已用本机存档覆盖云端。" : "上传失败，云端未改动，可重试。");
+  };
+
   window.__cloudPush = async function () {
+    S.pending = null;
     var ok = await push(false);
     if (!ok) toast("上传失败，请检查网络后重试");
   };
@@ -242,6 +399,7 @@
     try {
       var remote = await pull();
       if (!remote) { toast("云端暂无记录"); return; }
+      S.pending = null;
       await applyRemote(remote);
       toast("已用云端记录覆盖本机");
       render();
@@ -286,6 +444,8 @@
   /* 本地变更 → 防抖上传 */
   function onLocalChange() {
     if (!S.available || !S.session) return;
+    /* 尚未选择存档前不动云端，避免静默覆盖 */
+    if (S.pending) return;
     clearTimeout(S.timer);
     S.timer = setTimeout(function () { push(true); }, 3000);
   }

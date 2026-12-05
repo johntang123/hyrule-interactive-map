@@ -1404,6 +1404,26 @@
     snapshot: function () {
       return { done: store.done, names: store.names, links: store.links };
     },
+    /* 供云同步展示存档概况：只依据传入的 done 统计，不触碰当前状态 */
+    summarize: function (done) {
+      done = done || {};
+      const ids = Object.keys(done).filter(k => done[k]);
+      const cnt = {};
+      let known = 0;
+      markers.forEach(m => {
+        if (!done[m.id]) return;
+        known++;
+        cnt[m.kind] = (cnt[m.kind] || 0) + 1;
+      });
+      const parts = KORDER.filter(k => cnt[k]).map(k => ({ key: k, name: KNAME[k], n: cnt[k] }));
+      return {
+        marked: ids.length,
+        known: known,
+        other: Math.max(0, ids.length - known),
+        total: markers.length,
+        parts: parts
+      };
+    },
     applyRemote: function (d) {
       if (!d) return;
       store.done = d.done || {};
