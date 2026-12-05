@@ -21,7 +21,7 @@
 目录约定（务必放在**纯英文路径**，aapt2 在中文路径下会报 Illegal byte sequence）：
 
 ```
-C:/wbapk/
+E:/wbapk/
   jdk\                 ← JDK 17
   bt\android-14\       ← build-tools 解压
   plat\android-34\     ← platform 解压，内含 android.jar
