@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
+<meta name="app-version" content="5.18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
@@ -408,6 +409,7 @@ input,textarea{font-family:inherit;color:inherit}
         <span id="hudBase">本体 0/120</span><span class="dim" style="margin:0 5px">·</span><span id="hudDlc">DLC 0/16</span>
       </div>
     </div>
+    <button class="hudbtn" id="btnFeedbackTop" aria-label="问题与建议" style="margin-right:6px;padding:0 9px;font-size:11px">反馈</button>
     <button class="hudbtn" id="btnCodex">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5.5h7.5v14H4zM12.5 5.5H20v14h-7.5z"/></svg>
       图鉴
@@ -490,6 +492,43 @@ input,textarea{font-family:inherit;color:inherit}
     <div class="dlist" id="cloudBody"></div>
   </section>
 
+  <!-- 问题与建议 -->
+  <section class="drawer" id="fbPanel">
+    <div class="dhead">
+      <h2>问题与建议</h2>
+      <div style="flex:1"></div>
+      <button class="iconbtn" id="btnCloseFb" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlist">
+      <div class="sec">
+        <div class="item" style="display:block">
+          <div class="is" style="line-height:1.75">
+            提交内容连同运行环境（游戏、版本、设备、屏幕、已标记数量）一并发送，用于定位问题。请勿填写账号、密码等敏感信息。
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;padding:6px 4px 10px" id="fbKind">
+          <button class="chip on" data-k="bug">问题</button>
+          <button class="chip" data-k="idea">建议</button>
+          <button class="chip" data-k="other">其他</button>
+        </div>
+        <div class="item" style="display:block">
+          <textarea id="fbBody" placeholder="描述遇到的问题或改进建议：在哪一步、看到什么、期望是什么" rows="7"
+            style="width:100%;resize:vertical;min-height:120px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;padding:10px 11px;font-size:13px;line-height:1.7;outline:none"></textarea>
+        </div>
+        <div class="item" style="display:block;margin-top:8px">
+          <input id="fbContact" type="text" placeholder="联系方式（选填，便于回复）"
+            style="width:100%;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;padding:0 11px;font-size:13px;outline:none">
+        </div>
+        <div class="acts" style="margin-top:10px">
+          <button class="btn btn-primary" id="btnFbSend">提交</button>
+        </div>
+        <div class="mini" id="fbMsg" style="text-align:left;padding:8px 4px;line-height:1.7"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 达成率 -->
   <section class="drawer" id="ratePanel">
     <div class="dhead">
@@ -568,6 +607,10 @@ input,textarea{font-family:inherit;color:inherit}
           <button class="btn btn-ghost" style="flex:0 0 auto;min-width:0;height:32px;padding:0 12px;font-size:12px" id="btnExport">导出</button>
         </div>
         <div class="item">
+          <div class="it"><div class="in">问题与建议</div><div class="is">提交问题或改进意见，附带运行环境信息</div></div>
+          <button class="btn btn-ghost" style="flex:0 0 auto;min-width:0;height:32px;padding:0 12px;font-size:12px" id="btnFeedback">反馈</button>
+        </div>
+        <div class="item">
           <div class="it"><div class="in">导入进度</div><div class="is">覆盖当前勾选与绑定视频</div></div>
           <button class="btn btn-ghost" style="flex:0 0 auto;min-width:0;height:32px;padding:0 12px;font-size:12px" id="btnImport">导入</button>
         </div>
@@ -601,7 +644,7 @@ input,textarea{font-family:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <div class="mini" style="margin:20px 0 8px">v5.16 · 离线可用</div>
+      <div class="mini" style="margin:20px 0 8px">v5.18 · 离线可用</div>
     </div>
   </section>
 
@@ -614,5 +657,6 @@ input,textarea{font-family:inherit;color:inherit}
 <script src="data/totk.js"></script>
 <script src="app.js"></script>
 <script defer src="cloud-sync.js"></script>
+<script defer src="feedback.js?v=5.18"></script>
 </body>
 </html>

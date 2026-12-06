@@ -83,7 +83,21 @@ y = (-worldY + 5000) / 10000
 
 `y` 取负是因为游戏世界坐标的 Z 轴指向南方。该式与 4800×4000 底图像素严格对应，可用城堡、火炬等已知地标验证。
 
-## 云服务接入
+## 问题与建议
+
+设置页「问题与建议」或底栏「反馈」打开提交面板，内容与运行环境（游戏、版本、设备、屏幕、已标记数量）一并发送。三个通道按部署形态自动选择：
+
+| 访问形态 | 通道 | 落点 |
+| --- | --- | --- |
+| 自建站点（`47.96.84.212:18080` / `:18443`） | 同源 `POST /api/feedback` | 服务器目录 `/var/www/hyrule-feedback/data/YYYY-MM-DD/` |
+| 安卓壳 | `POST http://47.96.84.212:18080/api/feedback`（壳内放开混合内容） | 同上 |
+| 发布域（`hyrule-map.app.workbuddy.host`） | 云数据库 `feedback` 表 | 云端 `public.feedback` |
+
+服务器侧的目录与数据是分开的：站点根目录为 `/var/www/hyrule-map`，反馈落在 `/var/www/hyrule-feedback`，互不干扰，清理站点不会误删反馈。
+
+接收端为 `tools/feedback-server.py`（Python 3 标准库，无第三方依赖），由 systemd 单元 `hyrule-feedback.service` 常驻，仅监听 `127.0.0.1:18710`，nginx 以 `location ^~ /api/feedback` 反代；已配置 CORS 与 64 KB 上限。
+
+## 云服务接入## 云服务接入
 
 `cloud-config.js` 中三个值来自 WorkBuddy 云服务的 `publicConfig`：
 

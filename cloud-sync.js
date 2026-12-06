@@ -498,7 +498,22 @@
     if (S.session) await initialSync();
   }
 
-  window.CloudSync = { onLocalChange: onLocalChange, boot: boot, render: render };
+  /* 发布域没有自建服务器的同源接口，反馈写入云数据库 feedback 表 */
+  async function submitFeedback(p) {
+    if (!S.available || !S.cloud) return { ok: false, error: "云服务未就绪（网络受限或域名不符）" };
+    var r = await S.cloud.database.from("feedback").insert({
+      kind: p.kind || "other",
+      body: p.body || "",
+      contact: p.contact || "",
+      game: p.game || "",
+      version: p.version || "",
+      env: p.env || {}
+    });
+    if (r.error) return { ok: false, error: r.error.message };
+    return { ok: true };
+  }
+
+  window.CloudSync = { onLocalChange: onLocalChange, boot: boot, render: render, submitFeedback: submitFeedback };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { boot(); });
