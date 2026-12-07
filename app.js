@@ -602,6 +602,11 @@
         const t = getTinted(m.icon || "shrine", rgb);
         src = t.ready ? t.cv : getIcon("shrine");
       } else src = getIcon("shrine");
+    } else if (d.done) {
+      /* 其余图层统一「已完成」态：图标去色转灰蓝并压低不透明度，右下角加勾选角标 */
+      const t = getTinted(m.icon || "chest", "126,148,166");
+      src = t.ready ? t.cv : getIcon(m.icon);
+      ctx.globalAlpha = a * 0.55;
     } else {
       src = getIcon(m.icon);
     }
@@ -617,6 +622,29 @@
     ar = nw / nh;
     const dh = sz, dw = sz * ar;
     ctx.drawImage(src, d.x - dw / 2, d.y - dh / 2, dw, dh);
+
+    /* 非神庙图层的完成角标；神庙靠颜色区分，不再叠加，避免视觉冗余 */
+    if (d.done && !isShrine(m.kind)) {
+      const r = Math.max(3.6, sz * 0.3);
+      const bx = d.x + dw * 0.34, by = d.y + dh * 0.34;
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.arc(bx, by, r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(6,14,20,.9)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(140,235,200,.85)";
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(bx - r * 0.45, by + r * 0.02);
+      ctx.lineTo(bx - r * 0.08, by + r * 0.38);
+      ctx.lineTo(bx + r * 0.5, by - r * 0.4);
+      ctx.strokeStyle = "#8ef0ff";
+      ctx.lineWidth = Math.max(1.2, r * 0.34);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke();
+    }
     ctx.restore();
 
     if (view.s > 4.2 && isShrine(m.kind)) {
