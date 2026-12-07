@@ -76,7 +76,7 @@
     shrine:  { name: "本体神庙", icon: "shrine",   size: 22, z: 1.0, color: "#ffa63d" },
     shrine_dlc: { name: "DLC 神庙", icon: "shrine", size: 22, z: 1.0, color: "#b58cff" },
     tower:   { name: "瞭望塔",   icon: "tower",    size: 27, z: 1.0, color: "#35d6f5" },
-    beast:   { name: "神兽",     icon: null,       size: 32, z: 1.0, color: "#ff6b8a" },
+    beast:   { name: "神兽",     icon: null,       size: 38, z: 1.0, color: "#ff6b8a" },
     stable:  { name: "驿站",     icon: "stable",   size: 22, z: 1.4, color: "#c8a26a" },
     village: { name: "村庄",     icon: "village",  size: 22, z: 1.7, color: "#9ad6ff" },
     fairy:   { name: "大妖精",   icon: "fairy",    size: 20, z: 1.3, color: "#ff9ee0" },
@@ -147,21 +147,13 @@
       '<path d="M48 30 L48 78" stroke="#04222c" stroke-width="3" opacity=".5"/>' +
       '<path d="M36 78 L60 78" stroke="#9be8ff" stroke-width="4" stroke-linecap="round"/></svg>',
     beastFire:
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">' +
-      '<path d="M48 8 L82 28 L82 68 L48 88 L14 68 L14 28 Z" fill="#2a0d10" stroke="#ff6b4a" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M32 62 L40 34 L48 50 L56 34 L64 62 Z" fill="#ff6b4a"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="31" fill="rgba(6,14,20,.78)"/><circle cx="48" cy="48" r="30" fill="none" stroke="#ff6b4a" stroke-width="1.6" opacity=".6"/><g fill="#ff6b4a"><path d="M33 44c6-8 16-8 22-2 5 5 5 12 0 16-6 4-15 3-19-2-3-4-4-8-3-12z"/><path d="M57 47l10-4 6 5-7 5-8 1z"/><path d="M34 50c-7 2-12 8-14 15 5-1 10-4 14-8z"/><rect x="38" y="56" width="5" height="10" rx="2"/><rect x="49" y="55" width="5" height="11" rx="2"/><rect x="41" y="36" width="5" height="9" rx="2"/><rect x="51" y="35" width="5" height="9" rx="2"/></g></svg>',
     beastWind:
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">' +
-      '<path d="M48 8 L82 28 L82 68 L48 88 L14 68 L14 28 Z" fill="#0d2420" stroke="#7fd6c1" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M26 58 Q48 24 70 58 Q48 46 26 58 Z" fill="#7fd6c1"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="31" fill="rgba(6,14,20,.78)"/><circle cx="48" cy="48" r="30" fill="none" stroke="#7fd6c1" stroke-width="1.6" opacity=".6"/><g fill="#7fd6c1"><path d="M13 41c9-9 21-12 30-6l5 5 5-5c9-6 21-3 30 6-9-2-17 0-23 5l-12 10-12-10c-6-5-14-7-23-5z"/><path d="M48 25a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/><path d="M48 52l4 8-4 9-4-9z"/></g></svg>',
     beastWater:
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">' +
-      '<path d="M48 8 L82 28 L82 68 L48 88 L14 68 L14 28 Z" fill="#08202e" stroke="#4fa8f5" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M48 26 Q62 48 48 70 Q34 48 48 26 Z" fill="#4fa8f5"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="31" fill="rgba(6,14,20,.78)"/><circle cx="48" cy="48" r="30" fill="none" stroke="#4fa8f5" stroke-width="1.6" opacity=".6"/><g fill="#4fa8f5"><path d="M28 38h26a10 10 0 0 1 10 10v6a7 7 0 0 1-7 7H28a7 7 0 0 1-7-7V45a7 7 0 0 1 7-7z"/><path d="M64 44a9 9 0 0 1 0 18 9 9 0 0 1 0-18z"/><path d="M70 52c4 2 4 8 0 12s-4 8-1 12" fill="none" stroke="#4fa8f5" stroke-width="6" stroke-linecap="round"/><rect x="28" y="59" width="6" height="11" rx="2.5"/><rect x="38" y="59" width="6" height="11" rx="2.5"/><rect x="48" y="59" width="6" height="11" rx="2.5"/><rect x="58" y="59" width="6" height="11" rx="2.5"/></g><circle cx="57" cy="52" r="5.5" fill="#04121a" opacity=".55"/></svg>',
     beastThunder:
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">' +
-      '<path d="M48 8 L82 28 L82 68 L48 88 L14 68 L14 28 Z" fill="#1d1029" stroke="#c77dff" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M54 24 L34 52 L46 52 L40 72 L62 44 L50 44 Z" fill="#c77dff"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="31" fill="rgba(6,14,20,.78)"/><circle cx="48" cy="48" r="30" fill="none" stroke="#c77dff" stroke-width="1.6" opacity=".6"/><g fill="#c77dff"><path d="M26 52h40a6 6 0 0 1 6 6v4H26z"/><path d="M30 52c0-9 6-14 12-14s11 5 11 14z"/><path d="M44 52c0-8 6-12 11-12s10 4 10 12z"/><path d="M62 44c3-9 8-13 12-13 2 0 3 1 3 3 0 6-4 9-9 10l-3 4z"/><rect x="29" y="61" width="5" height="12" rx="2.2"/><rect x="38" y="61" width="5" height="12" rx="2.2"/><rect x="50" y="61" width="5" height="12" rx="2.2"/><rect x="60" y="61" width="5" height="12" rx="2.2"/></g></svg>',
     korok:
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">' +
       '<path d="M48 84 C48 56 62 38 84 30 C82 60 68 76 48 84 Z" fill="#8bdc74" stroke="#3f7a2e" stroke-width="3" stroke-linejoin="round"/>' +
