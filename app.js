@@ -180,7 +180,8 @@
 
   const PNG_ICONS = ["shrine", "tower", "stable", "village", "town", "fairy", "lab",
     "chest", "guardian", "talus", "hinox", "lynel", "sandbeast", "camp", "korok",
-    "memory", "mainquest", "shrinequest", "sidequest"];
+    "memory", "mainquest", "shrinequest", "sidequest",
+    "beastWind", "beastThunder", "beastWater", "beastFire"];
 
   /* 王国之泪图标：直接引用文件（svg / png），来源 zeldamods/objmap-totk */
   const FILE_ICON = {
