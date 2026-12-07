@@ -298,12 +298,13 @@
   D.shrines.forEach((s, i) => {
     const t = towerById[s[2]];
     mk({
-      id: "s_" + i, kind: s[3] ? "shrine_dlc" : "shrine", idx: i + 1, dlc: !!s[3],
+      id: "s_" + i, kind: s[3] === 1 ? "shrine_dlc" : "shrine", idx: i + 1,
+      dlc: s[3] === 1, special: s[3] === 2,
       x: s[0], y: s[1], towerId: s[2], area: t ? t.area : "",
       name: s[4] || "神庙", trial: s[5] || "",
       quest: s[6] || "", questInfo: s[7] || "",
       layer: s[8] || "", en: s[9] || "", coordText: s[10] || "",
-      note: s[3] ? "DLC《英杰们的诗篇》追加神庙。" : ""
+      note: s[3] === 1 ? "DLC《英杰们的诗篇》追加神庙。" : (s[3] === 2 ? "初始台地复苏之地，不参与神庙达成率。" : "")
     });
   });
 
@@ -347,7 +348,8 @@
     mk({ id: "x_" + i, kind: e[0], icon: e[1], name: e[4] || "", x: e[2], y: e[3], note: note });
   });
 
-  const SHRINE_TOTAL = D.shrines.length;
+  /* 特殊神庙（复苏神庙）只作地标，不参与 120/16 与达成率 */
+  const SHRINE_TOTAL = D.shrines.filter(s => s[3] !== 2).length;
   const KOROK_TOTAL = D.koroks.length;
 
   /* ---------------- 状态 ---------------- */
@@ -594,7 +596,8 @@
         rgb = (m.layer === "sky") ? (d.done ? "150,215,255" : "96,170,235")
                                   : (d.done ? "140,235,200" : "236,146,32");
       } else if (m.kind === "shrine") { if (!d.done) rgb = "236,146,32"; }
-      else { rgb = d.done ? "198,160,255" : "146,108,230"; }
+      /* DLC 完成后不再染亮紫，直接使用本体完成后的原蓝图标 */
+      else { if (!d.done) rgb = "146,108,230"; }
       if (rgb) {
         const t = getTinted(m.icon || "shrine", rgb);
         src = t.ready ? t.cv : getIcon("shrine");
@@ -636,7 +639,7 @@
   /* ---------------- 统计 ---------------- */
   function shrineProgress() {
     let done = 0;
-    D.shrines.forEach((s, i) => { if (store.done["s_" + i]) done++; });
+    D.shrines.forEach((s, i) => { if (s[3] === 2) return; if (store.done["s_" + i]) done++; });
     return { done: done, total: SHRINE_TOTAL };
   }
   function korokProgress() {
@@ -648,7 +651,8 @@
     const out = {};
     D.towers.forEach(t => { out[t.id] = { total: 0, done: 0 }; });
     D.shrines.forEach((s, i) => {
-      if (kind && (s[3] ? "shrine_dlc" : "shrine") !== kind) return;
+      if (s[3] === 2) return;
+      if (kind && (s[3] === 1 ? "shrine_dlc" : "shrine") !== kind) return;
       const st = out[s[2]];
       if (!st) return;
       st.total++;
@@ -678,7 +682,8 @@
   function shrineSplit() {
     const o = { base: { done: 0, total: 0 }, dlc: { done: 0, total: 0 } };
     D.shrines.forEach((s, i) => {
-      const g = s[3] ? o.dlc : o.base;
+      if (s[3] === 2) return;
+      const g = s[3] === 1 ? o.dlc : o.base;
       g.total++;
       if (store.done["s_" + i]) g.done++;
     });
@@ -720,7 +725,7 @@
         const LN = { ground: "地上", underground: "地下", sky: "天空" };
         $("sType").textContent = (KNAME[m.kind] || "点位") + " · " + (LN[m.layer] || "地上");
       } else {
-        $("sType").textContent = (m.dlc ? "英杰们的诗篇 · DLC 神庙 · " : "本体神庙 · ") + (m.area || "海拉鲁");
+        $("sType").textContent = (m.special ? "特殊神庙 · " : (m.dlc ? "英杰们的诗篇 · DLC 神庙 · " : "本体神庙 · ")) + (m.area || "海拉鲁");
       }
     } else if (m.kind === "korok") {
       $("sName").textContent = "呀哈哈";
@@ -1004,7 +1009,7 @@
     if (!IS_TOTK && (tab === "shrine" || tab === "shrine_dlc")) {
       const stat = areaStats(tab);
       D.towers.forEach(tw => {
-        const items = markers.filter(m => m.kind === tab && m.towerId === tw.id);
+        const items = markers.filter(m => m.kind === tab && m.towerId === tw.id && !m.special);
         if (!items.length) return;
         const st = stat[tw.id];
         const grpTitle = tw.name ? (tw.area + " · " + tw.name) : (tw.area || "未分区");
@@ -1151,7 +1156,8 @@
 
   function renderChips() {
     const counts = {};
-    markers.forEach(m => { counts[m.kind] = (counts[m.kind] || 0) + 1; });
+    /* 特殊神庙（复苏神庙）不计入图层数量，与 136 座统计口径保持一致 */
+    markers.forEach(m => { if (m.special) return; counts[m.kind] = (counts[m.kind] || 0) + 1; });
 
     /* 王国之泪：芯片是「层」过滤，不是图层开关 */
     if (IS_TOTK) {

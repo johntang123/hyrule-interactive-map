@@ -1,5 +1,5 @@
 /* 海拉鲁互动地图 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v5.19.0";
+const VER = "botw-hyrule-v5.20.0";
 const CORE = [
   "./",
   "./index.html",
