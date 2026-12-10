@@ -1,30 +1,36 @@
 # 海拉鲁互动地图 · Hyrule Interactive Map
 
-《塞尔达传说：旷野之息》的**离线互动地图**。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。线上版本接入云同步，登录后进度跨设备保存。
+《塞尔达传说：旷野之息》与《王国之泪》的**离线互动地图**。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。
+
+当前版本 **v5.29**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
 
 > 本项目与任天堂无关，不含任何官方授权。游戏地图贴图、要素图标与点位数据版权归各自权利人，仅用于个人游玩辅助与前端技术交流。
+>
+> 本公开仓库**不含底图与要素图标**，也无法自行运行出完整地图；需要完整素材请自行准备或使用私有完整版。
 
 ## 功能
 
-- **14 类要素，2900+ 点位**：本体神庙 120、DLC 神庙 16、瞭望塔 15、任务 138、神兽 4、驿站 15、村庄 16、大妖精 5、研究所 2、回忆 23、宝箱 1315、怪物 254、营火 112、呀哈哈 900。
-- **本体与 DLC 分层**：两个独立图层、独立开关、独立达成率。本体未通关为琥珀、通关转原蓝；DLC 未通关深紫、通关转亮紫，任何时候都能分清两者。
+- **双游戏分页**：顶栏「旷野 / 王泪」切换，进度各自独立存储。
+- **14 类要素、2900+ 点位**：本体神庙 120、DLC 神庙 16、瞭望塔 15、任务 138、神兽 4、驿站 15、村庄 16、大妖精 5、研究所 2、回忆 23、宝箱 1315、怪物 254、营火 112、呀哈哈 900。
+- **本体与 DLC 分层**：两个独立图层、独立开关、独立达成率；未通关为琥珀／深紫，通关转蓝。
+- **完成态可视化**：所有图层区分已勾选与未勾选，颜色与不透明度同步变化。
 - **达成率**：14 类分项统计，点击进度环查看。
-- **路线指引**：可选出发点（塔 / 驿站），输出八方位、方位角、直线距离，支持中文语音播报。
-- **云同步**：登录后把 `done / names / links` 存入云端，换设备自动对齐；未登录时一切照旧，只存本地。
+- **路线指引**：可选出发点（塔 / 驿站），输出八方位、方位角、直线距离。
 - **查漏**：按塔区显示 `已通关 / 总数`，支持「只显示未发现」过滤。
-- **B 站**：按条目语义生成检索词一键跳转，支持绑定专属 BV 号。
-- **离线**：Service Worker 全量缓存，断网可用。
+- **多语言**：简体中文 / English，跟随系统或手动切换；点位名称按语言显示官方英文名。
+- **攻略跳转**：中文且在中国大陆 → B 站检索；其它语言或地区 → YouTube 检索；支持绑定专属视频。
+- **云存档**：WorkBuddy 云 / 自建 SQLite / 自定义服务器三选一，可随时切换。
+- **自建一键部署**：面板内生成安装命令，脚本自动装 nginx 与 Python、注册系统服务、配置证书。
+- **离线**：Service Worker 全量缓存，断网可用；APK 内资源随包分发。
 
 ## 快速开始
 
 ```bash
-# 任意静态服务器即可
+# 任意静态服务器即可（需自行补齐 data/basemap.jpg 与 data/icons/）
 python -m http.server 8080
 ```
 
 浏览器打开 `http://localhost:8080`。Service Worker 仅在 HTTPS 或 localhost 生效。
-
-云同步需要 `cloud-config.js` 中的配置有效，详见下文。
 
 ## 目录结构
 
@@ -32,35 +38,129 @@ python -m http.server 8080
 .
 ├── index.html              界面与样式
 ├── app.js                  引擎：相机、手势、渲染、图标、进度、视频跳转
-├── cloud-config.js         云服务公开配置（endpoint / publishableKey / 反代白名单）
-├── cloud-sync.js           登录与同步：OAuth、邮箱验证码、拉取/上传、冲突裁决
+├── i18n.js                 多语言：文案查表、点位名映射、攻略源判定
+├── cloud-config.js         WorkBuddy 云公开配置
+├── cloud-sync.js           WorkBuddy 云：登录、拉取/上传、冲突裁决
+├── cloud-self.js           自建云：存储位置切换、口令同步、部署向导
+├── feedback.js             问题与建议提交
 ├── sw.js                   Service Worker 离线缓存
 ├── manifest.webmanifest    PWA 清单
+├── deploy/
+│   └── install.sh          自建云一键安装脚本（内联服务端源码）
 ├── data/
-│   ├── markers.js          坐标数据
-│   ├── basemap.jpg         地图底图 4800×4000（不随公开仓库分发）
-│   └── icons/              要素图标 19 张（不随公开仓库分发）
-└── android/                Android WebView 壳工程 + build.sh
+│   ├── markers.js          坐标与文本数据
+│   ├── i18n-names.js       175 条官方英文名（神庙／塔／驿站／村庄）
+│   ├── basemap.jpg         ── 不包含，需自备 4800×4000 底图
+│   ├── totk-*.jpg          ── 不包含，王泪三层底图
+│   └── icons/              ── 不包含，要素图标
+└── android/                Android WebView 壳工程 + build.sh（不打包素材）
 ```
+
+## 多语言
+
+文案按「中文原文 → 译文」查表替换；脚本渲染出的节点由 `MutationObserver` 补译。切换语言整页重载，避免局部刷新造成半中半英。
+
+| 项 | 说明 |
+| --- | --- |
+| 语言 | 简体中文 / English，可跟随系统；存 `localStorage.hyrule.lang` |
+| URL 覆盖 | `?lang=zh` / `?lang=en` 临时强制 |
+| 点位名 | 中文用数据集译名，英文用 `data/i18n-names.js` 官方名（137 神庙 + 15 塔 + 23 驿站村庄） |
+| 攻略源 | `语言 ≠ zh` 或 `时区不在中国大陆` → YouTube，否则 B 站 |
+
+**已知限制**：怪物名、呀哈哈提示、任务名与任务描述只有中文数据源，英文模式下这些字段仍显示中文；界面文案与神庙／塔／驿站名称已全部英文化。
+
+## 云存档
+
+三处存储位置，云图标进入「云存储」面板切换，设置页另有一行「存储位置」直达。切换只改变云端去向，本机进度不受影响；旧存档不会自动迁移，需在新位置重新上传。
+
+| 位置 | 鉴权 | 说明 |
+| --- | --- | --- |
+| 自建 SQLite | 同步口令 | 默认。无需账号，口令经 PBKDF2 派生为存档键 |
+| WorkBuddy 云 | 账号登录 / 邮箱验证码 | 沿用原账号体系；发布域（HTTPS）默认此项 |
+| 自定义 | 同步口令 | 指向任意实现本协议的服务器 |
+
+### 自建服务端协议
+
+`POST` + JSON，均允许跨域：
+
+| 接口 | 入参 | 出参 |
+| --- | --- | --- |
+| `/api/sync/ping` | — | `{ok, service:"hyrule-sync", ver}` |
+| `/api/sync/status` | `{pass}` | `{ok, exists, ver, updated, size, count}` |
+| `/api/sync/pull` | `{pass}` | `{ok, exists, data, ver, updated}` |
+| `/api/sync/push` | `{pass, data, baseVer}` | `{ok, ver}` 或 `409 {conflict:true, ver, updated}` |
+
+口令以 `PBKDF2-SHA256(pass, "hyrule-sync-v1", 120000)` 派生 64 位十六进制键，数据库不保存口令，也没有可逆等价物。`push` 用 `baseVer` 做乐观锁，版本不符返回 409，客户端确认后才覆盖。
+
+服务端为 `deploy/install.sh` 内联的 Python 标准库实现（`ThreadingHTTPServer` + `sqlite3` WAL），单文件、无第三方依赖，默认仅监听 `127.0.0.1:18711`，由 nginx `location ^~ /api/sync` 反代。
+
+### 一键部署
+
+在已部署本站点的机器上直接执行：
+
+```bash
+bash deploy/install.sh --scheme https --port 18443 --domain sync.example.com --letsencrypt
+```
+
+| 参数 | 作用 |
+| --- | --- |
+| `--scheme http\|https` | 对外协议，默认 http |
+| `--port N` | 对外端口，默认 18080 / 18443 |
+| `--domain D` `--email E` | 证书 CN 与 Let's Encrypt 邮箱 |
+| `--letsencrypt` / `--self-signed` | 证书来源；无证书时默认自签 |
+| `--cert` `--key` | 使用已有证书 |
+| `--name` `--internal-port` `--install-dir` `--data-dir` | 多实例并存 |
+| `--uninstall` `--purge` | 卸载 / 连数据一起删 |
+
+脚本幂等：重复执行覆盖配置，不影响同机其它站点；安装完自动轮询 `/api/sync/ping` 自检。
+
+App 的「云存储 → 自定义 → 一键部署」会生成一条等价命令，形如：
+
+```bash
+ssh -p 22 root@你的主机 "curl -fsSL http://<你的站点>/deploy/install.sh | sudo bash -s -- --scheme https --port 18443"
+```
+
+**必须说明的限制**：浏览器与 WebView 无法发起 SSH 连接，因此「在 App 内点一下就装好」在技术上不成立。本实现是生成命令、由你在自己的终端执行一次；密码不经过任何服务器——填入密码仅用于拼出本地 `sshpass` 命令，留空则由 `ssh` 交互询问。
+
+### 冲突处理
+
+WorkBuddy 云在登录或重开页面时**只比对，不自动写入**：
+
+| 情形 | 行为 |
+| --- | --- |
+| 云端无记录 | 上传本机存档 |
+| 本机为空、云端有内容 | 取回云端 |
+| 两侧一致 | 不做操作 |
+| 两侧都有且不同 | 停下来让用户选，列出两份进度 |
+
+未做选择前本地改动不上传；被替换的一份留底到 `map.backups`（最多 3 份），可随时恢复。自建云由版本号判定，收到 409 后弹确认框。
+
+### WorkBuddy 云配置
+
+`cloud-config.js` 三个值来自云服务 `publicConfig`：`endpoint`、`oauthRelayBaseUrl`、`publishableKey`。这些属于可公开的前端配置，`publishableKey` 只标识应用、不带权限；服务端按 **Origin 精确匹配**校验，数据隔离由数据库 RLS 完成。
+
+数据表 `map_saves`：`owner_id`（`DEFAULT auth.uid()`）、`done`、`names`、`links`（JSONB）、`updated_at`。RLS 四条策略均以 `owner_id = auth.uid()` 约束，前端不发送 `owner_id`。
+
+自建部署若要复用同一后端，可为 `/.cloud/` 配置反代并把 `Origin` 改写为发布域，再把主机填入 `proxyHosts`；邮箱验证码不依赖 WebCrypto，HTTP 环境可用。
 
 ## 数据与素材的授权边界
 
 本仓库分三类内容，授权状态各不相同，**不可一概而论**。
 
-| 内容 | 公开仓库 | 来源 | 授权状态 |
+| 内容 | 本仓库 | 来源 | 授权状态 |
 | --- | --- | --- | --- |
-| 代码（`index.html`、`app.js`、`cloud-sync.js`、`cloud-config.js`、`sw.js`、`android/`） | 包含 | 原创 | MIT，可自由使用、修改、商用 |
-| **点位数据（`data/markers.js`）** | **包含** | QuestFern（神庙）、游侠网互动地图接口（其余要素） | **非授权内容，见下节** |
-| 底图 `data/basemap.jpg` | 不包含 | 游戏地图贴图（`MrCheeze/botw-object-map`） | 版权归任天堂，仅私有仓库保留 |
-| 要素图标 `data/icons/` | 不包含 | 游侠网互动地图（游戏内造型） | 版权归原整理者，仅私有仓库保留 |
+| 代码（`index.html`、`app.js`、`i18n.js`、`cloud-*.js`、`sw.js`、`deploy/`、`android/`） | 包含 | 原创 | MIT，可自由使用、修改、商用 |
+| **点位数据（`data/markers.js`、`data/i18n-names.js`）** | **包含** | QuestFern、游侠网互动地图、objmap | **非授权内容，见下节** |
+| 底图 `data/basemap.jpg`、`data/totk-*.jpg` | 不包含 | 游戏地图贴图 | 版权归任天堂 |
+| 要素图标 `data/icons/` | 不包含 | 游侠网互动地图（游戏内造型） | 版权归原整理者 |
 
 ### 关于 `data/markers.js` 的重点说明
 
 这是本项目的核心数据，也是**授权状态最需要看清**的一部分。请在使用前读完本节。
 
-**它是什么。** 约 2900 条点位记录，每条包含归一化坐标与展示用文本：本体神庙 120 座（编号、名称、试炼名、塔区、世界坐标）、DLC 神庙 16 座、瞭望塔 15、任务 138、神兽 4、驿站 15、村庄 16、大妖精 5、研究所 2、回忆 23、宝箱 1315、怪物 254、营火 112、呀哈哈 900。
+**它是什么。** 约 2900 条点位记录，每条包含归一化坐标与展示用文本：本体神庙 120 座（编号、名称、试炼名、塔区、世界坐标）、DLC 16 座、瞭望塔 15、任务 138、神兽 4、驿站 15、村庄 16、大妖精 5、研究所 2、回忆 23、宝箱 1315、怪物 254、营火 112、呀哈哈 900。
 
-**它从哪来。** 神庙相关字段取自 `questfern.com` 的公开数据（`/data/shrines/botw/zh.json`），其标注基于游戏内神庙标记；其余要素的坐标与文本由 `zelda.ali213.net` 互动地图接口换算整理（缩放 2、旋转 90° 后与底图对齐）。换算与清洗脚本未随仓库分发。
+**它从哪来。** 神庙相关字段取自 `questfern.com` 公开数据；其余要素的坐标与文本由 `zelda.ali213.net` 互动地图接口换算整理（缩放 2、旋转 90° 后与底图对齐）；英文名取自 `MrCheeze/botw-object-map`，按坐标最近邻匹配（阈值 0.012 归一化单位）。换算与清洗脚本未随仓库分发。
 
 **它不是什么。** 它不是任天堂发布的官方数据，未获得任天堂、QuestFern 或游侠网的任何授权或背书。这些整理者对数据的汇编享有权利，本仓库引用它们**不构成授权**。
 
@@ -68,9 +168,9 @@ python -m http.server 8080
 
 **请不要做什么。** 不要将 `markers.js` 单独抽出用于商业产品或付费服务；不要再分发为「官方数据」或暗示获得授权；不要用于任何需要数据权利担保的场合。
 
-**为什么仍然公开。** 点位坐标属于事实性数据，相对于地图贴图与美术图标，其版权保护强度与侵权风险明显更低；同时它是本项目可用性的前提——没有它，公开仓库只剩一个空壳界面。这是一个有意识的取舍，不是疏忽。
+**为什么仍然公开。** 点位坐标属于事实性数据，相对于地图贴图与美术图标，其版权保护强度与侵权风险明显更低；同时它是本项目可用性的前提。这是有意识的取舍，不是疏忽。
 
-**权利主张与下架。** 若权利人认为本仓库的数据或素材侵犯其权利，请通过仓库 Issue 或提交者邮箱联系。核实后将立即移除相关内容，不做争辩。
+**权利主张与下架。** 若权利人认为本仓库的数据或素材侵犯其权利，请通过仓库 Issue 联系。核实后将立即移除相关内容，不做争辩。
 
 ## 坐标与投影
 
@@ -89,72 +189,11 @@ y = (-worldY + 5000) / 10000
 
 | 访问形态 | 通道 | 落点 |
 | --- | --- | --- |
-| 自建站点（`47.96.84.212:18080` / `:18443`） | 同源 `POST /api/feedback` | 服务器目录 `/var/www/hyrule-feedback/data/YYYY-MM-DD/` |
-| 安卓壳 | `POST http://47.96.84.212:18080/api/feedback`（壳内放开混合内容） | 同上 |
-| 发布域（`hyrule-map.app.workbuddy.host`） | 云数据库 `feedback` 表 | 云端 `public.feedback` |
+| 自建站点 | 同源 `POST /api/feedback` | `<站点>/var/www/<feedback>` 目录 |
+| 安卓壳 | `POST <自建站点>/api/feedback`（壳内放开混合内容） | 同上 |
+| 发布域 | 云数据库 `feedback` 表 | 云端 |
 
-服务器侧的目录与数据是分开的：站点根目录为 `/var/www/hyrule-map`，反馈落在 `/var/www/hyrule-feedback`，互不干扰，清理站点不会误删反馈。
-
-接收端为 `tools/feedback-server.py`（Python 3 标准库，无第三方依赖），由 systemd 单元 `hyrule-feedback.service` 常驻，仅监听 `127.0.0.1:18710`，nginx 以 `location ^~ /api/feedback` 反代；已配置 CORS 与 64 KB 上限。
-
-## 云服务接入## 云服务接入
-
-`cloud-config.js` 中三个值来自 WorkBuddy 云服务的 `publicConfig`：
-
-```js
-endpoint:         "https://<你的应用域名>"
-oauthRelayBaseUrl:"https://www.workbuddy.cn/v2/as/genie-baas/oauth"
-publishableKey:   "wbpk_<应用ID>_<随机串>"
-appOrigin:        "<你的应用域名>"
-```
-
-这些属于可公开的前端配置：`publishableKey` 只标识应用、不携带权限，服务端按 **Origin 精确匹配** 做第一道校验，真正的数据隔离由数据库 RLS 完成。
-
-数据表 `map_saves`，每用户一行：
-
-```sql
-owner_id    TEXT PRIMARY KEY DEFAULT auth.uid()
-owner_name  TEXT
-done        JSONB    -- 勾选进度
-names       JSONB    -- 名称校正
-links       JSONB    -- 绑定视频
-updated_at  TIMESTAMPTZ
-```
-
-RLS 开启，SELECT / INSERT / UPDATE / DELETE 四条策略全部以 `owner_id = auth.uid()` 约束。前端**不发送 `owner_id`**，由 `DEFAULT auth.uid()` 填充。
-
-### 存档冲突的处理
-
-登录或重新打开页面时**只比对，不自动写入**：
-
-| 情形 | 行为 |
-| --- | --- |
-| 云端无记录 | 上传本机存档 |
-| 本机为空、云端有内容 | 取回云端 |
-| 两侧内容一致 | 不做任何操作 |
-| 两侧都有内容且不同 | **停下来让用户选**，并列出两份存档的进度（已标记数、按类别前三项、名称校正与绑定视频数、更新时间） |
-
-未做选择前，本地的勾选变化**不会上传**，避免静默覆盖云端。选择后，被替换的一份会自动留底到 `map.backups`（最多 3 份），面板底部「本机备份」可随时恢复，恢复只写本机、不上传。
-
-### 登录方式与部署形态的关系
-
-| 部署形态 | 可用登录 | 原因 |
-| --- | --- | --- |
-| 应用发布域（如 `xxx.app.workbuddy.host`） | WorkBuddy 账号 OAuth + 邮箱验证码 | OAuth 的 `callback_url` 只接受发布地址 |
-| 自建服务器（自有域名/IP） | **邮箱验证码** | 平台拒绝自建地址的 OAuth 回调，邮箱验证码不依赖跳转 |
-
-自建部署若想让云请求命中同一后端，需在站点服务器上为 `/.cloud/` 配置反向代理并把 `Origin` 改写为发布域，再把该主机的 `host:port` 填入 `cloud-config.js` 的 `proxyHosts`：
-
-```nginx
-location ^~ /.cloud/ {
-    proxy_pass https://<你的应用域名>;
-    proxy_set_header Host <你的应用域名>;
-    proxy_set_header Origin https://<你的应用域名>;
-    proxy_ssl_server_name on;
-}
-```
-
-邮箱验证码不依赖 WebCrypto，因此 HTTP 环境同样可用；WorkBuddy OAuth 的 PKCE 依赖 `crypto.subtle`，**必须 HTTPS**。
+接收端为 Python 3 标准库实现，systemd 常驻，仅监听 `127.0.0.1`，nginx 以 `location ^~ /api/feedback` 反代，已配置 CORS 与 64 KB 上限。站点根目录与反馈目录分离，清理站点不会误删反馈。
 
 ## Android
 
@@ -166,21 +205,18 @@ export KS_DNAME="CN=..., O=..., C=CN"
 bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 ```
 
-需要 build-tools 34、platform-34、JDK 17，下载地址与目录约定见 `android/README.md`。
+需要 build-tools 34、platform-34、JDK 17，下载地址与目录约定见 `android/README.md`。本仓库不提供 APK 成品。
 
-壳层处理了三个必须解决的问题：
+壳层处理的六个问题：
 
-1. **Origin 必须是发布域名**：WebView 的 origin 设为应用发布域，`shouldInterceptRequest` 把页面资源映射到 `assets/www/`，仅 `.cloud/` 前缀放行给真实网络。这样既满足服务端 Origin 校验，`crypto.subtle` 也因 https 而可用。
-2. **`window.open` 在 WebView 中无效**：注入替换为 JS 桥，交给系统浏览器或哔哩哔哩客户端。
-3. **登录页必须留在 WebView 内**：`www.workbuddy.cn` 不能踢到系统浏览器，否则回跳拿不到会话。
-4. **返回键不退历史**：`onBackPressed` 只调用页面暴露的 `window.__shellBack()`——先关闭详情卡、图鉴、云面板、设置等界面层；无界面层可关时才是「再按一次退出」。不调用 `goBack()`，并在每次 `onPageFinished` 执行 `clearHistory()`，避免回退把页面带回旧状态（分享链接、登录页）而污染存档。
-5. **安全退出**：设置页「应用 → 安全退出」调用 `NativeBridge.exitApp()`，退出前先执行 `window.__flushSave()` 跳过 200ms 防抖直接落盘。
-6. **B 站视频走原生深链**：页面不再把 B 站链接交给系统默认处理。`NativeBridge.openVideo(url)` 由原生按以下顺序尝试，全部失败才回退浏览器：
-   `bilibili://video/{BV|av}`（指定 `tv.danmaku.bili`）→ 同上换 `tv.danmaku.bilibilihd` → 同上不指定包名 → `https://…`（指定包名）→ 系统浏览器。
-   搜索页走 `bilibili://search?keyword=`；`b23.tv` 短链先在子线程跟随 302 取真实地址再解析，超时 3 秒。
-   清单声明 `<queries>` 包可见性（Android 11+ 必需），启动采用 `startActivity` + 捕获 `ActivityNotFoundException`，不依赖 `resolveActivity`。
+1. **Origin 必须是发布域名**：WebView origin 设为发布域，`shouldInterceptRequest` 把资源映射到 `assets/www/`，仅 `.cloud/` 放行真实网络；既满足服务端 Origin 校验，`crypto.subtle` 也因 https 可用。
+2. **`window.open` 在 WebView 中无效**：注入 JS 桥，交给系统浏览器或哔哩哔哩客户端。
+3. **登录页必须留在 WebView 内**：`www.workbuddy.cn` 不能踢到外部浏览器，否则回跳拿不到会话。
+4. **返回键不退历史**：`onBackPressed` 只调用 `window.__shellBack()`，逐层关闭详情卡、图鉴、云面板、设置；无层可关时才「再按一次退出」，并在 `onPageFinished` 执行 `clearHistory()`。
+5. **安全退出**：调用 `NativeBridge.exitApp()`，退出前执行 `window.__flushSave()` 跳过 200ms 防抖直接落盘。
+6. **视频走原生深链**：`NativeBridge.openVideo(url)` 依次尝试 `bilibili://`（指定包名）→ 换包名 → 不指定包名 → `https://`（指定包名）→ 浏览器；搜索页走 `bilibili://search?keyword=`，`b23.tv` 短链先跟随 302 再解析。
 
-`sw.js` 在 APK 内被拦截返回 404——资源随包分发，Service Worker 只会让升级后仍显示旧缓存。
+`sw.js` 在 APK 内被拦截返回 404——资源随包分发，Service Worker 只会导致升级后仍显示旧缓存。
 
 ## 数据来源
 
@@ -189,6 +225,7 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 | 底图 | 游戏地图贴图（`MrCheeze/botw-object-map`），降采样至 4800×4000 |
 | 神庙名称 / 试炼 / 塔区 / 坐标 | `questfern.com` 公开数据 |
 | 驿站 / 村庄 / 宝箱 / 怪物 / 任务 / 回忆 | `zelda.ali213.net` 互动地图接口 |
+| 神庙 / 塔 / 驿站 / 村庄英文名 | `MrCheeze/botw-object-map`（最近邻匹配） |
 | 要素图标 | 同上（游戏内造型） |
 
 坐标换算、聚合与清洗脚本未随仓库分发，`data/markers.js` 为最终产物。
@@ -201,46 +238,41 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 | --- | --- |
 | 点位 | 152 座神庙：地表 120、天空 32 |
 | 数据来源 | `questfern.com/data/shrines/totk/zh.json`，平面坐标与游戏地图标记比对，误差 < 1.5 世界单位 |
-| 投影 | 与旷野之息同式：`x=(wx+6000)/12000`、`y=(-wy+5000)/10000`，`z` 为高度 |
+| 投影 | 与旷野之息同式，`z` 为高度 |
 | 配色 | 地表未通关琥珀 / 通关青绿；天空未通关蓝 / 通关浅蓝 |
 
-**三层底图**：地上、地下、天空各一张 4800×4000 的 JPG，由 `yalincc/totkmap` 离线包内的 z6 瓦片拼接（47×40 张，每张覆盖 256 世界单位），裁切掉 32×240 像素的空白边缘后重采样，与点位坐标严格同投影。三张图**不在本仓库**，见「素材」一节。
+**三层底图**：ground、depths、sky 各 4800×4000，按当前层自动切换，本仓库不包含。
 
 ## 已知限制
 
-- 官方从未公开「神庙编号 → 名称 → 坐标」的逐座对应表；DLC 16 座的点位与名称可能互换，详情页提供「名称校正」下拉。
+- 官方从未公开「神庙编号 → 名称 → 坐标」逐座对应表；DLC 16 座的点位与名称可能互换，详情页提供「名称校正」。
 - 路线指引是**静态方位**，不是实时导航：网页无法读取游戏内角色实时坐标。
-- 底图为风格化的游戏贴图降采样，非官方测绘成果。
-- 云同步的 Pull 以 `updated_at` 与本机最后改动时间比较，较新一方覆盖另一方；极端并发下仍可能出现覆盖。
+- 底图为风格化游戏贴图降采样，非官方测绘成果。
+- **英文模式下数据正文仍为中文**（怪物名、呀哈哈提示、任务描述），英文数据源不存在。
+- 发布域为 HTTPS，浏览器会拦截对 HTTP 自建服务器的请求；该域默认使用 WorkBuddy 云，自建云请用 APK 或自建站点。
+- 自签证书会被浏览器拒绝，跨设备使用 HTTPS 自建云需自有域名 + Let's Encrypt。
+- 地图在竖屏按宽度铺满，上下余量归入顶栏与进度条区域；不提供「铺满屏幕」模式，否则会裁掉约一半地图宽度。
+- 本仓库不含底图与图标，直接部署会显示空白底图与缺图标记。
 
-## 版本
+## 版本记录
 
-| 版本 | 要点 |
-| --- | --- |
-| 5.13 | 王国之泪三层地形底图（地上／地下／天空），随层切换 |
-| 5.12 | 图层细分 13 类，默认收起重类别；新增点位分享 |
-| 5.11 | 王泪全量点位 3552 个，三层 11 类 |
-| 5.10 | 移除语音播报 |
-| 5.9 | 王泪专属图标与层过滤 |
-| 5.8 | APK 返回键回退；壳内隐藏 WorkBuddy 登录 |
-| 5.7 | 新增王国之泪分页 |
-| 5.6 | APK origin 改为发布域 |
-| 5.5 | 接入云同步 |
-| 5.4 | 本体与 DLC 神庙分层 |
-| 5.3 | 任务图层可见化 |
+本项目共发布 27 个版本（v5.3 – v5.29），`versionCode` 1–27，签名一致，可逐级覆盖升级。**安装包不在本仓库分发**，仅私有完整仓库提供 Releases。
 
-### 安装包不在本仓库发布
+| 版本 | versionCode | 要点 |
+| --- | --- | --- |
+| 5.29 | 27 | 自定义存储一键部署（HTTP/HTTPS）；新增 `/api/sync/ping` |
+| 5.28 | 26 | 竖屏不再顶部悬空，地图在顶栏与底栏之间居中 |
+| 5.27 | 25 | 存储位置可随时切换，设置页新增入口 |
+| 5.26 | 24 | 云存档迁至自建 SQLite，新增存储位置选择 |
+| 5.25 | 23 | 多语言（简体中文 / English），攻略源按语言与地区切换 |
+| 5.24 | 22 | 神兽图标改用席卡纹样实拍矢量化素材 |
+| 5.23 | 21 | 神兽图标改为兽体造型，尺寸 32 → 38 |
+| 5.22 | 20 | 全部图层区分完成 / 未完成状态 |
 
-APK 打包了游戏地图贴图与要素图标，属于非授权素材。为避免公开分发，本仓库**不提供、也不保留任何 APK 或素材下载**：
-
-- 历史 Release 已全部删除；
-- `data/` 仅保留 `markers.js` 与 `totk.js`（坐标数据）；
-- 安装包由作者在**私有仓库**另行保存，本仓库不设镜像。
-
-要自行构建 APK：按本文「素材」一节补齐 `data/basemap.jpg`、`data/icons/`、`data/totk-*.jpg`，再执行 `android/build.sh`（需自备 JDK 与 Android SDK 构建工具）。
+更早版本（5.3–5.21）见提交历史，要点为：云同步、本体/DLC 分层、王泪分页与全量点位、三层底图、原生视频深链、安全退出等。
 
 ## 许可
 
-代码部分（`index.html`、`app.js`、`cloud-sync.js`、`cloud-config.js`、`sw.js`、`android/`）采用 MIT 许可，见 `LICENSE`。
+代码部分（`index.html`、`app.js`、`i18n.js`、`cloud-config.js`、`cloud-sync.js`、`cloud-self.js`、`feedback.js`、`sw.js`、`deploy/`、`android/`）采用 MIT 许可，见 `LICENSE`。
 
-**数据与图像素材不在 MIT 范围内**，版权归任天堂及 QuestFern、游侠网等整理者所有。仓库中包含这些素材仅用于个人游玩辅助；如需商业使用或再分发，请自行取得授权。收到权利人通知将立即移除相关内容。
+**数据与图像素材不在 MIT 范围内**，版权归任天堂及 QuestFern、游侠网等整理者所有。仓库中包含的点位数据仅用于个人游玩辅助；如需商业使用或再分发，请自行取得授权。收到权利人通知将立即移除相关内容。
