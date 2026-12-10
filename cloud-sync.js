@@ -458,8 +458,9 @@
     var close = byId("btnCloseCloud");
     if (btn && panel) {
       btn.addEventListener("click", function () {
-        /* 存储位置为自建云时，交给 cloud-self.js 的面板 */
-        if (window.SelfCloud && window.SelfCloud.provider() !== "workbuddy") {
+        /* 统一先进入「云存储」面板，存储位置可在其中随时切换；
+           面板内再跳转到 WorkBuddy 云登录。 */
+        if (window.SelfCloud) {
           window.SelfCloud.open();
           return;
         }

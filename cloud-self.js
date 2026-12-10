@@ -152,9 +152,18 @@
         "</div>" +
         "</div>";
     } else {
-      html += '<div class="sec"><div class="item" style="display:block"><div class="is" style="line-height:1.75">' +
-        T("WorkBuddy 云沿用原有登录流程，关闭本面板后可在云同步面板中登录。") + "</div></div></div>";
+      html += '<div class="sec"><h3>' + T("WorkBuddy 云") + "</h3>" +
+        '<div class="item" style="display:block"><div class="is" style="line-height:1.75">' +
+        T("沿用原有账号体系：登录后自动上传，换设备登录同一账号即可取回。") + "</div></div>" +
+        '<div style="padding:4px 0 8px"><button class="btn btn-primary" id="scOpenWb" style="width:100%;height:40px">' +
+        T("打开 WorkBuddy 云同步") + "</button></div>" +
+        "</div>";
     }
+
+    /* 切换位置的通用说明 */
+    html += '<div class="sec"><div class="mini" style="text-align:left;padding:0 4px;line-height:1.7">' +
+      T("存储位置可随时切换；切换只改变云端去向，本机进度不受影响。已上传的旧存档不会自动迁移，需在新位置重新上传。") +
+      "</div></div>";
 
     if (p !== "workbuddy" && mixedBlocked(base())) {
       html += '<div class="sec"><div class="item" style="display:block"><div class="is" style="line-height:1.7;color:#ffb04a">' +
@@ -225,6 +234,9 @@
 
     var pullBtn = $("scPull");
     if (pullBtn) pullBtn.addEventListener("click", function () { pull(false); });
+
+    var wb = $("scOpenWb");
+    if (wb) wb.addEventListener("click", openWorkBuddy);
 
     var auto = $("scAuto");
     if (auto) auto.addEventListener("click", function () {
@@ -314,9 +326,32 @@
       var p = $("selfCloud");
       if (!p) { toast("云存储面板未加载"); return; }
       p.classList.add("open");
+      syncSettingsRow();
     } catch (e) {
       toast("云存储面板异常：" + (e && e.message ? e.message : e));
     }
+  }
+
+  function openWorkBuddy() {
+    var pnl = $("cloudPanel");
+    try {
+      if (window.CloudSync && typeof window.CloudSync.render === "function") window.CloudSync.render();
+    } catch (e) { /* 忽略 */ }
+    var self = $("selfCloud");
+    if (self) self.classList.remove("open");
+    if (pnl) pnl.classList.add("open");
+    syncSettingsRow();
+  }
+
+  /* 设置页「存储位置」行的文字 */
+  function provLabel() {
+    var p = provider();
+    return p === "workbuddy" ? T("WorkBuddy 云") : (p === "custom" ? T("自定义") : T("阿里云"));
+  }
+
+  function syncSettingsRow() {
+    var el = $("cloudProvText");
+    if (el) el.textContent = provLabel() + (provider() === "custom" && ls(K_URL) ? " · " + ls(K_URL) : "");
   }
 
   function close() {
@@ -330,6 +365,9 @@
     document.addEventListener("DOMContentLoaded", function () {
       var c = $("scClose");
       if (c) c.addEventListener("click", close);
+      var sp = $("btnCloudProv");
+      if (sp) sp.addEventListener("click", open);
+      syncSettingsRow();
       /* 本地改动后自动上传 */
       if (window.CloudSync && typeof window.CloudSync.onLocalChange === "function") {
         var orig = window.CloudSync.onLocalChange;
