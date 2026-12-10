@@ -457,7 +457,15 @@
     var panel = byId("cloudPanel");
     var close = byId("btnCloseCloud");
     if (btn && panel) {
-      btn.addEventListener("click", function () { render(); panel.classList.add("open"); });
+      btn.addEventListener("click", function () {
+        /* 存储位置为自建云时，交给 cloud-self.js 的面板 */
+        if (window.SelfCloud && window.SelfCloud.provider() !== "workbuddy") {
+          window.SelfCloud.open();
+          return;
+        }
+        render();
+        panel.classList.add("open");
+      });
     }
     if (close && panel) {
       close.addEventListener("click", function () { panel.classList.remove("open"); });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
-<meta name="app-version" content="5.25">
+<meta name="app-version" content="5.26">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
@@ -492,6 +492,18 @@ input,textarea{font-family:inherit;color:inherit}
     <div class="dlist" id="cloudBody"></div>
   </section>
 
+  <!-- 云存储（自建） -->
+  <section class="drawer" id="selfCloud">
+    <div class="dhead">
+      <h2>云存储</h2>
+      <div style="flex:1"></div>
+      <button class="iconbtn" id="scClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlist" id="scBody"></div>
+  </section>
+
   <!-- 问题与建议 -->
   <section class="drawer" id="fbPanel">
     <div class="dhead">
@@ -653,7 +665,7 @@ input,textarea{font-family:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <div class="mini" style="margin:20px 0 8px">v5.25 · 离线可用</div>
+      <div class="mini" style="margin:20px 0 8px">v5.26 · 离线可用</div>
     </div>
   </section>
 
@@ -668,6 +680,7 @@ input,textarea{font-family:inherit;color:inherit}
 <script src="i18n.js"></script>
 <script src="app.js"></script>
 <script defer src="cloud-sync.js"></script>
-<script defer src="feedback.js?v=5.25"></script>
+<script defer src="cloud-self.js?v=5.26.2"></script>
+<script defer src="feedback.js?v=5.26"></script>
 </body>
 </html>
