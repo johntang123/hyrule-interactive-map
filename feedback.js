@@ -12,7 +12,8 @@
   var KIND_NAME = { bug: "问题", idea: "建议", other: "其他" };
 
   function $(id) { return document.getElementById(id); }
-  function toast(m) { if (typeof window.__toast === "function") window.__toast(m); }
+  function T(x) { return window.I18N ? window.I18N.t(x) : x; }
+  function toast(m) { if (typeof window.__toast === "function") window.__toast(T(m)); }
   function msg(t) { var el = $("fbMsg"); if (el) el.textContent = t; }
 
   function endpoint() {
@@ -60,18 +61,20 @@
   function done(id, viaCloud) {
     $("fbBody").value = "";
     $("fbContact").value = "";
-    msg("已提交" + (id ? "，编号 " + id : "") + (viaCloud ? "（云端）" : "") + "。感谢反馈。");
+    msg(T("已提交") + (id ? (window.I18N && window.I18N.lang() !== "zh" ? ", ID " : "，编号 ") + id : "") +
+      (viaCloud ? (window.I18N && window.I18N.lang() !== "zh" ? " (cloud)" : "（云端）") : "") +
+      T("。感谢反馈。"));
     toast("提交成功");
   }
 
   async function send() {
     var bodyEl = $("fbBody");
     var body = (bodyEl.value || "").trim();
-    if (body.length < 4) { msg("请至少填写 4 个字，便于定位问题。"); bodyEl.focus(); return; }
+    if (body.length < 4) { msg(T("请至少填写 4 个字，便于定位问题。")); bodyEl.focus(); return; }
 
     var btn = $("btnFbSend");
     btn.disabled = true;
-    msg("提交中…");
+    msg(T("提交中…"));
 
     var payload = {
       kind: KIND,
@@ -96,15 +99,14 @@
         done(d.id, false);
       } else {
         if (!window.CloudSync || !window.CloudSync.submitFeedback) {
-          throw new Error("当前环境未提供提交通道");
+          throw new Error(T("当前环境未提供提交通道"));
         }
         var res = await window.CloudSync.submitFeedback(payload);
         if (!res.ok) throw new Error(res.error || "提交失败");
         done("", true);
       }
     } catch (e) {
-      msg("提交失败：" + (e && e.message ? e.message : "网络异常") +
-        "。内容已保留，可稍后重试，或复制内容另存。");
+      msg(T("提交失败：") + (e && e.message ? e.message : T("网络异常")) + T("。内容已保留，可稍后重试，或复制内容另存。"));
     } finally {
       btn.disabled = false;
     }

@@ -62,6 +62,13 @@
   }
 
   /* ---------------- 常量 ---------------- */
+  /* 多语言：文案统一走 T()，点位名走 NAME()，视频源由 I18N 判定 */
+  const T = (s) => (window.I18N ? window.I18N.t(s) : s);
+  const NAME = (id, fb) => (window.I18N ? window.I18N.nameOf(id, fb) : (fb || ""));
+  const GUIDE_URL = (term) => (window.I18N ? window.I18N.guideUrl(term)
+    : "https://search.bilibili.com/all?keyword=" + encodeURIComponent(term));
+  const IS_YT = () => !!(window.I18N && window.I18N.videoSource() === "youtube");
+
   const ASPECT = D.map.aspect || 0.833333;
   const FSANS = '"HarmonyOS Sans SC","PingFang SC","Noto Sans SC",system-ui,sans-serif';
 
@@ -97,7 +104,7 @@
   const isShrine = (k) => k === "shrine" || k === "shrine_dlc";
   const KCOL = {};
   const KNAME = {};
-  KORDER.forEach(k => { KCOL[k] = LAYERS[k].color; KNAME[k] = LAYERS[k].name; });
+  KORDER.forEach(k => { KCOL[k] = LAYERS[k].color; KNAME[k] = T(LAYERS[k].name); });
 
   if (IS_TOTK) {
     const TZ = {
@@ -117,7 +124,7 @@
     };
     KORDER.forEach(k => {
       if (!TZ[k]) return;
-      KNAME[k] = TZ[k][0];
+      KNAME[k] = T(TZ[k][0]);
       KCOL[k] = TZ[k][1];
       LAYERS[k].icon = TZ[k][2];
       LAYERS[k].color = TZ[k][1];
@@ -227,6 +234,7 @@
     tintCache[ck] = { cv: cv, ready: false };
     const base = getIcon(key);
     const paint = () => {
+      if (!(base.naturalWidth || base.width)) { base.addEventListener("load", paint); return; }
       const c = cv.getContext("2d");
       c.clearRect(0, 0, 64, 64);
       const bw = base.naturalWidth || 64, bh = base.naturalHeight || 64;
@@ -245,7 +253,7 @@
       requestDraw();
     };
     /* SVG 常无 intrinsic 尺寸：complete 为真但 naturalWidth 为 0，需一并放行 */
-    if (base.complete) paint();
+    if (base.complete && (base.naturalWidth || base.width)) paint();
     else base.addEventListener("load", paint);
     return tintCache[ck];
   }
@@ -654,7 +662,7 @@
   }
 
   function shrineName(m) {
-    return store.names[m.id] || m.name || "神庙";
+    return store.names[m.id] || NAME(m.id, m.name) || T("神庙");
   }
 
   /* ---------------- 统计 ---------------- */
@@ -743,54 +751,56 @@
     if (isShrine(m.kind)) {
       $("sName").textContent = shrineName(m);
       if (IS_TOTK) {
-        const LN = { ground: "地上", underground: "地下", sky: "天空" };
-        $("sType").textContent = (KNAME[m.kind] || "点位") + " · " + (LN[m.layer] || "地上");
+        const LN = { ground: T("地上"), underground: T("地下"), sky: T("天空") };
+        $("sType").textContent = (KNAME[m.kind] || T("点位")) + " · " + (LN[m.layer] || T("地上"));
       } else {
-        $("sType").textContent = (m.special ? "特殊神庙 · " : (m.dlc ? "英杰们的诗篇 · DLC 神庙 · " : "本体神庙 · ")) + (m.area || "海拉鲁");
+        $("sType").textContent = (m.special ? T("特殊神庙 · ") : (m.dlc ? T("英杰们的诗篇 · DLC 神庙 · ") : T("本体神庙 · "))) + T(m.area || "海拉鲁");
       }
     } else if (m.kind === "korok") {
-      $("sName").textContent = "呀哈哈";
-      $("sType").textContent = (m.place ? m.place + " · " : "") + "第 " + m.idx + " 颗";
+      $("sName").textContent = T("呀哈哈");
+      $("sType").textContent = (m.place ? T(m.place) + " · " : "") + (window.I18N && window.I18N.lang() !== "zh"
+        ? "#" + m.idx : "第 " + m.idx + " 颗");
     } else if (m.kind === "quest") {
-      $("sName").textContent = m.name;
-      $("sType").textContent = (QKIND[m.questKind] || "任务") +
-        (m.more && m.more.length ? " · 同点位 " + (m.more.length + 1) + " 个任务" : "");
+      $("sName").textContent = NAME(m.id, m.name);
+      $("sType").textContent = T(QKIND[m.questKind] || "任务") +
+        (m.more && m.more.length ? (window.I18N && window.I18N.lang() !== "zh"
+          ? " · " + (m.more.length + 1) + " quests here" : " · 同点位 " + (m.more.length + 1) + " 个任务") : "");
     } else {
-      $("sName").textContent = m.name;
-      $("sType").textContent = KNAME[m.kind] || "地标";
+      $("sName").textContent = NAME(m.id, m.name);
+      $("sType").textContent = KNAME[m.kind] || T("地标");
     }
 
     const rows = [];
     if (isShrine(m.kind)) {
-      if (m.trial) rows.push(["试炼", m.trial]);
-      if (IS_TOTK && m.en) rows.push(["英文名", m.en]);
-      if (IS_TOTK && m.coordText) rows.push(["游戏坐标", m.coordText]);
-      if (m.quest) rows.push(["挑战", m.quest]);
+      if (m.trial) rows.push([T("试炼"), m.trial]);
+      if (IS_TOTK && m.en) rows.push([T("英文名"), m.en]);
+      if (IS_TOTK && m.coordText) rows.push([T("游戏坐标"), m.coordText]);
+      if (m.quest) rows.push([T("挑战"), m.quest]);
       if (IS_TOTK) {
-        if (m.cat) rows.push(["类别", m.cat]);
-        rows.push(["序号", "#" + String(m.idx)]);
+        if (m.cat) rows.push([T("类别"), m.cat]);
+        rows.push([T("序号"), "#" + String(m.idx)]);
       } else {
-        rows.push(["塔区", m.area || "—"]);
-        rows.push(["编号", "#" + String(m.idx).padStart(3, "0")]);
+        rows.push([T("塔区"), T(m.area) || "—"]);
+        rows.push([T("编号"), "#" + String(m.idx).padStart(3, "0")]);
       }
     } else if (m.kind === "korok") {
-      if (m.place) rows.push(["地区", m.place]);
-      rows.push(["编号", "#" + String(m.idx).padStart(3, "0") + " / 900"]);
+      if (m.place) rows.push([T("地区"), m.place]);
+      rows.push([T("编号"), "#" + String(m.idx).padStart(3, "0") + " / 900"]);
     }
-    rows.push(["坐标", fmtCoord(m)]);
+    rows.push([T("坐标"), fmtCoord(m)]);
     $("sMeta").innerHTML = rows.map(r =>
       "<dt>" + r[0] + "</dt><dd" + (r[0] === "坐标" ? ' class="mono"' : "") + ">" + r[1] + "</dd>"
     ).join("");
 
     let note = m.note || "";
     if (m.kind === "quest" && m.more && m.more.length) {
-      note += "\n\n同一点位另有：";
+      note += "\n\n" + T("同一点位另有：");
       m.more.forEach(q => { note += "\n· " + q.name + (q.note ? "：" + q.note : ""); });
     }
     if (m.questInfo) {
       const q = m.questInfo.split("｜");
-      note = "神庙挑战「" + m.quest + "」\n起点：" + (q[0] || "—") +
-             "　委托者：" + (q[1] || "—") + "\n" + (q[2] || "") +
+      note = T("神庙挑战") + ": " + m.quest + "\n" + T("起点") + ": " + (q[0] || "—") +
+             "  " + T("委托者") + ": " + (q[1] || "—") + "\n" + (q[2] || "") +
              (m.note ? "\n" + m.note : "");
     }
     $("sNote").style.display = note ? "block" : "none";
@@ -799,9 +809,9 @@
 
     const done = !!store.done[m.id];
     $("btnDone").classList.toggle("is-done", done);
-    $("btnDoneTxt").textContent = done ? "已完成" : "标记完成";
-    $("btnVideoTxt").textContent = store.links[m.id] ? "播放已绑定视频" : "B 站看攻略";
-    $("sMini").textContent = "检索词：" + buildKw(m);
+    $("btnDoneTxt").textContent = done ? T("已完成") : T("标记完成");
+    $("btnVideoTxt").textContent = store.links[m.id] ? T("播放已绑定视频") : T(IS_YT() ? "YouTube 看攻略" : "B 站看攻略");
+    $("sMini").textContent = T("检索词：") + buildKw(m);
 
     renderNamePicker(m);
     guideOpen = false;
@@ -879,6 +889,17 @@
 
   /* ---------------- 视频 ---------------- */
   function buildKw(m) {
+    const en = !window.I18N || window.I18N.lang() !== "zh";
+    const game = en ? (IS_TOTK ? "Tears of the Kingdom" : "Breath of the Wild") : "旷野之息";
+    const nm = NAME(m.id, m.name) || "";
+    if (en) {
+      if (isShrine(m.kind)) return "Zelda " + game + " " + nm.replace(/ Shrine$/, "") + " shrine guide";
+      if (m.kind === "korok") return "Zelda " + game + " korok " + (m.place || "");
+      if (m.kind === "beast") return "Zelda " + game + " " + nm + " Divine Beast guide";
+      if (m.kind === "tower") return "Zelda " + game + " " + nm + " tower";
+      if (m.kind === "quest") return "Zelda " + game + " " + nm + " quest guide";
+      return "Zelda " + game + " " + nm;
+    }
     if (isShrine(m.kind)) return "塞尔达传说 旷野之息 " + shrineName(m) + " 攻略";
     if (m.kind === "korok") return "塞尔达传说 旷野之息 呀哈哈 " + (m.place || "位置");
     if (m.kind === "beast") return "塞尔达传说 旷野之息 " + m.name + " 神兽 攻略";
@@ -890,6 +911,17 @@
   function openBili(m) {
     const custom = store.links[m.id];
     const bridge = window.NativeBridge;
+
+    /* 非中文语言或非中国大陆区域：改用 YouTube 搜索 */
+    if (IS_YT()) {
+      if (custom) {
+        if (bridge && bridge.openVideo) bridge.openVideo(custom);
+        else window.open(custom, "_blank");
+        return;
+      }
+      window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(buildKw(m)), "_blank");
+      return;
+    }
 
     /* 安卓壳：交给原生决定 —— 已装 B 站则拉起 App 视频页，未装才回退浏览器 */
     if (custom) {
@@ -1033,7 +1065,7 @@
         const items = markers.filter(m => m.kind === tab && m.towerId === tw.id && !m.special);
         if (!items.length) return;
         const st = stat[tw.id];
-        const grpTitle = tw.name ? (tw.area + " · " + tw.name) : (tw.area || "未分区");
+        const grpTitle = tw.name ? (T(tw.area) + " · " + NAME("t_" + tw.id, tw.name)) : (T(tw.area) || T("未分区"));
         html += '<div class="grp"><h3>' + grpTitle + "<span>" + st.done + " / " + st.total + "</span></h3>";
         items.forEach(m => {
           const done = !!store.done[m.id];
@@ -1054,17 +1086,23 @@
         "900 颗均为游戏内实体坐标，每颗带所在地区与解谜方法。地图缩放至 2.7 倍以上显示，点击即可查看解法并勾选。</div></div>";
     } else {
       const items = markers.filter(m => m.kind === tab)
-        .filter(m => !kw || m.name.toLowerCase().includes(kw) || (m.note || "").toLowerCase().includes(kw));
-      if (!items.length) html = '<div class="mini" style="padding:30px 0">无匹配结果</div>';
+        .filter(m => {
+          if (!kw) return true;
+          const zh = (m.name || "").toLowerCase().includes(kw);
+          const en = (NAME(m.id, "") || "").toLowerCase().includes(kw);
+          return zh || en || (m.note || "").toLowerCase().includes(kw);
+        });
+      if (!items.length) html = '<div class="mini" style="padding:30px 0">' + T("无匹配结果") + '</div>';
       else {
-        html += '<div class="grp"><h3>' + (KNAME[tab] || "地标") + "<span>" + items.length + " 项</span></h3>";
+        html += '<div class="grp"><h3>' + (KNAME[tab] || T("地标")) + "<span>" + items.length +
+          (window.I18N && window.I18N.lang() !== "zh" ? " items" : " 项") + "</span></h3>";
         items.forEach(m => {
           const done = !!store.done[m.id];
           html += '<div class="row ' + (done ? "done" : "") + '" data-id="' + m.id + '">' +
             '<div class="rdot" style="color:' + (KCOL[m.kind] || "#9fb8c8") + '"></div>' +
-            '<div class="rname">' + m.name +
+            '<div class="rname">' + NAME(m.id, m.name) +
             (m.kind === "quest" ? ' <i style="display:inline;color:#ffd166">' + (QKIND[m.questKind] || "") +
-              (m.more && m.more.length ? " · 同点 " + (m.more.length + 1) : "") + "</i>" : "") +
+              (m.more && m.more.length ? ((window.I18N && window.I18N.lang() !== "zh") ? " · +" + m.more.length : " · 同点 " + (m.more.length + 1)) : "") + "</i>" : "") +
             (m.note ? "<i>" + (m.note.length > 38 ? m.note.slice(0, 38) + "…" : m.note) + "</i>" : "") + "</div>" +
             '<div class="chk" data-chk="' + m.id + '"><svg viewBox="0 0 24 24"><path d="M4.5 12.6l4.6 4.6L19.5 6.8"/></svg></div>' +
             "</div>";
@@ -1117,7 +1155,7 @@
   let toastTimer = 0;
   function toast(msg) {
     const el = $("toast");
-    el.textContent = msg;
+    el.textContent = T(msg);
     el.classList.add("on");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("on"), 1900);
@@ -1164,13 +1202,13 @@
     $("ringPct").textContent = Math.round(r * 100) + "%";
     if (IS_TOTK) {
       const tk = totkSplit();
-      if ($("hudBase")) $("hudBase").textContent = "地上 " + tk.ground.done + "/" + tk.ground.total;
+      if ($("hudBase")) $("hudBase").textContent = T("地上") + " " + tk.ground.done + "/" + tk.ground.total;
       if ($("hudDlc")) $("hudDlc").textContent =
         "地下 " + tk.underground.done + "/" + tk.underground.total +
         " · 空 " + tk.sky.done + "/" + tk.sky.total;
     } else {
       const sp = shrineSplit();
-      if ($("hudBase")) $("hudBase").textContent = "本体 " + sp.base.done + "/" + sp.base.total;
+      if ($("hudBase")) $("hudBase").textContent = T("本体") + " " + sp.base.done + "/" + sp.base.total;
       if ($("hudDlc")) $("hudDlc").textContent = "DLC " + sp.dlc.done + "/" + sp.dlc.total;
     }
   }
@@ -1276,7 +1314,7 @@
       store.names[selected.id] = e.target.value;
       persist();
       $("sName").textContent = e.target.value;
-      $("sMini").textContent = "检索词：" + buildKw(selected);
+      $("sMini").textContent = T("检索词：") + buildKw(selected);
       toast("已校正为「" + e.target.value + "」");
       renderList();
     });
@@ -1312,7 +1350,7 @@
         toast("已绑定该条目的专属视频");
       }
       persist();
-      $("btnVideoTxt").textContent = store.links[selected.id] ? "播放已绑定视频" : "B 站看攻略";
+      $("btnVideoTxt").textContent = store.links[selected.id] ? T("播放已绑定视频") : T(IS_YT() ? "YouTube 看攻略" : "B 站看攻略");
     });
 
     $("btnCodex").addEventListener("click", () => { renderList(); $("drawer").classList.add("open"); });
@@ -1568,7 +1606,11 @@
     $("baseName").textContent = "游戏原版地图";
     [...$("segVideo").children].forEach(x => x.classList.toggle("on", x.dataset.v === store.set.videoMode));
     $("swOnlyUndone").classList.toggle("on", onlyUndone);
-    $("kwSample").textContent = "例：" + buildKw({ kind: "shrine", name: "玛·奥努神庙" });
+    $("kwSample").textContent = T("例：") + buildKw({ kind: "shrine", id: "s_41", name: "玛·奥努神庙" });
+    /* 非中文或非大陆：说明改为 YouTube */
+    if ($("videoHint") && IS_YT()) {
+      $("videoHint").textContent = T("攻略通过 YouTube 搜索打开；APP 优先模式仅对 B 站生效");
+    }
     requestDraw();
 
     /* 分享链接：?p=s_1234 直接定位并展开该点位 */

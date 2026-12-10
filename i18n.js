@@ -1,0 +1,404 @@
+/* 海拉鲁互动地图 · 多语言模块
+ * 设计要点：
+ *  1. 语言只存 localStorage（key: hyrule.lang），值为 zh / en / auto；
+ *  2. 切换语言直接整页重载，避免局部重渲染遗漏，动态文案统一走 t()；
+ *  3. 静态文案按「中文原文 → 译文」查表，遍历文本节点替换，不改 HTML 结构；
+ *  4. 点位名称：中文用数据自带的译名，其它语言查 data/i18n-names.js 的官方英文名；
+ *  5. 视频跳转：非中文语言 或 非中国大陆区域 → YouTube 搜索，否则 B 站搜索。
+ */
+(function () {
+  "use strict";
+
+  var LANG_KEY = "hyrule.lang";          /* auto | zh | en */
+  var CN_TZ = ["Asia/Shanghai", "Asia/Chongqing", "Asia/Harbin", "Asia/Urumqi", "PRC"];
+
+  var DICT = {
+    /* ---------- 顶栏 / 通用 ---------- */
+    "海拉鲁互动地图": "Hyrule Interactive Map",
+    "旷野": "Breath of the Wild",
+    "王泪": "Tears of the Kingdom",
+    "云同步": "Cloud Sync",
+    "搜索": "Search",
+    "设置": "Settings",
+    "关闭": "Close",
+    "放大": "Zoom in",
+    "缩小": "Zoom out",
+    "复位": "Reset view",
+    "查看达成率": "Completion",
+    "反馈": "Feedback",
+    "图鉴": "Codex",
+    "出发": "Go",
+    "全部": "All",
+    "英文名": "English name",
+    "游戏坐标": "In-game coords",
+    "挑战": "Shrine quest",
+    "类别": "Category",
+    "序号": "No.",
+    "塔区": "Region",
+    "编号": "No.",
+    "地区": "Area",
+    "检索词：": "Search keywords: ",
+    "要求": "Requirement",
+    "同点位": "Same spot",
+    "挑战·": "Quest · ",
+    "同一点位另有：": "Also at this spot:",
+    "例：": "e.g. ",
+    "自动跟随系统语言；切换后页面会重新载入。非中文语言或非中国大陆区域时，攻略跳转使用 YouTube。": "Follows your system language by default. Switching reloads the page. Outside Chinese or outside mainland China, guides open on YouTube.",
+    "攻略通过 YouTube 搜索打开；APP 优先模式仅对 B 站生效": "Guides open as a YouTube search. The app-first option applies to Bilibili only.",
+    "神庙挑战": "Shrine quest",
+    "起点": "Start",
+    "委托者": "Given by",
+
+    /* ---------- 图层名 ---------- */
+    "本体神庙": "Shrines",
+    "DLC 神庙": "DLC Shrines",
+    "瞭望塔": "Sheikah Towers",
+    "任务": "Quests",
+    "神兽": "Divine Beasts",
+    "回忆": "Memories",
+    "驿站": "Stables",
+    "村庄": "Villages",
+    "大妖精": "Great Fairies",
+    "研究所": "Tech Labs",
+    "宝箱": "Chests",
+    "怪物": "Monsters",
+    "营火": "Campfires",
+    "呀哈哈": "Koroks",
+    "树根": "Lightroots",
+    "洞穴": "Caves",
+    "井": "Wells",
+    "设施": "Devices",
+    "装备": "Equipment",
+
+    /* ---------- 详情卡 ---------- */
+    "名称校正": "Rename",
+    "B 站看攻略": "Guide on Bilibili",
+    "YouTube 看攻略": "Guide on YouTube",
+    "标记完成": "Mark done",
+    "已完成": "Done",
+    "定位居中": "Center on map",
+    "路线指引": "Route hint",
+    "绑定视频": "Bind video",
+    "播放已绑定视频": "Play bound video",
+    "分享此点": "Share this point",
+    "以地图正北为基准的直线方位；游戏内坐标可直接对照游戏地图左上角。": "Bearing and straight-line distance, north-up. In-game coordinates match the top-left corner of the in-game map.",
+    "坐标": "Coordinates",
+    "类型": "Type",
+    "本体神庙 · ": "Shrine · ",
+    "英杰们的诗篇 · DLC 神庙 · ": "Champions' Ballad · DLC Shrine · ",
+    "特殊神庙 · ": "Special Shrine · ",
+    "和风": "Fair weather",
+
+    /* ---------- 图鉴 ---------- */
+    "图鉴 · 查漏": "Codex · Checklist",
+    "搜索神庙 / 地标 / 区域": "Search shrines, landmarks, regions",
+    "全图呀哈哈": "All Koroks",
+    "神庙已通关": "shrines completed",
+    "本体": "Base",
+    "DLC": "DLC",
+    "未分区": "Ungrouped",
+
+    /* ---------- 达成率 ---------- */
+    "达成率": "Completion rate",
+    "达成率按已勾选条目实时计算，含 14 类要素（本体神庙与 DLC 神庙分列）。": "Live completion based on checked entries across 14 categories (base and DLC shrines counted separately).",
+    "宝箱、怪物、营火等为可选统计项，未勾选不影响神庙与呀哈哈的完成度。": "Chests, monsters and campfires are optional and do not affect shrine or Korok completion.",
+    "进度保存在本机，可通过设置页导出备份或同步码迁移。": "Progress is stored on this device. Use Settings to export a backup or migrate with a sync code.",
+
+    /* ---------- 设置 ---------- */
+    "底图": "Basemap",
+    "底图来源": "Basemap source",
+    "游戏原版海拉鲁地形图（4800×4000），11 类要素与图标均按像素对齐；也可载入自备图片": "Official Hyrule terrain map (4800×4000); all 11 marker layers are pixel-aligned. You may load your own image.",
+    "当前：": "Current: ",
+    "游戏原版地图": "Official map",
+    "载入图片": "Load image",
+    "视频跳转": "Video links",
+    "打开方式": "Open with",
+    "APP 优先会尝试唤起哔哩哔哩客户端，失败自动回落浏览器": "App first tries the Bilibili app, then falls back to the browser.",
+    "浏览器": "Browser",
+    "APP 优先": "App first",
+    "搜索词模板": "Search template",
+    "显示": "Display",
+    "只显示未发现": "Only undiscovered",
+    "隐藏已勾选的标记，只留待查项，效果同游戏内「未发现」": "Hide checked markers and keep only pending ones, like \"undiscovered\" in game.",
+    "数据": "Data",
+    "同步码": "Sync code",
+    "生成一段短码，在另一台设备粘贴即可还原全部勾选": "Generate a short code and paste it on another device to restore all progress.",
+    "生成": "Generate",
+    "输入同步码": "Enter sync code",
+    "粘贴他机的同步码覆盖当前进度": "Paste a code from another device to overwrite current progress.",
+    "输入": "Apply code",
+    "进度备份": "Backup",
+    "导出为 JSON，可在其他设备导入（含名称校正与绑定视频）": "Export as JSON and import elsewhere, including renames and bound videos.",
+    "导出": "Export",
+    "导入进度": "Import progress",
+    "覆盖当前勾选与绑定视频": "Overwrite current checks and bound videos.",
+    "导入": "Import",
+    "清空进度": "Clear progress",
+    "不可撤销": "Irreversible",
+    "清空": "Clear",
+    "应用": "App",
+    "退出应用": "Quit app",
+    "先写入本机存档再退出，避免系统回收进程丢失最后一次勾选": "Writes local save before quitting so the last check is not lost.",
+    "安全退出": "Safe exit",
+    "语言": "Language",
+    "跟随系统": "System",
+    "简体中文": "简体中文",
+    "English": "English",
+    "问题与建议": "Questions & Feedback",
+    "提交问题或改进意见，附带运行环境信息": "Report a problem or suggest an improvement, with runtime details attached.",
+    "提交内容连同运行环境（游戏、版本、设备、屏幕、已标记数量）一并发送，用于定位问题。请勿填写账号、密码等敏感信息。": "Your message is sent together with runtime details (game, version, device, screen, checked count) to help reproduce the issue. Never include passwords or account data.",
+    "问题": "Problem",
+    "建议": "Suggestion",
+    "其他": "Other",
+    "提交": "Submit",
+    "描述遇到的问题或改进建议：在哪一步、看到什么、期望是什么": "Describe the problem or suggestion: what you did, what you saw, what you expected.",
+    "联系方式（选填，便于回复）": "Contact (optional)",
+
+    /* ---------- 数据说明 ---------- */
+    "数据说明": "About the data",
+    "底图：游戏原版海拉鲁地形图，4800×4000，标记与像素严格对齐。": "Basemap: the official Hyrule terrain map at 4800×4000, markers pixel-aligned.",
+    "神庙 136 处，本体与 DLC 分为两个图层独立开关：本体 120 座（琥珀／完成转蓝），DLC 16 座（深紫／完成转亮紫），各自独立达成率。名称、试炼、塔区、坐标取自 QuestFern 官方数据。": "136 shrines in two independent layers: 120 base (amber, turns blue when done) and 16 DLC (violet, turns blue when done), each with its own completion. Names, trials, regions and coordinates come from QuestFern.",
+    "其它 11 类要素与全部图标：取自游侠网塞尔达互动地图（zelda.ali213.net），坐标已换算对齐。": "The other 11 categories and all icons come from the Ali213 Zelda interactive map (zelda.ali213.net); coordinates have been re-projected.",
+    "呀哈哈 900 颗均为游戏实体坐标，每颗附所在地区与解谜方法。": "All 900 Koroks use in-game coordinates, each with its region and puzzle hint.",
+    "任务 138 处（主线 20 / 神庙任务 42 / 支线 89），同一点位的多个任务已合并，详情卡列出全部；地图上以圆形徽章标注：金为主线、青为神庙任务、浅蓝为支线。": "138 quest points (20 main / 42 shrine / 89 side). Multiple quests at one spot are merged and listed in the detail card; on the map, gold = main, teal = shrine, light blue = side.",
+    "达成率按 14 类要素分别统计，点击左下角进度环查看。": "Completion is tracked across 14 categories; tap the progress ring at the bottom left.",
+    "路线指引给出以地图正北为基准的方位与直线距离；因网页无法读取游戏内角色实时位置，无法做到逐步导航。": "Route hints give a north-up bearing and straight-line distance. The page cannot read your in-game position, so turn-by-turn navigation is not possible.",
+    "数据与图标版权归任天堂及各自整理者，仅供个人游玩辅助。": "Data and icons are copyrighted by Nintendo and their respective compilers, provided for personal play aid only.",
+    "本地进度较多，建议导出备份": "Local progress is large; consider exporting a backup",
+    "底图加载失败：请检查 data/basemap.jpg": "Failed to load the basemap: check data/basemap.jpg",
+    "视图已复位": "View reset",
+    "链接已复制，可直接分享": "Link copied",
+    "已取消绑定": "Binding removed",
+    "已绑定该条目的专属视频": "Video bound to this entry",
+    "当前环境不支持退出": "Exit is not supported here",
+    "底图已载入": "Basemap loaded",
+    "同步码无效或长度不足": "Invalid or too-short sync code",
+    "进度已导出": "Progress exported",
+    "进度已导入": "Progress imported",
+    "文件格式不正确": "Wrong file format",
+    "进度已清空": "Progress cleared",
+    "链接中的点位已不存在": "That point no longer exists",
+    "双指缩放 · 拖动平移 · 点击标记查看详情": "Pinch to zoom · drag to pan · tap a marker for details",
+    "已复制": "Copied",
+    "分享码": "Share code",
+
+    /* ---------- 区域名 ---------- */
+    "海布拉": "Hebra",
+    "塔邦挞": "Tabantha",
+    "格鲁德": "Gerudo",
+    "格鲁德沙漠": "Gerudo Desert",
+    "格鲁德高地": "Gerudo Highlands",
+    "荒野": "Wasteland",
+    "海拉鲁丘陵": "Ridgeland",
+    "海拉鲁大森林": "Great Hyrule Forest",
+    "中央海拉鲁": "Central Hyrule",
+    "初始台地": "Great Plateau",
+    "海利亚湖": "Lake Hylia",
+    "拉聂尔": "Lanayru",
+    "双子山": "Dueling Peaks",
+    "奥尔汀": "Eldin",
+    "费罗尼": "Faron",
+    "哈特诺": "Hateno",
+    "阿卡莱": "Akkala",
+    "海拉鲁": "Hyrule",
+
+    /* ---------- 王泪专有 ---------- */
+    "地上": "Surface",
+    "地下": "Depths",
+    "天空": "Sky",
+    "龙之泪": "Dragon's Tears",
+    "大妖精泉": "Great Fairy Fountain",
+    "聚落": "Settlement",
+    "树根": "Lightroot",
+    "洞穴": "Cave",
+    "井": "Well",
+    "设施": "Device",
+    "装备": "Equipment",
+
+    /* ---------- 其它 ---------- */
+    "点位": "Marker",
+    "地标": "Landmark",
+    "无匹配结果": "No matches",
+    "试炼": "Trial",
+    "主线任务": "Main quest",
+    "神庙任务": "Shrine quest",
+    "支线任务": "Side quest",
+    "任务": "Quest",
+    "神庙": "Shrine",
+    "名称": "Name",
+    "已标记完成": "Marked done",
+    "已取消完成": "Unmarked",
+    "已提交": "Submitted",
+    "。感谢反馈。": " Thanks for the feedback.",
+    "提交成功": "Submitted",
+    "提交中…": "Submitting…",
+    "请至少填写 4 个字，便于定位问题。": "Please write at least 4 characters so we can locate the issue.",
+    "当前环境未提供提交通道": "No submission channel available here",
+    "提交失败：": "Submission failed: ",
+    "网络异常": "network error",
+    "。内容已保留，可稍后重试，或复制内容另存。": ". Your text is kept; retry later or copy it elsewhere.",
+    "语音": "Voice",
+    "神庙已通关": "shrines completed",
+    "全部": "All"
+  };
+
+  /* 带拼接后缀的动态文案：单独维护，避免整句查表失败 */
+  var PREFIX = {
+    "同步码已复制，共 ": "Sync code copied (",
+    "已同步：共 ": "Synced (",
+    "已校正为「": "Renamed to \"",
+    "搜索 ": "Search: "
+  };
+
+  var lang = "zh";
+  var names = window.BOTW_NAMES || {};
+  var origins = (typeof WeakMap === "function") ? new WeakMap() : null;
+  var attrOrigins = (typeof WeakMap === "function") ? new WeakMap() : null;
+
+  function readPref() {
+    try { return localStorage.getItem(LANG_KEY) || "auto"; } catch (e) { return "auto"; }
+  }
+
+  function detect() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "zh" || q === "en") { lang = q; return; }
+    var pref = readPref();
+    if (pref === "zh" || pref === "en") { lang = pref; return; }
+    var nav = (navigator.language || "zh").toLowerCase();
+    lang = nav.indexOf("zh") === 0 ? "zh" : "en";
+  }
+
+  function t(s) {
+    if (!s) return s;
+    if (lang === "zh") return s;
+    if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
+    for (var k in PREFIX) {
+      if (s.indexOf(k) === 0) return PREFIX[k] + s.slice(k.length) + (k === "已校正为「" ? "\"" : ")");
+    }
+    return s;
+  }
+
+  /* 点位名称：中文用数据集自带译名，其它语言用官方英文名 */
+  function nameOf(id, fallback) {
+    if (lang === "zh") return fallback || "";
+    return names[id] || fallback || "";
+  }
+
+  function isMainland() {
+    try {
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "";
+      return CN_TZ.indexOf(tz) >= 0;
+    } catch (e) { return false; }
+  }
+
+  /* 视频源：非中文语言或非中国大陆 → YouTube */
+  function videoSource() {
+    return (lang !== "zh" || !isMainland()) ? "youtube" : "bilibili";
+  }
+
+  function guideUrl(term) {
+    var q = encodeURIComponent(term || "塞尔达传说 神庙");
+    if (videoSource() === "youtube") {
+      return "https://www.youtube.com/results?search_query=" + encodeURIComponent(term + " Zelda TotK/BotW guide");
+    }
+    return "https://search.bilibili.com/all?keyword=" + q;
+  }
+
+  function walk(node) {
+    if (!node) return;
+    if (node.nodeType === 3) {
+      var raw = origins ? origins.get(node) : null;
+      if (raw === null || raw === undefined) {
+        if (!/[\u4e00-\u9fa5]/.test(node.nodeValue)) return;
+        raw = node.nodeValue;
+        if (origins) origins.set(node, raw);
+      }
+      var src = raw.trim();
+      var out = t(src);
+      var target = (out !== src) ? raw.replace(src, out) : raw;
+      if (node.nodeValue !== target) node.nodeValue = target;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return;
+
+    ["placeholder", "title", "aria-label"].forEach(function (a) {
+      var v = node.getAttribute && node.getAttribute(a);
+      if (!v || !/[\u4e00-\u9fa5]/.test(v)) return;
+      var os = attrOrigins ? attrOrigins.get(node) : null;
+      if (!os) { os = {}; if (attrOrigins) attrOrigins.set(node, os); }
+      if (!(a in os)) os[a] = v;
+      var tr = t(os[a]) || os[a];
+      if (node.getAttribute(a) !== tr) node.setAttribute(a, tr);
+    });
+
+    for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
+  }
+
+  function apply() {
+    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    walk(document.body);
+    var title = document.title;
+    if (lang !== "zh" && /[\u4e00-\u9fa5]/.test(title)) {
+      document.title = title.replace("海拉鲁互动地图", "Hyrule Interactive Map")
+        .replace("塞尔达传说：旷野之息", "The Legend of Zelda: Breath of the Wild")
+        .replace("塞尔达传说：王国之泪", "The Legend of Zelda: Tears of the Kingdom");
+    }
+  }
+
+  function setLang(next) {
+    try { localStorage.setItem(LANG_KEY, next); } catch (e) { /* 忽略 */ }
+    location.reload();
+  }
+
+  detect();
+
+  window.I18N = {
+    t: t,
+    lang: function () { return lang; },
+    nameOf: nameOf,
+    isMainland: isMainland,
+    videoSource: videoSource,
+    guideUrl: guideUrl,
+    setLang: setLang,
+    pref: readPref,
+    apply: apply,
+    source: DICT
+  };
+
+  /* 语言选择按钮：data-lang=auto|zh|en */
+  function bindLangButtons() {
+    var pref = readPref();
+    var btns = document.querySelectorAll(".js-lang");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      b.classList.toggle("on", b.getAttribute("data-lang") === pref);
+      b.addEventListener("click", function (e) {
+        setLang(e.currentTarget.getAttribute("data-lang"));
+      });
+    }
+  }
+
+  /* app.js 会重建芯片、图鉴、HUD 等节点，因此需要持续观察并补译 */
+  var pending = false, busy = false;
+  function observe() {
+    if (!window.MutationObserver) return;
+    var mo = new MutationObserver(function () {
+      if (busy || pending) return;
+      pending = true;
+      requestAnimationFrame(function () {
+        pending = false; busy = true;
+        walk(document.body);
+        busy = false;
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { apply(); bindLangButtons(); observe(); });
+  } else {
+    apply(); bindLangButtons(); observe();
+  }
+})();

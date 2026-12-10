@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
-<meta name="app-version" content="5.24">
+<meta name="app-version" content="5.25">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
@@ -573,7 +573,7 @@ input,textarea{font-family:inherit;color:inherit}
       <div class="sec">
         <h3>视频跳转</h3>
         <div class="item">
-          <div class="it"><div class="in">打开方式</div><div class="is">APP 优先会尝试唤起哔哩哔哩客户端，失败自动回落浏览器</div></div>
+          <div class="it"><div class="in">打开方式</div><div class="is" id="videoHint">APP 优先会尝试唤起哔哩哔哩客户端，失败自动回落浏览器</div></div>
           <div class="seg" id="segVideo">
             <button data-v="web" class="on">浏览器</button>
             <button data-v="app">APP 优先</button>
@@ -605,6 +605,15 @@ input,textarea{font-family:inherit;color:inherit}
         <div class="item">
           <div class="it"><div class="in">进度备份</div><div class="is">导出为 JSON，可在其他设备导入（含名称校正与绑定视频）</div></div>
           <button class="btn btn-ghost" style="flex:0 0 auto;min-width:0;height:32px;padding:0 12px;font-size:12px" id="btnExport">导出</button>
+        </div>
+        <h3 style="margin:14px 4px 6px">语言</h3>
+        <div class="item" style="display:block">
+          <div class="is" style="line-height:1.7">自动跟随系统语言；切换后页面会重新载入。非中文语言或非中国大陆区域时，攻略跳转使用 YouTube。</div>
+        </div>
+        <div style="display:flex;gap:6px;padding:6px 4px 10px" id="langRow">
+          <button class="chip js-lang" data-lang="auto">跟随系统</button>
+          <button class="chip js-lang" data-lang="zh">简体中文</button>
+          <button class="chip js-lang" data-lang="en">English</button>
         </div>
         <div class="item">
           <div class="it"><div class="in">问题与建议</div><div class="is">提交问题或改进意见，附带运行环境信息</div></div>
@@ -644,7 +653,7 @@ input,textarea{font-family:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <div class="mini" style="margin:20px 0 8px">v5.24 · 离线可用</div>
+      <div class="mini" style="margin:20px 0 8px">v5.25 · 离线可用</div>
     </div>
   </section>
 
@@ -654,9 +663,11 @@ input,textarea{font-family:inherit;color:inherit}
 <script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script defer src="cloud-config.js"></script>
 <script src="data/markers.js"></script>
+<script src="data/i18n-names.js"></script>
 <script src="data/totk.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 <script defer src="cloud-sync.js"></script>
-<script defer src="feedback.js?v=5.24"></script>
+<script defer src="feedback.js?v=5.25"></script>
 </body>
 </html>
