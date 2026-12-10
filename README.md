@@ -8,6 +8,15 @@
 >
 > 本公开仓库的**源码**不含底图与要素图标；完整可用的安装包（内含地图素材）在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 下载。
 
+## 下载
+
+| 文件 | 大小 | 适用 | 直接链接 |
+| --- | --- | --- | --- |
+| **HyruleMap-v5.30.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v5.30/HyruleMap-v5.30.apk) |
+
+> 安装包存放在 **Releases**，不在仓库文件树中——GitHub 对二进制文件一律走 Release，避免污染提交历史。
+> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v5.30>
+
 ## 版权与免责声明
 
 **本应用为非官方粉丝作品**，与任天堂株式会社（Nintendo Co., Ltd.）无任何隶属、授权或背书关系。
