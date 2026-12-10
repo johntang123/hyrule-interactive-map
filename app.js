@@ -403,12 +403,41 @@
   let customReady = false;
 
   /* ---------------- 视图 ---------------- */
+
+  /* 顶栏与底部进度条之间的可视带：地图在带内居中，避免整屏居中在竖屏上留出大片空白 */
+  let BAND = { top: 0, height: 0 };
+
+  function contentBand() {
+    if (BAND.height > 0) return BAND;
+    const tb = document.querySelector(".topbar");
+    const ch = document.getElementById("chips");
+    let top = 0;
+    if (tb) top = Math.max(top, tb.getBoundingClientRect().bottom);
+    if (ch) top = Math.max(top, ch.getBoundingClientRect().bottom);
+    const foot = document.querySelector("footer.hud");
+    let bottomReserve = 86;
+    if (foot) {
+      const r = foot.getBoundingClientRect();
+      if (r.height > 0) bottomReserve = Math.max(64, size.h - r.top + 4);
+    }
+    const bandBottom = Math.max(top + 120, size.h - bottomReserve);
+    BAND = { top: top, bottom: bandBottom, height: Math.max(1, bandBottom - top) };
+    return BAND;
+  }
+
+  function resetBand() { BAND = { top: 0, height: 0 }; }
+
   function clampView() {
     const w = MW(), h = MH();
     if (w <= size.w) view.x = (size.w - w) / 2;
     else view.x = clamp(view.x, size.w - w, 0);
-    if (h <= size.h) view.y = (size.h - h) / 2;
-    else view.y = clamp(view.y, size.h - h, 0);
+    if (h <= size.h) {
+      const band = contentBand();
+      /* 先带内居中，再限制在画布内，保证既不顶部悬空也不越出底边 */
+      view.y = clamp(band.top + (band.height - h) / 2, Math.min(0, size.h - h), Math.max(0, size.h - h));
+    } else {
+      view.y = clamp(view.y, size.h - h, 0);
+    }
   }
 
   function resize() {
@@ -422,6 +451,7 @@
     canvas.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     S0 = Math.max(1, Math.min(w, h / ASPECT));
+    resetBand();
     if (!isFinite(view.s) || view.s <= 0 || !isFinite(view.x) || !isFinite(view.y)) {
       fitView();
       return;
