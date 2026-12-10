@@ -224,6 +224,15 @@
     "联系方式（选填，便于回复）": "Contact (optional)",
 
     /* ---------- 数据说明 ---------- */
+    "版权与免责": "Copyright & disclaimer",
+    "本应用为非官方粉丝作品": "This is an unofficial fan project",
+    "，与任天堂株式会社无任何隶属、授权或背书关系。": ", with no affiliation, license or endorsement from Nintendo Co., Ltd.",
+    "地图底图、要素图标及其它美术素材：《塞尔达传说》系列相关权利归任天堂所有，本应用仅作个人游玩辅助展示。": "Map imagery, marker icons and other art assets: rights in The Legend of Zelda series belong to Nintendo; they are shown here only as a personal play aid.",
+    "点位与文本数据：整理自 QuestFern、游侠网互动地图（zelda.ali213.net）、botw-object-map 等公开来源，汇编权利归原整理者。": "Marker and text data: compiled from public sources such as QuestFern, Ali213's interactive map (zelda.ali213.net) and botw-object-map; compilation rights belong to their compilers.",
+    "程序代码：MIT 许可。": "Application code: MIT license.",
+    "本应用完全免费，不含内购、广告与任何商业用途；请勿将本应用或其素材用于商业目的或再分发。": "This app is completely free, with no purchases, ads or commercial use; do not use it or its assets commercially or redistribute them.",
+    "若权利人认为本应用内容侵犯其权利，请联系删除，我们将立即下架，不作争辩。": "If a rights holder believes this app infringes, contact us for removal; we will take it down immediately without argument.",
+    "使用本应用即表示你已知悉：它不含任何官方授权，使用风险自负。": "Using this app means you understand it carries no official license and you accept the risk.",
     "数据说明": "About the data",
     "底图：游戏原版海拉鲁地形图，4800×4000，标记与像素严格对齐。": "Basemap: the official Hyrule terrain map at 4800×4000, markers pixel-aligned.",
     "神庙 136 处，本体与 DLC 分为两个图层独立开关：本体 120 座（琥珀／完成转蓝），DLC 16 座（深紫／完成转亮紫），各自独立达成率。名称、试炼、塔区、坐标取自 QuestFern 官方数据。": "136 shrines in two independent layers: 120 base (amber, turns blue when done) and 16 DLC (violet, turns blue when done), each with its own completion. Names, trials, regions and coordinates come from QuestFern.",
