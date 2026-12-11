@@ -2,7 +2,7 @@
 
 《塞尔达传说：旷野之息》与《王国之泪》的**离线互动地图**。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。
 
-当前版本 **v5.30**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
+当前版本 **v5.31**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
 
 > 本项目与任天堂无关，不含任何官方授权。游戏地图贴图、要素图标与点位数据版权归各自权利人，仅用于个人游玩辅助与前端技术交流。
 >
@@ -12,10 +12,10 @@
 
 | 文件 | 大小 | 适用 | 直接链接 |
 | --- | --- | --- | --- |
-| **HyruleMap-v5.30.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v5.30/HyruleMap-v5.30.apk) |
+| **HyruleMap-v5.31.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v5.31/HyruleMap-v5.31.apk) |
 
 > 安装包存放在 **Releases**，不在仓库文件树中——GitHub 对二进制文件一律走 Release，避免污染提交历史。
-> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v5.30>
+> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v5.31>
 
 ## 版权与免责声明
 
@@ -280,12 +280,13 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 
 ## 版本与下载
 
-安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v5.30**（`versionCode` 28）；更早版本已下架，不再提供下载。项目累计发布 28 个版本（v5.3 – v5.30），签名一致，可覆盖升级。
+安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v5.31**（`versionCode` 29）；更早版本已下架，不再提供下载。项目累计发布 29 个版本（v5.3 – v5.31），签名一致，可覆盖升级。
 
 **下载即表示你接受上文的版权与免责声明**：本应用为非官方粉丝作品，地图素材版权归任天堂所有，仅限个人游玩使用；请勿转售、二次打包分发或用于任何商业场合。权利人提出异议时，将立即移除 Releases 与本仓库内的相关资源。
 
 | 版本 | versionCode | 要点 |
 | --- | --- | --- |
+| 5.31 | 29 | 云存储与设置面板改为自适应宽度，不再全屏 |
 | 5.30 | 28 | 设置页新增「版权与免责」专章；文案英文化 |
 | 5.29 | 27 | 自定义存储一键部署（HTTP/HTTPS）；新增 `/api/sync/ping` |
 | 5.28 | 26 | 竖屏不再顶部悬空，地图在顶栏与底栏之间居中 |
