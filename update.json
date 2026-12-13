@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 31,
-  "versionName": "5.33",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v5.33.apk",
-  "size": 8524763,
-  "sha256": "602679ae467ef4821f4afd30e8434895c892ad7134759bfe393a69f17e20d4e3",
-  "notes": "自动检查更新改为仅提示，下载与安装由用户决定",
-  "publishedAt": "2026-12-13T14:07:32+0800"
+  "versionCode": 32,
+  "versionName": "5.34",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v5.34.apk",
+  "size": 8524830,
+  "sha256": "d1515750a03f7c26771743880834b38715688929257419dd33a7fb93354ceb37",
+  "notes": "更新后自动恢复云同步配置与登录态，无需重新登录",
+  "publishedAt": "2026-12-13T14:26:00+0800"
 }
