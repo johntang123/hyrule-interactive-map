@@ -109,10 +109,6 @@
     "已连通，但返回内容不是本服务；请确认地址指向安装脚本所在站点": "Reachable, but the response is not this service; check the address",
     "无法访问：": "Cannot reach: ",
     "常见原因：未部署、端口未放行、HTTPS 页面访问 HTTP 地址被浏览器拦截。": "Common causes: not deployed, port blocked, or an HTTPS page calling an HTTP address (blocked by the browser).",
-    "打开 WorkBuddy 云同步": "Open WorkBuddy Cloud sync",
-    "沿用原有账号体系：登录后自动上传，换设备登录同一账号即可取回。": "Uses the existing account system: uploads after sign-in, and restores on another device with the same account.",
-    "存储位置可随时切换；切换只改变云端去向，本机进度不受影响。已上传的旧存档不会自动迁移，需在新位置重新上传。": "You can switch storage at any time. Switching only changes where the cloud copy goes; local progress is untouched. Existing cloud saves are not migrated, so upload again in the new location.",
-    "更换": "Change",
     "攻略通过 YouTube 搜索打开；APP 优先模式仅对 B 站生效": "Guides open as a YouTube search. The app-first option applies to Bilibili only.",
     "神庙挑战": "Shrine quest",
     "起点": "Start",
@@ -224,7 +220,26 @@
     "联系方式（选填，便于回复）": "Contact (optional)",
 
     /* ---------- 数据说明 ---------- */
-    "版权与免责": "Copyright & disclaimer",
+    "版本与更新": "Version & updates",
+    "当前版本": "Current version",
+    "检查更新": "Check for updates",
+    "正在检查更新…": "Checking for updates…",
+    "已是最新版本。": "You are on the latest version.",
+    "发现新版本 v": "New version v",
+    "，可立即更新。": " is available.",
+    "立即更新": "Update now",
+    "正在下载更新包：": "Downloading update: ",
+    "下载完成，正在调起安装。": "Download complete, launching installer.",
+    "已调起系统安装器，请按提示完成安装。": "The system installer is open; follow the prompts.",
+    "需要允许「安装未知应用」后才能继续，已为你打开设置页。": "Allow \"install unknown apps\" to continue; the settings page has been opened.",
+    "打开安装权限设置": "Open install permission",
+    "更新失败：": "Update failed: ",
+    "未知错误": "unknown error",
+    "可手动检查，或在下方开启自动更新。": "Check manually, or enable auto update below.",
+    "网页版无需更新，安装 APK 后可获得自动更新。": "The web version needs no updates; install the APK for auto updates.",
+    "自动更新": "Auto update",
+    "启动后自动检查并下载；下载完成会调起安装器，仍需点击确认": "Checks and downloads after launch; the installer still needs one confirmation tap.",
+    "在线更新仅在安装版中可用。若你在浏览器中使用，请下载安装包获得自动更新。": "Online updates work only in the installed app. In a browser, download the APK to get auto updates.",
     "本应用为非官方粉丝作品": "This is an unofficial fan project",
     "，与任天堂株式会社无任何隶属、授权或背书关系。": ", with no affiliation, license or endorsement from Nintendo Co., Ltd.",
     "地图底图、要素图标及其它美术素材：《塞尔达传说》系列相关权利归任天堂所有，本应用仅作个人游玩辅助展示。": "Map imagery, marker icons and other art assets: rights in The Legend of Zelda series belong to Nintendo; they are shown here only as a personal play aid.",
@@ -287,11 +302,6 @@
     "龙之泪": "Dragon's Tears",
     "大妖精泉": "Great Fairy Fountain",
     "聚落": "Settlement",
-    "树根": "Lightroot",
-    "洞穴": "Cave",
-    "井": "Well",
-    "设施": "Device",
-    "装备": "Equipment",
 
     /* ---------- 其它 ---------- */
     "点位": "Marker",
@@ -301,7 +311,6 @@
     "主线任务": "Main quest",
     "神庙任务": "Shrine quest",
     "支线任务": "Side quest",
-    "任务": "Quest",
     "神庙": "Shrine",
     "名称": "Name",
     "已标记完成": "Marked done",
@@ -316,8 +325,6 @@
     "网络异常": "network error",
     "。内容已保留，可稍后重试，或复制内容另存。": ". Your text is kept; retry later or copy it elsewhere.",
     "语音": "Voice",
-    "神庙已通关": "shrines completed",
-    "全部": "All"
   };
 
   /* 带拼接后缀的动态文案：单独维护，避免整句查表失败 */
