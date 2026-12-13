@@ -80,7 +80,7 @@
     switch (S.state) {
       case "checking": return T("正在检查更新…");
       case "latest": return T("已是最新版本。");
-      case "available": return T("发现新版本 v") + ((S.latest && S.latest.name) || "") + T("，可立即更新。");
+      case "available": return T("发现新版本 v") + ((S.latest && S.latest.name) || "") + T("，是否下载并安装由你决定。");
       case "downloading": return T("正在下载更新包：") + S.progress + "%";
       case "downloaded": return T("下载完成，正在调起安装。");
       case "installing": return T("已调起系统安装器，请按提示完成安装。");
@@ -109,7 +109,7 @@
     }
     if (S.state === "available" || S.state === "error") {
       html += '<div style="display:flex;gap:8px;margin-top:10px">' +
-        '<button class="btn btn-primary" id="updNow" style="flex:1;height:38px">' + T("立即更新") + "</button></div>";
+        '<button class="btn btn-primary" id="updNow" style="flex:1;height:38px">' + T("下载并安装") + "</button></div>";
     }
     if (S.state === "need-permission") {
       html += '<div style="display:flex;gap:8px;margin-top:10px">' +
@@ -119,8 +119,8 @@
 
     if (app) {
       html += '<div class="item" style="display:flex;align-items:center;justify-content:space-between">' +
-        '<div class="it"><div class="in">' + T("自动更新") + "</div>" +
-        '<div class="is">' + T("启动后自动检查并下载；下载完成会调起安装器，仍需点击确认") + "</div></div>" +
+        '<div class="it"><div class="in">' + T("自动检查更新") + "</div>" +
+        '<div class="is">' + T("启动后静默检查；发现新版本仅提示，下载与安装由你决定") + "</div></div>" +
         '<div class="sw ' + (autoOn() ? "on" : "") + '" id="updAuto"><i></i></div>' +
         "</div>";
     } else {
@@ -176,9 +176,9 @@
           };
           S.state = "available";
           render();
+          /* 自动检查只提示，下载与安装由用户决定 */
           if (s.auto || autoOn()) {
-            toast("发现新版本 v" + (S.latest.name || "") + "，开始下载");
-            download();
+            toast("发现新版本 v" + (S.latest.name || "") + "，可在设置中更新");
           }
         } else {
           S.state = "latest";
