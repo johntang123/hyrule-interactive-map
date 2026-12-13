@@ -44,6 +44,13 @@
     cover.style.background = "linear-gradient(150deg," + g.accent + "33," + g.accent + "0d 55%,rgba(0,0,0,0))";
     cover.style.borderColor = g.accent + "44";
     cover.appendChild(el("div", "gmark", '<span>' + g.zh.replace(/^塞尔达传说\s*/, "").slice(0, 1) + "</span>"));
+    /* 官方封面：加载成功则盖住占位块，失败或缺失时保留占位 */
+    var img = el("img", "gcoverimg");
+    img.alt = "";
+    img.loading = "lazy";
+    img.src = "data/covers/" + g.id + ".jpg";
+    img.onerror = function () { img.remove(); };
+    cover.appendChild(img);
     cover.appendChild(el("div", "gtag", g.plat.indexOf("Switch 2") >= 0 ? "NS2" : "NS"));
     c.appendChild(cover);
 
@@ -83,6 +90,13 @@
     sheet.querySelector(".ls-en").textContent = g.en;
     sheet.querySelector(".ls-meta").textContent = g.year + " · " + g.plat;
     sheet.querySelector(".ls-note").textContent = g.note;
+
+    var cimg = sheet.querySelector("#lsCover img");
+    if (cimg) {
+      cimg.src = "data/covers/" + g.id + ".jpg";
+      cimg.parentNode.style.display = "";
+      cimg.onerror = function () { cimg.parentNode.style.display = "none"; };
+    }
 
     var go = sheet.querySelector("#libGo");
     if (g.tool) {
