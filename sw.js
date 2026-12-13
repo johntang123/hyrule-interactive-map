@@ -1,5 +1,5 @@
 /* 海拉鲁互动地图 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v5.35.0";
+const VER = "botw-hyrule-v1.2.0";
 const CORE = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const CORE = [
   "./cloud-self.js",
   "./update.js",
   "./storage.js",
+  "./legal.js",
   "./feedback.js",
   "./data/totk.js",
   "./data/totk-ground.jpg",
