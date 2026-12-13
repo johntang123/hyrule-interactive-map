@@ -1,8 +1,10 @@
-# 海拉鲁互动地图 · Hyrule Interactive Map
+# 塞尔达工具助手 · Zelda Tool Assistant
 
-《塞尔达传说：旷野之息》与《王国之泪》的**离线互动地图**。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。
+《塞尔达传说》系列的**离线互动工具**，原名「海拉鲁互动地图」。仓库名与包名沿用旧标识，不影响升级。
 
-当前版本 **1.3.0**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
+当前覆盖《旷野之息》《王国之泪》两作地图工具，另收录 21 部 NS / Switch 2 作品的游戏库。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。
+
+当前版本 **1.3.1**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
 
 > 本项目与任天堂无关，不含任何官方授权。游戏地图贴图、要素图标与点位数据版权归各自权利人，仅用于个人游玩辅助与前端技术交流。
 >
@@ -12,10 +14,10 @@
 
 | 文件 | 大小 | 适用 | 直接链接 |
 | --- | --- | --- | --- |
-| **HyruleMap-v1.3.0.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.3.0/HyruleMap-v1.3.0.apk) |
+| **ZeldaTool-v1.3.1.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.3.1/HyruleMap-v1.3.1.apk) |
 
 > 安装包存放在 **Releases**，不在仓库文件树中——GitHub 对二进制文件一律走 Release，避免污染提交历史。
-> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v1.3.0>
+> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v1.3.1>
 
 ## 版权与免责声明
 
@@ -360,12 +362,13 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 
 ## 版本与下载
 
-安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v1.3.0**（`versionCode` 35）；更早版本已下架，不再提供下载。项目累计发布 33 个版本（v5.3 – v5.35），签名一致，可覆盖升级。
+安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v1.3.1**（`versionCode` 36）；更早版本已下架，不再提供下载。项目累计发布 33 个版本（v5.3 – v5.35），签名一致，可覆盖升级。
 
 **下载即表示你接受上文的版权与免责声明**：本应用为非官方粉丝作品，地图素材版权归任天堂所有，仅限个人游玩使用；请勿转售、二次打包分发或用于任何商业场合。权利人提出异议时，将立即移除 Releases 与本仓库内的相关资源。
 
 | 版本 | versionCode | 要点 |
 | --- | --- | --- |
+| 1.3.1 | 36 | 应用更名为「塞尔达工具助手」，包名与仓库名不变 |
 | 1.3.0 | 35 | 一级游戏库（21 部作品）+ 二级工具页，移除顶栏分页 |
 | 1.2.0 | 34 | 版本号改三段式；免责声明独立模块并加 SHA-256 完整性校验 |
 | 5.35 | 33 | 修复重复点击检查更新导致重复下载（检查与下载互斥） |
