@@ -2,7 +2,7 @@
 
 《塞尔达传说：旷野之息》与《王国之泪》的**离线互动地图**。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。
 
-当前版本 **1.2.0**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
+当前版本 **1.3.0**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
 
 > 本项目与任天堂无关，不含任何官方授权。游戏地图贴图、要素图标与点位数据版权归各自权利人，仅用于个人游玩辅助与前端技术交流。
 >
@@ -12,10 +12,10 @@
 
 | 文件 | 大小 | 适用 | 直接链接 |
 | --- | --- | --- | --- |
-| **HyruleMap-v1.2.0.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.2.0/HyruleMap-v1.2.0.apk) |
+| **HyruleMap-v1.3.0.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.3.0/HyruleMap-v1.3.0.apk) |
 
 > 安装包存放在 **Releases**，不在仓库文件树中——GitHub 对二进制文件一律走 Release，避免污染提交历史。
-> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v1.2.0>
+> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v1.3.0>
 
 ## 版权与免责声明
 
@@ -70,6 +70,7 @@ python -m http.server 8080
 ├── update.js               在线更新：检查、下载进度、自动更新开关
 ├── storage.js              本地数据镜像：localStorage/sessionStorage ↔ 原生备份
 ├── legal.js                版权与免责声明（独立模块，带完整性校验）
+├── library.js              一级游戏库：列表、搜索、分类、详情弹层
 ├── feedback.js             问题与建议提交
 ├── sw.js                   Service Worker 离线缓存
 ├── manifest.webmanifest    PWA 清单
@@ -83,6 +84,24 @@ python -m http.server 8080
 │   └── icons/              ── 不包含，要素图标
 └── android/                Android WebView 壳工程 + build.sh（不打包素材）
 ```
+
+## 游戏库与工具入口
+
+本应用是「游戏库 + 工具」两级结构：先选作品，再进工具。
+
+| 层级 | 内容 |
+| --- | --- |
+| 一级（默认页） | 21 部 NS / Switch 2 塞尔达作品，支持搜索与「全部 / 正传 / 重制 / 衍生 / 经典库」筛选 |
+| 二级（工具页） | 选中作品后进入对应地图工具：`?game=botw`、`?game=totk` |
+| 暂无工具 | 其余 19 部仅收录信息（发售年、平台、备注），弹层内说明不提供工具 |
+
+交互约定：
+
+- 无 `game` 参数即进入列表；顶栏左侧「库」按钮可从工具页返回。
+- Android 返回键顺序：关闭详情弹层 → 从工具页退回列表 → 再按一次退出应用。
+- 带 `?game=` 的分享链接仍可直接进入对应工具，不受列表页影响。
+
+作品清单维护在 `data/games.js`，字段：`id / zh / en / year / date / plat / kind / note / tool / accent`。新增工具时把 `tool` 填成该工具的参数名即可出现在列表中。
 
 ## 多语言
 
@@ -341,12 +360,13 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 
 ## 版本与下载
 
-安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v1.2.0**（`versionCode` 34）；更早版本已下架，不再提供下载。项目累计发布 33 个版本（v5.3 – v5.35），签名一致，可覆盖升级。
+安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v1.3.0**（`versionCode` 35）；更早版本已下架，不再提供下载。项目累计发布 33 个版本（v5.3 – v5.35），签名一致，可覆盖升级。
 
 **下载即表示你接受上文的版权与免责声明**：本应用为非官方粉丝作品，地图素材版权归任天堂所有，仅限个人游玩使用；请勿转售、二次打包分发或用于任何商业场合。权利人提出异议时，将立即移除 Releases 与本仓库内的相关资源。
 
 | 版本 | versionCode | 要点 |
 | --- | --- | --- |
+| 1.3.0 | 35 | 一级游戏库（21 部作品）+ 二级工具页，移除顶栏分页 |
 | 1.2.0 | 34 | 版本号改三段式；免责声明独立模块并加 SHA-256 完整性校验 |
 | 5.35 | 33 | 修复重复点击检查更新导致重复下载（检查与下载互斥） |
 | 5.34 | 32 | 本地数据镜像到原生备份，更新后无需重新登录云同步 |
