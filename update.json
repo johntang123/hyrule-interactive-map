@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 34,
-  "versionName": "1.2.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v1.2.0.apk",
-  "size": 8528991,
-  "sha256": "3b4e2e8f93ddd32f33240e7e983addbb057b9760c25a3cee7399c43687ec9584",
-  "notes": "免责声明独立模块并加完整性校验；版本号改为三段式 1.2.0",
-  "publishedAt": "2026-12-13T14:39:58+0800"
+  "versionCode": 35,
+  "versionName": "1.3.0",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v1.3.0.apk",
+  "size": 8537320,
+  "sha256": "9c8b167d29e16c465ed3a43beadd2c566d5164f62fdf44ac59aa3fa79bc5554d",
+  "notes": "游戏库改版：列表选择作品进入二级工具页，收录 21 部 NS 作品",
+  "publishedAt": "2026-12-13T14:58:33+0800"
 }

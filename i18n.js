@@ -221,6 +221,17 @@
 
     /* ---------- 数据说明 ---------- */
     "版本与更新": "Version & updates",
+    "游戏库": "Game library",
+    "搜索作品": "Search titles",
+    "正传": "Mainline",
+    "重制": "Remake",
+    "衍生": "Spin-off",
+    "经典库": "Classics",
+    "进入工具": "Open tool",
+    "暂无工具": "No tool yet",
+    "没有匹配的作品": "No matching titles",
+    "本应用暂未提供该作的地图工具，仅收录于游戏库。": "This app does not provide a map tool for this title yet; it is listed for reference only.",
+
     "，可在设置中更新": " — open Settings to update.",
     "当前版本": "Current version",
     "检查更新": "Check for updates",

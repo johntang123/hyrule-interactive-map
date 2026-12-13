@@ -9,6 +9,7 @@
   /* 游戏分页：?game=totk 进入王国之泪，默认旷野之息 */
   const GAME = (new URLSearchParams(location.search).get("game") === "totk") ? "totk" : "botw";
   const IS_TOTK = GAME === "totk";
+  const HAS_GAME = !!GAME;
 
   const D = IS_TOTK ? (function buildTotk() {
     const T = window.TOTK_DATA || { markers: [], groups: {}, layers: {} };
@@ -1305,6 +1306,19 @@
       renderChips(); requestDraw();
     });
 
+    const libBtn = $("btnLib");
+    if (libBtn) {
+      libBtn.addEventListener("click", () => {
+        if (HAS_GAME) {
+          const u = new URL(location.href);
+          u.searchParams.delete("game");
+          location.href = u.toString();
+        } else if (window.Library) {
+          window.Library.show();
+        }
+      });
+    }
+
     $("btnIn").addEventListener("click", () => zoomAt(size.w / 2, size.h / 2, 1.45));
     $("btnOut").addEventListener("click", () => zoomAt(size.w / 2, size.h / 2, 0.69));
     $("btnRecenter").addEventListener("click", () => { fitView(); toast("视图已复位"); });
@@ -1522,6 +1536,16 @@
      不再依赖 WebView 历史回退——回退会把页面退回旧状态，造成存档污染。 */
   window.__shellBack = function () {
     try {
+      /* 游戏库：先关详情弹层，再从二级页面退回列表 */
+      const lib = window.Library;
+      if (lib) {
+        if (lib.sheetOpen && lib.sheetOpen()) { lib.closeSheet(); return true; }
+        if (lib.visible && lib.visible()) {
+          /* 由 ?game= 进入的二级页面：退回列表 */
+          if (HAS_GAME) { location.href = location.pathname + "?lang=" + (localStorage.getItem("hyrule.lang") || "zh"); return true; }
+          return false; /* 库即首页：交给系统退出 */
+        }
+      }
       const overlays = ["sheet", "drawer", "cloudPanel", "ratePanel", "settings"];
       for (let i = 0; i < overlays.length; i++) {
         const el = $(overlays[i]);
@@ -1608,6 +1632,12 @@
     document.title = "海拉鲁互动地图 · 塞尔达传说：王国之泪";
     const bsub = document.querySelector(".bsub");
     if (bsub) bsub.textContent = "TEARS OF THE KINGDOM";
+    if (!HAS_GAME) {
+      const bt = document.querySelector(".btitle");
+      const bs = document.querySelector(".bsub");
+      if (bt) bt.textContent = "海拉鲁互动地图";
+      if (bs) bs.textContent = "ZELDA TOOLBOX";
+    }
   }
 
   /* 分页高亮 */
