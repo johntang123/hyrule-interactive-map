@@ -2,7 +2,7 @@
 
 《塞尔达传说：旷野之息》与《王国之泪》的**离线互动地图**。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。
 
-当前版本 **v5.31**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
+当前版本 **v5.32**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
 
 > 本项目与任天堂无关，不含任何官方授权。游戏地图贴图、要素图标与点位数据版权归各自权利人，仅用于个人游玩辅助与前端技术交流。
 >
@@ -12,10 +12,10 @@
 
 | 文件 | 大小 | 适用 | 直接链接 |
 | --- | --- | --- | --- |
-| **HyruleMap-v5.31.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v5.31/HyruleMap-v5.31.apk) |
+| **HyruleMap-v5.32.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v5.32/HyruleMap-v5.32.apk) |
 
 > 安装包存放在 **Releases**，不在仓库文件树中——GitHub 对二进制文件一律走 Release，避免污染提交历史。
-> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v5.31>
+> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v5.32>
 
 ## 版权与免责声明
 
@@ -45,6 +45,7 @@
 - **攻略跳转**：中文且在中国大陆 → B 站检索；其它语言或地区 → YouTube 检索；支持绑定专属视频。
 - **云存档**：WorkBuddy 云 / 自建 SQLite / 自定义服务器三选一，可随时切换。
 - **自建一键部署**：面板内生成安装命令，脚本自动装 nginx 与 Python、注册系统服务、配置证书。
+- **在线更新**：设置页检查更新，自动下载并调起安装器，无需手动找安装包。
 - **离线**：Service Worker 全量缓存，断网可用；APK 内资源随包分发。
 
 ## 快速开始
@@ -66,6 +67,7 @@ python -m http.server 8080
 ├── cloud-config.js         WorkBuddy 云公开配置
 ├── cloud-sync.js           WorkBuddy 云：登录、拉取/上传、冲突裁决
 ├── cloud-self.js           自建云：存储位置切换、口令同步、部署向导
+├── update.js               在线更新：检查、下载进度、自动更新开关
 ├── feedback.js             问题与建议提交
 ├── sw.js                   Service Worker 离线缓存
 ├── manifest.webmanifest    PWA 清单
@@ -166,6 +168,32 @@ WorkBuddy 云在登录或重开页面时**只比对，不自动写入**：
 数据表 `map_saves`：`owner_id`（`DEFAULT auth.uid()`）、`done`、`names`、`links`（JSONB）、`updated_at`。RLS 四条策略均以 `owner_id = auth.uid()` 约束，前端不发送 `owner_id`。
 
 自建部署若要复用同一后端，可为 `/.cloud/` 配置反代并把 `Origin` 改写为发布域，再把主机填入 `proxyHosts`；邮箱验证码不依赖 WebCrypto，HTTP 环境可用。
+
+## 在线更新
+
+安装版（APK）内置更新通道，不再需要手动下载安装包。
+
+| 环节 | 实现 |
+| --- | --- |
+| 清单 | `update.json`：`versionCode`、`versionName`、`url`、`size`、`sha256`、`notes` |
+| 地址 | `http://47.96.84.212:18080/update.json`，失败回退发布域同路径 |
+| 校验 | 下载完成后本地计算 SHA-256 与清单比对，不一致即删除重下 |
+| 安装 | 自定义 `ApkProvider`（等价 FileProvider）授予临时读权限，调起系统安装器 |
+| 权限 | Android 8+ 首次需允许「安装未知应用」，应用会自动跳转该设置页 |
+| 自动更新 | 启动 6 秒后静默检查；发现新版自动下载，下载完调起安装器，仍需一次点击确认 |
+| 手动 | 设置页「版本与更新」→ 检查更新，可关闭自动更新 |
+
+**Android 不允许非系统应用静默安装**，因此「自动更新」的边界是：自动检查、自动下载、自动调起安装器，最后一步确认必须由用户点击。
+
+**首次接入需手动安装一次**：v5.31 及更早版本不含更新模块，须手动安装 v5.32；此后可走应用内更新。
+
+发布新版本时执行：
+
+```bash
+bash tools/publish-update.sh HyruleMap-vX.YY.apk "更新说明"
+```
+
+脚本会读取 APK 的版本号、计算大小与 SHA-256、生成 `update.json`，并把两者上传到自建站点的 `/download/` 与站点根目录。
 
 ## 数据与素材的授权边界
 
@@ -280,12 +308,13 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 
 ## 版本与下载
 
-安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v5.31**（`versionCode` 29）；更早版本已下架，不再提供下载。项目累计发布 29 个版本（v5.3 – v5.31），签名一致，可覆盖升级。
+安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v5.32**（`versionCode` 30）；更早版本已下架，不再提供下载。项目累计发布 30 个版本（v5.3 – v5.32），签名一致，可覆盖升级。
 
 **下载即表示你接受上文的版权与免责声明**：本应用为非官方粉丝作品，地图素材版权归任天堂所有，仅限个人游玩使用；请勿转售、二次打包分发或用于任何商业场合。权利人提出异议时，将立即移除 Releases 与本仓库内的相关资源。
 
 | 版本 | versionCode | 要点 |
 | --- | --- | --- |
+| 5.32 | 30 | 应用内在线更新与自动更新（检查→下载→调起安装器，sha256 校验） |
 | 5.31 | 29 | 云存储与设置面板改为自适应宽度，不再全屏 |
 | 5.30 | 28 | 设置页新增「版权与免责」专章；文案英文化 |
 | 5.29 | 27 | 自定义存储一键部署（HTTP/HTTPS）；新增 `/api/sync/ping` |
