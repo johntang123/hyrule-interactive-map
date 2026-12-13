@@ -60,6 +60,11 @@
   })();
 
   function bridge() { return (typeof window.NativeBridge !== "undefined") ? window.NativeBridge : null; }
+
+  /* 下载或安装进行中：禁止再次检查与再次下载，避免重复拉包 */
+  function busy() {
+    return S.state === "downloading" || S.state === "downloaded" || S.state === "installing";
+  }
   function inApp() { var b = bridge(); return !!(b && typeof b.checkUpdate === "function"); }
 
   function autoOn() { return ls(K_AUTO) !== "0"; }
@@ -100,7 +105,11 @@
     var html = '<div class="sec"><h3>' + T("版本与更新") + "</h3>" +
       '<div class="item"><div class="it"><div class="in">' + T("当前版本") + "</div>" +
       '<div class="is">' + verText() + "</div></div>" +
-      (app ? '<button id="updCheck" style="flex:0 0 86px;width:86px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#8fa9b8;font-size:12px;display:flex;align-items:center;justify-content:center">' + T("检查更新") + "</button>" : "") +
+      (app ? '<button id="updCheck"' + (S.state === "checking" || busy() ? " disabled" : "") +
+        ' style="flex:0 0 86px;width:86px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.12);' +
+        'background:rgba(255,255,255,.06);color:' + (S.state === "checking" || busy() ? "#5d7382" : "#8fa9b8") +
+        ';font-size:12px;display:flex;align-items:center;justify-content:center">' +
+        (S.state === "checking" ? T("检查中…") : T("检查更新")) + "</button>" : "") +
       "</div>" +
       '<div class="item" style="display:block"><div class="is" id="updStatus" style="line-height:1.7">' + statusText() + "</div>";
 
@@ -163,7 +172,11 @@
       S.cur = { code: String(s.currentCode || ""), name: String(s.currentName || "") };
     }
     switch (s.status) {
+      case "busy":
+        /* 原生正在下载，忽略本次检查结果 */
+        break;
       case "ok":
+        if (busy()) break;
         ls(K_LAST, String(Date.now()));
         if (s.available) {
           S.latest = {
@@ -187,7 +200,7 @@
         break;
       case "downloading":
         S.state = "downloading";
-        S.progress = s.progress | 0;
+        if (typeof s.progress === "number") S.progress = s.progress | 0;
         render();
         break;
       case "downloaded":
@@ -215,6 +228,7 @@
 
   function check(auto) {
     if (!inApp()) return;
+    if (busy() || S.state === "checking") return;
     S.state = "checking";
     S.error = "";
     render();
@@ -227,6 +241,7 @@
 
   function download() {
     if (!inApp() || !S.latest || !S.latest.url) return;
+    if (busy()) return;
     S.state = "downloading";
     S.progress = 0;
     render();

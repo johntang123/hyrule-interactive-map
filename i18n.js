@@ -224,6 +224,7 @@
     "，可在设置中更新": " — open Settings to update.",
     "当前版本": "Current version",
     "检查更新": "Check for updates",
+    "检查中…": "Checking…",
     "正在检查更新…": "Checking for updates…",
     "已是最新版本。": "You are on the latest version.",
     "发现新版本 v": "New version v",
