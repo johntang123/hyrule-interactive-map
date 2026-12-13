@@ -14,7 +14,7 @@
 
 | 文件 | 大小 | 适用 | 直接链接 |
 | --- | --- | --- | --- |
-| **ZeldaTool-v1.3.1.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.3.1/HyruleMap-v1.3.1.apk) |
+| **ZeldaTool-v1.3.1.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.3.1/ZeldaTool-v1.3.1.apk) |
 
 > 安装包存放在 **Releases**，不在仓库文件树中——GitHub 对二进制文件一律走 Release，避免污染提交历史。
 > 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v1.3.1>
