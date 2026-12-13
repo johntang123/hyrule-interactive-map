@@ -375,6 +375,11 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 - 旧编号 5.3–5.35（`versionCode` 1–33）为历史序列，与三段式无换算关系；**5.35 之后即 1.2.0**。
 - 1.2.0 之所以是 MINOR 进位而非 1.0.0：本次新增了免责声明的独立模块与校验能力，属于功能增删。
 
+
+**资源型更新按第三级处理。** 仅补充图片、音视频、文案等素材、不改代码功能时，一律走 PATCH（如 1.4.0 → 1.4.1），`versionCode` 仍 +1。此类更新不得夹带功能改动；若同时改了功能，则按 MINOR 处理。
+
+封面素材的补齐方式见 `data/covers/README.md`：在 `data/covers/urls.json` 填入第三方直链后执行 `python tools/fetch-covers.py`，或直接把图片按 `{id}.jpg` 放入目录。
+
 ## 版本与下载
 
 安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v1.4.0**（`versionCode` 37）；更早版本已下架，不再提供下载。项目累计发布 33 个版本（v5.3 – v5.35），签名一致，可覆盖升级。
