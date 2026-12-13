@@ -1,4 +1,4 @@
-/* 海拉鲁互动地图 · 多语言模块
+/* 塞尔达工具助手 · 多语言模块
  * 设计要点：
  *  1. 语言只存 localStorage（key: hyrule.lang），值为 zh / en / auto；
  *  2. 切换语言直接整页重载，避免局部重渲染遗漏，动态文案统一走 t()；
@@ -14,7 +14,7 @@
 
   var DICT = {
     /* ---------- 顶栏 / 通用 ---------- */
-    "海拉鲁互动地图": "Hyrule Interactive Map",
+    "塞尔达工具助手": "Zelda Tool Assistant",
     "旷野": "Breath of the Wild",
     "王泪": "Tears of the Kingdom",
     "云同步": "Cloud Sync",
@@ -439,7 +439,7 @@
     walk(document.body);
     var title = document.title;
     if (lang !== "zh" && /[\u4e00-\u9fa5]/.test(title)) {
-      document.title = title.replace("海拉鲁互动地图", "Hyrule Interactive Map")
+      document.title = title.replace("塞尔达工具助手", "Zelda Tool Assistant")
         .replace("塞尔达传说：旷野之息", "The Legend of Zelda: Breath of the Wild")
         .replace("塞尔达传说：王国之泪", "The Legend of Zelda: Tears of the Kingdom");
     }

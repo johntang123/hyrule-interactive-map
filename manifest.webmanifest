@@ -1,7 +1,7 @@
 {
-  "name": "海拉鲁互动地图 · 塞尔达传说：旷野之息",
-  "short_name": "海拉鲁地图",
-  "description": "旷野之息全神庙 / 塔 / 神兽 / 回忆 / 呀哈哈互动地图，支持进度追踪与 B 站攻略视频直达。",
+  "name": "塞尔达工具助手 · Zelda Tool Assistant",
+  "short_name": "塞尔达助手",
+  "description": "塞尔达传说系列互动地图工具：旷野之息、王国之泪全要素点位，支持进度追踪、云同步与攻略视频直达。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./index.html",
