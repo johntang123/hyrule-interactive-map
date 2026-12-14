@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 37,
-  "versionName": "1.4.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v1.4.0.apk",
-  "size": 8763432,
-  "sha256": "1235b6a9887683814d94b3efdd8297d655da076195ba1ce47e80042c2ec9d05b",
-  "notes": "游戏库接入官方封面（10 部商业作品），卡片与详情展示",
-  "publishedAt": "2026-12-13T15:45:19+0800"
+  "versionCode": 38,
+  "versionName": "1.4.1",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v1.4.1.apk",
+  "size": 9743378,
+  "sha256": "b312bcd9943a6667a628e3160b1d7c0179a47cd2f43acdfaa2e0a9cbe43f5bcb",
+  "notes": "补齐 11 部经典作品封面，游戏库 21 部全数有图",
+  "publishedAt": "2026-12-14T10:18:02+0800"
 }

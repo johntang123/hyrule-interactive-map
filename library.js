@@ -18,6 +18,10 @@
 
   function $(id) { return document.getElementById(id); }
   function T(x) { return window.I18N ? window.I18N.t(x) : x; }
+  function coverSrc(id, ext) {
+    return "data/covers/" + id + "." + (ext || "webp");
+  }
+
   function el(tag, cls, html) {
     var d = document.createElement(tag);
     if (cls) d.className = cls;
@@ -48,8 +52,16 @@
     var img = el("img", "gcoverimg");
     img.alt = "";
     img.loading = "lazy";
-    img.src = "data/covers/" + g.id + ".jpg";
-    img.onerror = function () { img.remove(); };
+    img.src = coverSrc(g.id, "webp");
+    /* 先试 webp，再试 jpg，都没有就回退占位块 */
+    img.onerror = function () {
+      if (img.dataset.fallback !== "jpg") {
+        img.dataset.fallback = "jpg";
+        img.src = "data/covers/" + g.id + ".jpg";
+      } else {
+        img.remove();
+      }
+    };
     cover.appendChild(img);
     cover.appendChild(el("div", "gtag", g.plat.indexOf("Switch 2") >= 0 ? "NS2" : "NS"));
     c.appendChild(cover);
@@ -93,9 +105,17 @@
 
     var cimg = sheet.querySelector("#lsCover img");
     if (cimg) {
-      cimg.src = "data/covers/" + g.id + ".jpg";
+      cimg.dataset.fallback = "";
+      cimg.src = coverSrc(g.id, "webp");
       cimg.parentNode.style.display = "";
-      cimg.onerror = function () { cimg.parentNode.style.display = "none"; };
+      cimg.onerror = function () {
+        if (cimg.dataset.fallback !== "jpg") {
+          cimg.dataset.fallback = "jpg";
+          cimg.src = "data/covers/" + g.id + ".jpg";
+        } else {
+          cimg.parentNode.style.display = "none";
+        }
+      };
     }
 
     var go = sheet.querySelector("#libGo");
