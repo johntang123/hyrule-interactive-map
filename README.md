@@ -4,7 +4,7 @@
 
 当前覆盖《旷野之息》《王国之泪》两作地图工具，另收录 21 部 NS / Switch 2 作品的游戏库。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。
 
-当前版本 **1.4.0**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
+当前版本 **1.4.1**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
 
 > 本项目与任天堂无关，不含任何官方授权。游戏地图贴图、要素图标与点位数据版权归各自权利人，仅用于个人游玩辅助与前端技术交流。
 >
@@ -14,10 +14,10 @@
 
 | 文件 | 大小 | 适用 | 直接链接 |
 | --- | --- | --- | --- |
-| **ZeldaTool-v1.4.0.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.4.0/ZeldaTool-v1.4.0.apk) |
+| **ZeldaTool-v1.4.1.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.4.1/ZeldaTool-v1.4.1.apk) |
 
 > 安装包存放在 **Releases**，不在仓库文件树中——GitHub 对二进制文件一律走 Release，避免污染提交历史。
-> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v1.4.0>
+> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v1.4.1>
 
 ## 版权与免责声明
 
@@ -353,9 +353,9 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 | 项 | 说明 |
 | --- | --- |
 | 来源 | `nintendo.com/us/store/products/<slug>/` 的 `og:image`，改 Cloudinary 参数降到 360 宽 |
-| 覆盖 | 10 部商业作品；经典库 10 部在官方商店无独立商品页，保留主题色占位块 |
+| 覆盖 | 21 部全部有图：10 部商业作品用官方 `og:image`，11 部经典库用人工补充的原平台盒装封面（webp/jpg 混用） |
 | 展示 | 卡片 58×58 方形裁切（`object-position: center 38%`），详情弹层 16:9 完整展示 |
-| 回退 | 图片缺失或加载失败自动移除 `<img>`，露出占位块，不影响布局 |
+| 回退 | 按 `{id}.webp` → `{id}.jpg` 顺序探测，都失败才移除 `<img>` 露出占位块 |
 | 抓取 | `python tools/fetch-covers.py`（支持 `--force`），含 3 次重试、1 秒限速、跳过已存在 |
 | 版权 | 宣传图版权归任天堂，与底图、图标同一定位：仅用于作品识别，不得商用或再分发 |
 
@@ -382,12 +382,13 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 
 ## 版本与下载
 
-安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v1.4.0**（`versionCode` 37）；更早版本已下架，不再提供下载。项目累计发布 33 个版本（v5.3 – v5.35），签名一致，可覆盖升级。
+安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v1.4.1**（`versionCode` 38）；更早版本已下架，不再提供下载。项目累计发布 33 个版本（v5.3 – v5.35），签名一致，可覆盖升级。
 
 **下载即表示你接受上文的版权与免责声明**：本应用为非官方粉丝作品，地图素材版权归任天堂所有，仅限个人游玩使用；请勿转售、二次打包分发或用于任何商业场合。权利人提出异议时，将立即移除 Releases 与本仓库内的相关资源。
 
 | 版本 | versionCode | 要点 |
 | --- | --- | --- |
+| 1.4.1 | 38 | 补齐 11 部经典作品封面，游戏库 21 部全数有图（仅资源） |
 | 1.4.0 | 37 | 游戏库接入官方封面（10 部商业作品），缺失回退占位 |
 | 1.3.1 | 36 | 应用更名为「塞尔达工具助手」，包名与仓库名不变 |
 | 1.3.0 | 35 | 一级游戏库（21 部作品）+ 二级工具页，移除顶栏分页 |
