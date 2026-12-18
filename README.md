@@ -4,7 +4,7 @@
 
 当前覆盖《旷野之息》《王国之泪》两作地图工具，另收录 21 部 NS / Switch 2 作品的游戏库。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。
 
-当前版本 **1.4.1**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
+当前版本 **1.5.0**：简体中文 / English 双语、三种云存档位置（含自建服务器一键部署）、14 类要素 2900+ 点位。
 
 > 本项目与任天堂无关，不含任何官方授权。游戏地图贴图、要素图标与点位数据版权归各自权利人，仅用于个人游玩辅助与前端技术交流。
 >
@@ -14,10 +14,10 @@
 
 | 文件 | 大小 | 适用 | 直接链接 |
 | --- | --- | --- | --- |
-| **ZeldaTool-v1.4.1.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.4.1/ZeldaTool-v1.4.1.apk) |
+| **ZeldaTool-v1.5.0.apk** | 8.1 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v1.5.0/ZeldaTool-v1.5.0.apk) |
 
 > 安装包存放在 **Releases**，不在仓库文件树中——GitHub 对二进制文件一律走 Release，避免污染提交历史。
-> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v1.4.1>
+> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v1.5.0>
 
 ## 版权与免责声明
 
@@ -82,7 +82,8 @@ python -m http.server 8080
 │   ├── markers.js          坐标与文本数据
 │   ├── i18n-names.js       175 条官方英文名（神庙／塔／驿站／村庄）
 │   ├── games.js            21 部 NS 作品清单
-│   ├── covers/             作品宣传图（10 部，官方 og:image）
+│   ├── covers/             作品封面（21 部：官方宣传图 + 原平台盒装）
+│   ├── wiki.js             21 部作品 Wiki 条目（定位、玩法、要点）
 │   ├── basemap.jpg         ── 不包含，需自备 4800×4000 底图
 │   ├── totk-*.jpg          ── 不包含，王泪三层底图
 │   └── icons/              ── 不包含，要素图标
@@ -193,6 +194,19 @@ WorkBuddy 云在登录或重开页面时**只比对，不自动写入**：
 数据表 `map_saves`：`owner_id`（`DEFAULT auth.uid()`）、`done`、`names`、`links`（JSONB）、`updated_at`。RLS 四条策略均以 `owner_id = auth.uid()` 约束，前端不发送 `owner_id`。
 
 自建部署若要复用同一后端，可为 `/.cloud/` 配置反代并把 `Origin` 改写为发布域，再把主机填入 `proxyHosts`；邮箱验证码不依赖 WebCrypto，HTTP 环境可用。
+
+## 作品 Wiki
+
+游戏库内每部作品可查看 Wiki 条目，作为选购与上手参考，不依赖网络。
+
+| 项 | 说明 |
+| --- | --- |
+| 数据 | `data/wiki.js`，21 部作品，字段 `tag / lead / facts / sections / tips` |
+| 入口 | 封面卡片 → 详情弹层 → 「查看 Wiki」；全屏视图，顶栏返回 |
+| 内容 | 一句话定位、导语、基础信息（平台/发售/类型/时长）、3–5 节玩法说明、上手要点 |
+| 返回栈 | Wiki → 详情弹层 → 游戏库 → 退出应用 |
+| 语言 | 内容为中文；英文模式保留中文正文，仅界面标签翻译 |
+| 范围 | 覆盖 21 部全部收录作品；后续新增作品缺少条目时显示「本作暂无 Wiki 条目」 |
 
 ## 在线更新
 
@@ -382,12 +396,13 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 
 ## 版本与下载
 
-安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v1.4.1**（`versionCode` 38）；更早版本已下架，不再提供下载。项目累计发布 33 个版本（v5.3 – v5.35），签名一致，可覆盖升级。
+安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v1.5.0**（`versionCode` 39）；更早版本已下架，不再提供下载。项目累计发布 33 个版本（v5.3 – v5.35），签名一致，可覆盖升级。
 
 **下载即表示你接受上文的版权与免责声明**：本应用为非官方粉丝作品，地图素材版权归任天堂所有，仅限个人游玩使用；请勿转售、二次打包分发或用于任何商业场合。权利人提出异议时，将立即移除 Releases 与本仓库内的相关资源。
 
 | 版本 | versionCode | 要点 |
 | --- | --- | --- |
+| 1.5.0 | 39 | 各游戏 Wiki 内容与全屏查看视图（21 部） |
 | 1.4.1 | 38 | 补齐 11 部经典作品封面，游戏库 21 部全数有图（仅资源） |
 | 1.4.0 | 37 | 游戏库接入官方封面（10 部商业作品），缺失回退占位 |
 | 1.3.1 | 36 | 应用更名为「塞尔达工具助手」，包名与仓库名不变 |
