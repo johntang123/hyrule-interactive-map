@@ -231,6 +231,9 @@
     "暂无工具": "No tool yet",
     "没有匹配的作品": "No matching titles",
     "本应用暂未提供该作的地图工具，仅收录于游戏库。": "This app does not provide a map tool for this title yet; it is listed for reference only.",
+    "查看 Wiki": "View wiki",
+    "本作暂无 Wiki 条目。": "No wiki entry for this title yet.",
+    "上手要点": "Getting started",
 
     "，可在设置中更新": " — open Settings to update.",
     "当前版本": "Current version",

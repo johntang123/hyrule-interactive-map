@@ -1,5 +1,5 @@
 /* 塞尔达工具助手 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v1.4.1";
+const VER = "botw-hyrule-v1.5.0";
 const CORE = [
   "./",
   "./index.html",
@@ -14,6 +14,7 @@ const CORE = [
   "./legal.js",
   "./library.js",
   "./data/games.js",
+  "./data/wiki.js",
   "./feedback.js",
   "./data/totk.js",
   "./data/totk-ground.jpg",

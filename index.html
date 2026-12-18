@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
-<meta name="app-version" content="1.4.1">
+<meta name="app-version" content="1.5.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="塞尔达助手">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -400,7 +400,7 @@ input,textarea{font-family:inherit;color:inherit}
 .ls-panel{width:100%;max-height:70%;overflow-y:auto;background:rgba(8,16,23,.99);border-top:1px solid var(--line);
   border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 18px)}
 #lsCover{margin:-4px 0 12px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
-#lsCover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#lsCover img{display:block;width:100%;height:150px;object-fit:cover;object-position:center 35%}
 .ls-name{font-size:16px;font-weight:600;letter-spacing:.02em}
 .ls-en{font-size:11px;color:var(--txt-3);margin-top:3px}
 .ls-meta{font-size:11px;color:var(--txt-2);margin-top:8px;font-family:var(--mono)}
@@ -411,6 +411,39 @@ input,textarea{font-family:inherit;color:inherit}
 #libGo.show{display:flex}
 .ls-close{margin-top:10px;width:100%;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.12);
   color:var(--txt-2);font-size:12.5px}
+
+/* ---------- 作品 Wiki（三级视图） ---------- */
+#wikiView{position:absolute;top:0;right:0;bottom:0;left:0;z-index:62;display:none;flex-direction:column;
+  background:radial-gradient(120% 60% at 50% -10%,rgba(66,226,255,.08),transparent 55%),var(--bg)}
+#wikiView.open{display:flex}
+.wbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 8px;flex:0 0 auto}
+.wback{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 34px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--txt-2)}
+.wback svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wtitle{flex:1;min-width:0}
+.wtitle b{display:block;font-family:var(--serif);font-size:16px;letter-spacing:.04em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtitle span{display:block;font-size:10.5px;color:var(--txt-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wikiBody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 14px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.wcover{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);margin-bottom:14px}
+.wcover img{display:block;width:100%;height:clamp(150px,26vh,230px);object-fit:cover;object-position:center 35%}
+.wcover.none{display:none}
+.wtagline{font-family:var(--serif);font-size:16px;line-height:1.7;letter-spacing:.02em;margin:2px 0 12px;color:#eaf4fb}
+.wlead{font-size:13px;line-height:1.85;color:var(--txt-2);margin:0 0 14px}
+.wfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:18px}
+.wfact{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:9px 11px}
+.wfact span{display:block;font-size:10px;color:var(--txt-3);letter-spacing:.06em}
+.wfact b{display:block;font-size:12.5px;font-weight:500;margin-top:3px;color:var(--txt)}
+.wsec{margin:0 0 16px}
+.wsec h3{font-family:var(--serif);font-size:14px;letter-spacing:.06em;margin:0 0 6px;color:#bfe9ff;font-weight:600;
+  display:flex;align-items:center;gap:7px}
+.wsec h3::before{content:"";width:3px;height:13px;border-radius:2px;background:linear-gradient(180deg,#42e2ff,#ffb04a)}
+.wsec p{font-size:12.5px;line-height:1.85;color:var(--txt-2);margin:0 0 6px}
+.wtips{background:rgba(255,176,74,.06);border:1px solid rgba(255,176,74,.22);border-radius:12px;padding:11px 13px;margin:4px 0 16px}
+.wtips h3{font-family:var(--serif);font-size:13px;margin:0 0 6px;color:#ffb04a;letter-spacing:.05em}
+.wtips li{font-size:12.5px;line-height:1.8;color:var(--txt-2);margin-left:16px}
+.wgo{width:100%;height:44px;border-radius:12px;font-size:14px;font-weight:600;color:#0a141a;
+  background:linear-gradient(135deg,#42e2ff,#8ef0ff);display:none;align-items:center;justify-content:center}
+.wgo.show{display:flex}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -451,6 +484,16 @@ input,textarea{font-family:inherit;color:inherit}
     </button>
   </header>
 
+  <section id="wikiView">
+    <div class="wbar">
+      <button class="wback" id="wikiBack" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="wtitle"><b id="wikiName"></b><span id="wikiEn"></span></div>
+    </div>
+    <div id="wikiBody"></div>
+  </section>
+
   <section id="library">
     <div class="libhead">
       <h1>游戏库</h1>
@@ -480,6 +523,7 @@ input,textarea{font-family:inherit;color:inherit}
       <div class="ls-note"></div>
       <div class="ls-hint"></div>
       <button id="libGo">进入工具</button>
+      <button id="libWiki" style="display:flex;margin-top:10px;width:100%;height:40px;border-radius:12px;font-size:13px;align-items:center;justify-content:center;color:#bfe9ff;background:rgba(66,226,255,.1);border:1px solid rgba(66,226,255,.3)">查看 Wiki</button>
       <button class="ls-close" id="libSheetClose">关闭</button>
     </div>
   </div>
@@ -777,7 +821,7 @@ input,textarea{font-family:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <div class="mini" style="margin:20px 0 8px">v1.4.1 · 离线可用</div>
+      <div class="mini" style="margin:20px 0 8px">v1.5.0 · 离线可用</div>
     </div>
   </section>
 
@@ -790,11 +834,12 @@ input,textarea{font-family:inherit;color:inherit}
 <script src="data/i18n-names.js"></script>
 <script src="data/totk.js"></script>
 <script src="data/games.js?v=1.4.0"></script>
+<script src="data/wiki.js?v=1.5.0"></script>
 <script src="storage.js?v=1.2.0"></script>
 <script src="i18n.js"></script>
 <script src="legal.js?v=1.2.0"></script>
 <script src="app.js"></script>
-<script src="library.js?v=1.3.0"></script>
+<script src="library.js?v=1.5.0"></script>
 <script defer src="cloud-sync.js"></script>
 <script defer src="cloud-self.js?v=5.35"></script>
 <script defer src="update.js?v=5.35"></script>

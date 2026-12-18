@@ -1536,9 +1536,10 @@
      不再依赖 WebView 历史回退——回退会把页面退回旧状态，造成存档污染。 */
   window.__shellBack = function () {
     try {
-      /* 游戏库：先关详情弹层，再从二级页面退回列表 */
+      /* 游戏库：Wiki 视图 → 详情弹层 → 从二级页面退回列表 */
       const lib = window.Library;
       if (lib) {
+        if (lib.wikiOpen && lib.wikiOpen()) { lib.closeWiki(); return true; }
         if (lib.sheetOpen && lib.sheetOpen()) { lib.closeSheet(); return true; }
         if (lib.visible && lib.visible()) {
           /* 由 ?game= 进入的二级页面：退回列表 */

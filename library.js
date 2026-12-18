@@ -118,6 +118,9 @@
       };
     }
 
+    var wb = sheet.querySelector("#libWiki");
+    if (wb) wb.onclick = function () { openWiki(g); };
+
     var go = sheet.querySelector("#libGo");
     if (g.tool) {
       go.textContent = T("进入工具");
@@ -136,6 +139,78 @@
     var s = $("libSheet");
     if (s) s.classList.remove("open");
     S.open = null;
+  }
+
+  /* ---------------- 作品 Wiki ---------------- */
+
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function openWiki(g) {
+    var w = (window.WIKI || {})[g.id];
+    var view = $("wikiView");
+    if (!view) return;
+    closeSheet();
+    $("wikiName").textContent = g.zh;
+    $("wikiEn").textContent = g.en + (w ? " · " + w.tag : "");
+
+    var html = "";
+    html += '<div class="wcover" id="wCover"><img alt=""></div>';
+
+    if (!w) {
+      html += '<p class="wlead">' + esc(T("本作暂无 Wiki 条目。")) + '</p>';
+    } else {
+      html += '<div class="wtagline">' + esc(w.tag) + "</div>";
+      html += '<p class="wlead">' + esc(w.lead) + "</p>";
+      html += '<div class="wfacts">' + w.facts.map(function (f) {
+        return '<div class="wfact"><span>' + esc(f[0]) + "</span><b>" + esc(f[1]) + "</b></div>";
+      }).join("") + "</div>";
+      w.sections.forEach(function (sec) {
+        html += '<div class="wsec"><h3>' + esc(sec.h) + "</h3>" +
+          sec.p.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>";
+      });
+      if (w.tips && w.tips.length) {
+        html += '<div class="wtips"><h3>' + esc(T("上手要点")) + "</h3><ul>" +
+          w.tips.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+      }
+    }
+    if (g.tool) {
+      html += '<button class="wgo show" id="wGo">' + esc(T("进入工具")) + "</button>";
+    }
+    var body = $("wikiBody");
+    body.innerHTML = html;
+    body.scrollTop = 0;
+
+    /* 封面：优先 webp，再 jpg，都没有就隐藏区块 */
+    var cw = $("wCover"), ci = cw && cw.querySelector("img");
+    if (ci) {
+      ci.dataset.fallback = "";
+      ci.src = coverSrc(g.id, "webp");
+      ci.onerror = function () {
+        if (ci.dataset.fallback !== "jpg") {
+          ci.dataset.fallback = "jpg";
+          ci.src = "data/covers/" + g.id + ".jpg";
+        } else {
+          cw.classList.add("none");
+        }
+      };
+    }
+    var go2 = $("wGo");
+    if (go2) go2.onclick = function () { closeWiki(); enter(g.tool); };
+
+    view.classList.add("open");
+    view.dataset.game = g.id;
+  }
+
+  function closeWiki() {
+    var v = $("wikiView");
+    if (v) v.classList.remove("open");
+  }
+
+  function wikiOpen() {
+    var v = $("wikiView");
+    return !!(v && v.classList.contains("open"));
   }
 
   function enter(tool) {
@@ -193,6 +268,9 @@
     var close = $("libSheetClose");
     if (close) close.addEventListener("click", closeSheet);
 
+    var wback = $("wikiBack");
+    if (wback) wback.addEventListener("click", closeWiki);
+
     var mask = $("libSheet");
     if (mask) {
       mask.addEventListener("click", function (e) {
@@ -225,7 +303,10 @@
     visible: visible,
     render: render,
     closeSheet: closeSheet,
-    sheetOpen: function () { var s = $("libSheet"); return !!(s && s.classList.contains("open")); }
+    sheetOpen: function () { var s = $("libSheet"); return !!(s && s.classList.contains("open")); },
+    openWiki: openWiki,
+    closeWiki: closeWiki,
+    wikiOpen: wikiOpen
   };
 
   if (document.readyState === "loading") {
