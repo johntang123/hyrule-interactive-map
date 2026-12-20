@@ -1,5 +1,5 @@
 /* 塞尔达工具助手 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v1.5.0";
+const VER = "botw-hyrule-v1.6.0";
 const CORE = [
   "./",
   "./index.html",

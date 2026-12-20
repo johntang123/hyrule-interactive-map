@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 39,
-  "versionName": "1.5.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v1.5.0.apk",
-  "size": 9751639,
-  "sha256": "76f4ff2062bb96fd641d50b6df55b31fdcbb30f294dede15ae06f4622cab5baf",
-  "notes": "新增各游戏 Wiki 内容：库内作品详情可查看条目、玩法要点与上手提示",
-  "publishedAt": "2026-12-18T23:11:29+0800"
+  "versionCode": 40,
+  "versionName": "1.6.0",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v1.6.0.apk",
+  "size": 9817175,
+  "sha256": "fa91b647923136733b53c970c6a90ecdc4e5a84d44b21326550e0fce921caf67",
+  "notes": "百科级 Wiki（21 部约 7.5 万字）；启动自动检查一次，底部气泡提示更新",
+  "publishedAt": "2026-12-20T15:37:42+0800"
 }

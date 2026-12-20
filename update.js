@@ -8,7 +8,6 @@
 (function () {
   "use strict";
 
-  var K_AUTO = "map.update.auto";
   var K_LAST = "map.update.last";
 
   var S = {
@@ -16,7 +15,9 @@
     cur: null,          /* {code, name} */
     latest: null,       /* {code, name, url, sha256, size, notes} */
     progress: 0,
-    error: ""
+    error: "",
+    dismissed: false,   /* 本次启动是否已关闭气泡 */
+    bubbleError: false  /* 下载/安装阶段出错时，气泡显示重试 */
   };
 
   function $(id) { return document.getElementById(id); }
@@ -67,7 +68,6 @@
   }
   function inApp() { var b = bridge(); return !!(b && typeof b.checkUpdate === "function"); }
 
-  function autoOn() { return ls(K_AUTO) !== "0"; }
 
   /* ---------------- 渲染 ---------------- */
 
@@ -91,7 +91,7 @@
       case "installing": return T("已调起系统安装器，请按提示完成安装。");
       case "need-permission": return T("需要允许「安装未知应用」后才能继续，已为你打开设置页。");
       case "error": return T("更新失败：") + (S.error || T("未知错误"));
-      default: return inApp() ? T("可手动检查，或在下方开启自动更新。") : T("网页版无需更新，安装 APK 后可获得自动更新。");
+      default: return inApp() ? T("每次启动自动检查一次，也可手动检查更新。") : T("网页版无需更新，安装 APK 后可获得自动更新。");
     }
   }
 
@@ -127,11 +127,8 @@
     html += "</div>";
 
     if (app) {
-      html += '<div class="item" style="display:flex;align-items:center;justify-content:space-between">' +
-        '<div class="it"><div class="in">' + T("自动检查更新") + "</div>" +
-        '<div class="is">' + T("启动后静默检查；发现新版本仅提示，下载与安装由你决定") + "</div></div>" +
-        '<div class="sw ' + (autoOn() ? "on" : "") + '" id="updAuto"><i></i></div>' +
-        "</div>";
+      html += '<div class="item" style="display:block"><div class="is" style="line-height:1.7">' +
+        T("每次启动自动检查一次，发现新版本时在底部以气泡提示；下载与安装由你决定。") + "</div></div>";
     } else {
       html += '<div class="item" style="display:block"><div class="is" style="line-height:1.7">' +
         T("在线更新仅在安装版中可用。若你在浏览器中使用，请下载安装包获得自动更新。") + "</div></div>";
@@ -157,11 +154,6 @@
       try { bridge().openInstallPermission(); } catch (e) { /* 忽略 */ }
     });
 
-    var a = $("updAuto");
-    if (a) a.addEventListener("click", function () {
-      ls(K_AUTO, autoOn() ? "0" : "1");
-      a.classList.toggle("on", autoOn());
-    });
   }
 
   /* ---------------- 原生回调 ---------------- */
@@ -188,18 +180,17 @@
             notes: s.notes || ""
           };
           S.state = "available";
+          S.bubbleError = false;
           render();
-          /* 自动检查只提示，下载与安装由用户决定 */
-          if (s.auto || autoOn()) {
-            toast("发现新版本 v" + (S.latest.name || "") + "，可在设置中更新");
-          }
         } else {
           S.state = "latest";
+          S.dismissed = false;
           render();
         }
         break;
       case "downloading":
         S.state = "downloading";
+        S.bubbleError = false;
         if (typeof s.progress === "number") S.progress = s.progress | 0;
         render();
         break;
@@ -217,11 +208,13 @@
         render();
         break;
       case "error":
+        S.bubbleError = (S.state === "downloading" || S.state === "downloaded" || S.state === "installing");
         S.state = "error";
         S.error = s.error || "";
         render();
         break;
     }
+    renderBubble();
   };
 
   /* ---------------- 动作 ---------------- */
@@ -236,6 +229,7 @@
       S.state = "error";
       S.error = String(e && e.message || e);
       render();
+      renderBubble();
     }
   }
 
@@ -244,21 +238,86 @@
     if (busy()) return;
     S.state = "downloading";
     S.progress = 0;
+    S.bubbleError = false;
+    S.dismissed = false;
     render();
+    renderBubble();
     try {
       bridge().startUpdate(S.latest.url, S.latest.sha256 || "", S.latest.size || 0);
     } catch (e) {
       S.state = "error";
       S.error = String(e && e.message || e);
+      S.bubbleError = true;
       render();
+      renderBubble();
     }
   }
 
-  /* 启动后静默检查：自动更新开启时 6 秒后执行 */
+  /* ---------------- 底部更新气泡 ---------------- */
+
+  var BUBBLE_ICON = '<svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 11L12 15.5 16.5 11"/><path d="M5 19h14"/></svg>';
+
+  function renderBubble() {
+    var el = $("updBubble");
+    if (!el) return;
+    if (!inApp() || S.dismissed) { el.classList.remove("on"); return; }
+    var st = S.state;
+    var name = (S.latest && S.latest.name) || "";
+    var cur = (S.cur && S.cur.name) || "";
+    var html = "";
+
+    if (st === "available" && S.latest) {
+      html = '<div class="ubi">' + BUBBLE_ICON + '</div>' +
+        '<div class="ubt"><b>' + T("发现新版本 v") + name + '</b>' +
+        '<span>' + T("当前 v") + cur + " → v" + name + '</span></div>' +
+        '<button class="ubb" data-act="update">' + T("立即更新") + '</button>' +
+        '<button class="ubx" data-act="dismiss" aria-label="' + T("稍后") + '">✕</button>';
+    } else if (st === "downloading") {
+      html = '<div class="ubi">' + BUBBLE_ICON + '</div>' +
+        '<div class="ubt"><b>' + T("正在下载更新 v") + name + '</b>' +
+        '<span>' + S.progress + '%</span>' +
+        '<div class="ubbar"><i style="width:' + S.progress + '%"></i></div></div>';
+    } else if (st === "downloaded" || st === "installing") {
+      html = '<div class="ubi">' + BUBBLE_ICON + '</div>' +
+        '<div class="ubt"><b>' + T("下载完成，正在调起安装…") + '</b>' +
+        '<span>v' + name + '</span></div>';
+    } else if (st === "need-permission") {
+      html = '<div class="ubi">' + BUBBLE_ICON + '</div>' +
+        '<div class="ubt"><b>' + T("需要允许安装未知应用") + '</b>' +
+        '<span>v' + name + '</span></div>' +
+        '<button class="ubb" data-act="perm">' + T("去设置") + '</button>';
+    } else if (st === "error" && S.bubbleError) {
+      html = '<div class="ubi">' + BUBBLE_ICON + '</div>' +
+        '<div class="ubt"><b>' + T("更新失败") + '</b>' +
+        '<span>' + (S.error || T("未知错误")) + '</span></div>' +
+        '<button class="ubb" data-act="retry">' + T("重试") + '</button>' +
+        '<button class="ubx" data-act="dismiss" aria-label="' + T("稍后") + '">✕</button>';
+    } else {
+      el.classList.remove("on");
+      return;
+    }
+
+    el.innerHTML = html;
+    el.classList.add("on");
+    Array.prototype.forEach.call(el.querySelectorAll("[data-act]"), function (b) {
+      b.addEventListener("click", function () {
+        var a = b.getAttribute("data-act");
+        if (a === "dismiss") { S.dismissed = true; renderBubble(); }
+        else if (a === "update") { download(); }
+        else if (a === "perm") { try { bridge().openInstallPermission(); } catch (e) { /* 忽略 */ } }
+        else if (a === "retry") {
+          if (S.latest && S.latest.url) download(); else check(false);
+        }
+      });
+    });
+  }
+
+  /* 每次启动自动联网检查一次；发现新版本以底部气泡提示 */
   function boot() {
     render();
-    if (!inApp() || !autoOn()) return;
-    setTimeout(function () { check(true); }, 6000);
+    renderBubble();
+    if (!inApp()) return;
+    setTimeout(function () { check(true); }, 1200);
   }
 
   if (document.readyState === "loading") {
@@ -267,5 +326,5 @@
     boot();
   }
 
-  window.AppUpdate = { check: check, render: render, inApp: inApp };
+  window.AppUpdate = { check: check, render: render, renderBubble: renderBubble, inApp: inApp };
 })();

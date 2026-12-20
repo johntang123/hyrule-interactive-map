@@ -74,12 +74,12 @@ window.GAMES = [
     kind: "classic", note: "GBC 彩色版", tool: null, accent: "#9ad7c4"
   },
   {
-    id: "ooa", zh: "不可思议的果实 大地之章", en: "Oracle of Ages",
+    id: "ooa", zh: "不可思议的果实 大地之章", en: "Oracle of Seasons",
     year: "2001", date: "NSO", plat: "Game Boy 经典库",
     kind: "classic", note: "双版本联动", tool: null, accent: "#d4c27a"
   },
   {
-    id: "oos", zh: "不可思议的果实 时空之章", en: "Oracle of Seasons",
+    id: "oos", zh: "不可思议的果实 时空之章", en: "Oracle of Ages",
     year: "2001", date: "NSO", plat: "Game Boy 经典库",
     kind: "classic", note: "双版本联动", tool: null, accent: "#c9a2e0"
   },

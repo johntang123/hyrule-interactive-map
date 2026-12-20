@@ -147,6 +147,46 @@
     return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  /* 将 p / ul / table 统一成段落数组 */
+  function paras(v) {
+    if (!v) return [];
+    return typeof v === "string" ? [v] : v;
+  }
+
+  function ulHtml(arr) {
+    if (!arr || !arr.length) return "";
+    return '<ul class="wul">' + arr.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+  }
+
+  function tableHtml(rows) {
+    if (!rows || !rows.length) return "";
+    var head = rows[0], body = rows.slice(1);
+    return '<div class="wtbl"><table><thead><tr>' +
+      head.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") +
+      "</tr></thead><tbody>" +
+      body.map(function (r) {
+        return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+      }).join("") +
+      "</tbody></table></div>";
+  }
+
+  function secBody(sec) {
+    var h = "";
+    paras(sec.p).forEach(function (x) { h += "<p>" + esc(x) + "</p>"; });
+    h += ulHtml(sec.ul);
+    h += tableHtml(sec.table);
+    if (sec.sub) {
+      sec.sub.forEach(function (sub) {
+        h += '<div class="wsub"><h4>' + esc(sub.h) + "</h4>";
+        paras(sub.p).forEach(function (x) { h += "<p>" + esc(x) + "</p>"; });
+        h += ulHtml(sub.ul);
+        h += tableHtml(sub.table);
+        h += "</div>";
+      });
+    }
+    return h;
+  }
+
   function openWiki(g) {
     var w = (window.WIKI || {})[g.id];
     var view = $("wikiView");
@@ -159,16 +199,23 @@
     html += '<div class="wcover" id="wCover"><img alt=""></div>';
 
     if (!w) {
-      html += '<p class="wlead">' + esc(T("本作暂无 Wiki 条目。")) + '</p>';
+      html += '<p class="wlead">' + esc(T("本作暂无 Wiki 条目。")) + "</p>";
     } else {
       html += '<div class="wtagline">' + esc(w.tag) + "</div>";
-      html += '<p class="wlead">' + esc(w.lead) + "</p>";
-      html += '<div class="wfacts">' + w.facts.map(function (f) {
+      paras(w.lead).forEach(function (p) { html += '<p class="wlead">' + esc(p) + "</p>"; });
+      html += '<div class="wfacts">' + (w.facts || []).map(function (f) {
         return '<div class="wfact"><span>' + esc(f[0]) + "</span><b>" + esc(f[1]) + "</b></div>";
       }).join("") + "</div>";
-      w.sections.forEach(function (sec) {
-        html += '<div class="wsec"><h3>' + esc(sec.h) + "</h3>" +
-          sec.p.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>";
+
+      var secs = w.sections || [];
+      if (secs.length > 2) {
+        html += '<div class="wtoc"><span>' + esc(T("目录")) + "</span>" +
+          secs.map(function (sec, i) {
+            return '<button data-jump="wsec' + i + '">' + esc(sec.h) + "</button>";
+          }).join("") + "</div>";
+      }
+      secs.forEach(function (sec, i) {
+        html += '<div class="wsec" id="wsec' + i + '"><h3>' + esc(sec.h) + "</h3>" + secBody(sec) + "</div>";
       });
       if (w.tips && w.tips.length) {
         html += '<div class="wtips"><h3>' + esc(T("上手要点")) + "</h3><ul>" +
@@ -181,6 +228,13 @@
     var body = $("wikiBody");
     body.innerHTML = html;
     body.scrollTop = 0;
+
+    Array.prototype.forEach.call(body.querySelectorAll("[data-jump]"), function (b) {
+      b.addEventListener("click", function () {
+        var t = $(b.getAttribute("data-jump"));
+        if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
 
     /* 封面：优先 webp，再 jpg，都没有就隐藏区块 */
     var cw = $("wCover"), ci = cw && cw.querySelector("img");
