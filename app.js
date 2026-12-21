@@ -1,5 +1,5 @@
 /* ===================================================================
- * 塞尔达工具助手 · 引擎 v2
+ * 个人游戏助手 · 引擎 v2
  * 底图：游戏原版地图（data/basemap.jpg 3600×3000）
  * 坐标：游戏世界坐标归一化，与底图像素严格对应
  * =================================================================== */
@@ -1632,11 +1632,11 @@
 
   /* 王国之泪的文案与标题 */
   if (IS_TOTK) {
-    document.title = "塞尔达工具助手 · 王国之泪";
+    document.title = "个人游戏助手 · 王国之泪";
     const bsub = document.querySelector(".bsub");
     if (bsub) bsub.textContent = "TEARS OF THE KINGDOM";
     if (!HAS_GAME) {
-      document.title = "塞尔达工具助手";
+      document.title = "个人游戏助手";
       const bs = document.querySelector(".bsub");
       if (bs) bs.textContent = "ZELDA TOOLBOX";
     }

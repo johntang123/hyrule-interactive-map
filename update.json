@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 45,
-  "versionName": "2.3.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.3.0.apk",
+  "versionCode": 46,
+  "versionName": "2.3.1",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.3.1.apk",
   "size": 23279110,
-  "sha256": "0bc56f286832febccc71fcbbb90b50f6b59d7b65598762186cfaa74efcce5608",
-  "notes": "本地地图新增楼层切换：零号大坝/长弓溪谷/巴克什/潮汐监狱/AZ3 共 23 个楼层（B1、1F-4F 等），含各楼层官方底图与点位",
-  "publishedAt": "2026-12-21T16:42:10+0800"
+  "sha256": "093a5d77a165619a3993a8f99b60ffddfbefc061bd81a91a88a9a911795cca64",
+  "notes": "应用更名为「个人游戏助手」；包名、仓库名不变",
+  "publishedAt": "2026-12-21T17:30:04+0800"
 }

@@ -1,7 +1,7 @@
 {
-  "name": "塞尔达工具助手 · Zelda Tool Assistant",
-  "short_name": "塞尔达助手",
-  "description": "塞尔达传说系列互动地图工具：旷野之息、王国之泪全要素点位，支持进度追踪、云同步与攻略视频直达。",
+  "name": "个人游戏助手 · Personal Game Assistant",
+  "short_name": "个人游戏助手",
+  "description": "个人游戏助手：塞尔达传说系列离线互动地图与游戏库、三角洲行动专区（本地离线地图 / 大红馆 / 武器库 / 任务），支持进度追踪、云同步与攻略直达。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./index.html",

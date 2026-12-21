@@ -1,10 +1,10 @@
-# 塞尔达工具助手 · Zelda Tool Assistant
+# 个人游戏助手 · Personal Game Assistant
 
-《塞尔达传说》系列的**离线互动工具**，原名「海拉鲁互动地图」。仓库名与包名沿用旧标识，不影响升级。
+面向个人使用的**离线游戏工具集**，原名「海拉鲁互动地图」「塞尔达工具助手」，现更名「个人游戏助手」。仓库名与包名沿用旧标识，不影响升级。
 
 当前覆盖《旷野之息》《王国之泪》两作地图工具，收录 21 部 NS / Switch 2 塞尔达作品与《三角洲行动》专区；游戏库按单机 / 网游 / 主机一级分类组织。纯前端实现，无构建步骤；手机浏览器添加到桌面即为 PWA，另附 Android WebView 壳工程可自行编译 APK。
 
-当前版本 **2.3.0**：简体中文 / English 双语、三种云存档位置、14 类要素 2900+ 点位，含《三角洲行动》专区（概览 / 地图 / 大红馆 / 武器库 / 任务 / 收集品 / 活动 / 攻略，数据口径为 S12 微光赛季；烽火地带六图支持本地离线交互地图）。
+当前版本 **2.3.1**：简体中文 / English 双语、三种云存档位置、14 类要素 2900+ 点位，含《三角洲行动》专区（概览 / 地图 / 大红馆 / 武器库 / 任务 / 收集品 / 活动 / 攻略，数据口径为 S12 微光赛季；烽火地带六图支持本地离线交互地图）。
 
 > 本项目与任天堂无关，不含任何官方授权。游戏地图贴图、要素图标与点位数据版权归各自权利人，仅用于个人游玩辅助与前端技术交流。
 >
@@ -14,10 +14,10 @@
 
 | 文件 | 大小 | 适用 | 直接链接 |
 | --- | --- | --- | --- |
-| **ZeldaTool-v2.3.0.apk** | 22.2 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v2.3.0/ZeldaTool-v2.3.0.apk) |
+| **ZeldaTool-v2.3.1.apk** | 22.2 MB | Android 7.0+ | [下载](https://github.com/johntang123/hyrule-interactive-map/releases/download/v2.3.1/ZeldaTool-v2.3.1.apk) |
 
 > 安装包存放在 **Releases**，不在仓库文件树中——GitHub 对二进制文件一律走 Release，避免污染提交历史。
-> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v2.3.0>
+> 发布页：<https://github.com/johntang123/hyrule-interactive-map/releases/tag/v2.3.1>
 
 ## 版权与免责声明
 
@@ -429,12 +429,13 @@ bash build.sh   # aapt2 → javac → d8 → zipalign → apksigner
 
 ## 版本与下载
 
-安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v2.3.0**（`versionCode` 45）；更早版本已下架，不再提供下载。项目累计发布 45 个版本（v5.3 – v2.3.0），签名一致，可覆盖升级。
+安装包在 [Releases](https://github.com/johntang123/hyrule-interactive-map/releases) 页面提供，含地图底图与要素图标（随包分发）。目前提供 **v2.3.1**（`versionCode` 46）；更早版本已下架，不再提供下载。项目累计发布 46 个版本（v5.3 – v2.3.1），签名一致，可覆盖升级。
 
 **下载即表示你接受上文的版权与免责声明**：本应用为非官方粉丝作品，地图素材版权归任天堂所有，仅限个人游玩使用；请勿转售、二次打包分发或用于任何商业场合。权利人提出异议时，将立即移除 Releases 与本仓库内的相关资源。
 
 | 版本 | versionCode | 要点 |
 | --- | --- | --- |
+| 2.3.1 | 46 | 应用更名为「个人游戏助手」（Personal Game Assistant）；包名、仓库名与 APK 资产前缀保持不变 |
 | 2.3.0 | 45 | 本地地图新增楼层切换：5 张图共 23 个楼层，含各楼层官方底图、点位与深链（?dmap=id&floor=key）；APK 内置全部楼层底图 |
 | 2.2.0 | 44 | 三角洲地图本地化：内置官方烽火地带六图离线底图（4096px）与官方点位（417/521/290/495/523/1236 条），支持缩放拖拽、分类筛选、区域定位、搜索与点位详情；不再跳转官方地图工具 |
 | 2.1.0 | 43 | 三角洲行动专区按官方小程序结构重构：新增概览、活动、攻略页签；剔除杜撰大红「深渊之核」；信息标注以官方为准 |
