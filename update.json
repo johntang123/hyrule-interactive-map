@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 42,
-  "versionName": "2.0.1",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.0.1.apk",
-  "size": 9862512,
-  "sha256": "0602256158b5f08a49a2e3527f80ea954010b37b36ea0d4fac3be23607d178d0",
-  "notes": "修正赛季为 S12 微光赛季；补充天际港、巴克什 2.0 阵营对抗、AZ3-超临界、纵横巅峰赛、野火、AN94 与 S12 收藏品；更正阿萨拉赛季为 S7",
-  "publishedAt": "2026-12-21T13:11:49+0800"
+  "versionCode": 43,
+  "versionName": "2.1.0",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.1.0.apk",
+  "size": 9866608,
+  "sha256": "fd076ec607edc2375dbe2d4b68d9a6959a66bce47fcf54749b4cc757936af94e",
+  "notes": "三角洲行动专区仿官方小程序重构：新增概览/活动/攻略页签；剔除杜撰大红「深渊之核」；信息以官方公告与游戏内为准",
+  "publishedAt": "2026-12-21T15:38:11+0800"
 }
