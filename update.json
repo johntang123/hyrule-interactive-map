@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 40,
-  "versionName": "1.6.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v1.6.0.apk",
-  "size": 9817175,
-  "sha256": "fa91b647923136733b53c970c6a90ecdc4e5a84d44b21326550e0fce921caf67",
-  "notes": "百科级 Wiki（21 部约 7.5 万字）；启动自动检查一次，底部气泡提示更新",
-  "publishedAt": "2026-12-20T15:37:42+0800"
+  "versionCode": 41,
+  "versionName": "2.0.0",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.0.0.apk",
+  "size": 9858348,
+  "sha256": "185584fd22b07ab9e3e69c91fe15d38b9a954c3de5cf59e9d5d4e9dfe5835db0",
+  "notes": "新增三角洲行动专区（地图/大红收藏室/枪械/收集品/彩蛋任务）与单机/网游/主机上级分类",
+  "publishedAt": "2026-12-21T12:47:19+0800"
 }

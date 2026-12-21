@@ -14,7 +14,8 @@
     classic: "经典库"
   };
 
-  var S = { kind: "all", q: "", open: null };
+  var S = { cat: "all", kind: "all", q: "", open: null };
+  var CATS = { all: "全部", single: "单机", online: "网游", console: "主机" };
 
   function $(id) { return document.getElementById(id); }
   function T(x) { return window.I18N ? window.I18N.t(x) : x; }
@@ -33,6 +34,7 @@
     var all = window.GAMES || [];
     var q = S.q.trim().toLowerCase();
     return all.filter(function (g) {
+      if (S.cat !== "all" && (g.cat || "console") !== S.cat) return false;
       if (S.kind !== "all" && g.kind !== S.kind) return false;
       if (!q) return true;
       return (g.zh + " " + g.en + " " + g.note).toLowerCase().indexOf(q) >= 0;
@@ -63,7 +65,8 @@
       }
     };
     cover.appendChild(img);
-    cover.appendChild(el("div", "gtag", g.plat.indexOf("Switch 2") >= 0 ? "NS2" : "NS"));
+    var platTag = g.tag || (g.plat.indexOf("Switch 2") >= 0 ? "NS2" : (g.cat === "online" ? "PC" : "NS"));
+    cover.appendChild(el("div", "gtag", platTag));
     c.appendChild(cover);
 
     var body = el("div", "gbody");
@@ -85,7 +88,8 @@
 
     var arr = list();
     if (!arr.length) {
-      box.appendChild(el("div", "libempty", T("没有匹配的作品")));
+      var emptyTxt = (!S.q.trim() && S.cat === "single") ? "该分类暂无作品，后续版本扩充" : "没有匹配的作品";
+      box.appendChild(el("div", "libempty", T(emptyTxt)));
       return;
     }
     arr.forEach(function (g) { box.appendChild(card(g)); });
@@ -123,7 +127,7 @@
 
     var go = sheet.querySelector("#libGo");
     if (g.tool) {
-      go.textContent = T("进入工具");
+      go.textContent = T(g.tool === "delta" ? "进入专区" : "进入工具");
       go.classList.add("show");
       go.onclick = function () { enter(g.tool); };
       sheet.querySelector(".ls-hint").textContent = "";
@@ -223,7 +227,7 @@
       }
     }
     if (g.tool) {
-      html += '<button class="wgo show" id="wGo">' + esc(T("进入工具")) + "</button>";
+      html += '<button class="wgo show" id="wGo">' + esc(T(g.tool === "delta" ? "进入专区" : "进入工具")) + "</button>";
     }
     var body = $("wikiBody");
     body.innerHTML = html;
@@ -268,6 +272,9 @@
   }
 
   function enter(tool) {
+    if (tool === "delta") {
+      if (window.Delta) { window.Delta.open(); return; }
+    }
     var u = new URL(location.href);
     u.searchParams.set("game", tool);
     location.href = u.toString();
@@ -290,7 +297,37 @@
     return !!(lib && lib.classList.contains("open"));
   }
 
+  /* 一级分类切换：网络/单机隐藏二级类型；主机与全部显示原类型筛选 */
+  function refreshTabs() {
+    var cats = $("libCats");
+    if (cats) {
+      Array.prototype.forEach.call(cats.querySelectorAll("[data-c]"), function (x) {
+        x.classList.toggle("on", x.getAttribute("data-c") === S.cat);
+      });
+    }
+    var showSub = (S.cat === "all" || S.cat === "console");
+    var sub = $("libTabs");
+    if (sub) sub.style.display = showSub ? "" : "none";
+    if (!showSub) S.kind = "all";
+    if (sub) {
+      Array.prototype.forEach.call(sub.querySelectorAll("[data-k]"), function (x) {
+        x.classList.toggle("on", x.getAttribute("data-k") === S.kind);
+      });
+    }
+  }
+
   function bind() {
+    var cats = $("libCats");
+    if (cats) {
+      cats.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-c]");
+        if (!b) return;
+        S.cat = b.getAttribute("data-c");
+        refreshTabs();
+        render();
+      });
+    }
+
     var tabs = $("libTabs");
     if (tabs) {
       tabs.addEventListener("click", function (e) {
@@ -343,6 +380,7 @@
   }
 
   function boot() {
+    refreshTabs();
     render();
     bind();
     /* 无 game 参数即为一级页面：直接展示游戏库 */

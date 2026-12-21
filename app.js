@@ -1536,6 +1536,8 @@
      不再依赖 WebView 历史回退——回退会把页面退回旧状态，造成存档污染。 */
   window.__shellBack = function () {
     try {
+      /* 三角洲行动专区优先于其他层 */
+      if (window.Delta && window.Delta.isOpen && window.Delta.isOpen()) { window.Delta.close(); return true; }
       /* 游戏库：Wiki 视图 → 详情弹层 → 从二级页面退回列表 */
       const lib = window.Library;
       if (lib) {

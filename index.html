@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
-<meta name="app-version" content="1.6.0">
+<meta name="app-version" content="2.0.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="塞尔达助手">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -494,6 +494,80 @@ input,textarea{font-family:inherit;color:inherit}
 .wgo{width:100%;height:44px;border-radius:12px;font-size:14px;font-weight:600;color:#0a141a;
   background:linear-gradient(135deg,#42e2ff,#8ef0ff);display:none;align-items:center;justify-content:center}
 .wgo.show{display:flex}
+
+/* ---------- 三角洲行动专区 ---------- */
+#deltaView{position:absolute;top:0;right:0;bottom:0;left:0;z-index:64;display:none;flex-direction:column;
+  background:radial-gradient(120% 60% at 50% -10%,rgba(95,210,138,.10),transparent 55%),var(--bg)}
+#deltaView.open{display:flex}
+.dtop{flex:0 0 auto;padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.dinner{width:100%;max-width:1020px;margin:0 auto;padding-left:14px;padding-right:14px}
+.dbar{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.dbar .wtitle{flex:1;min-width:0}
+.dmapbtn{flex:0 0 auto;height:32px;padding:0 11px;border-radius:9px;border:1px solid rgba(95,210,138,.35);
+  background:rgba(95,210,138,.10);color:#9ff0bd;font-size:11.5px;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+.dtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.dtabs::-webkit-scrollbar{display:none}
+.dtabs button{flex:0 0 auto;height:32px;padding:0 13px;border-radius:9px;font-size:12px;color:var(--txt-3);
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);cursor:pointer;white-space:nowrap}
+.dtabs button.on{color:#06140d;background:linear-gradient(135deg,#5fd28a,#a7f0c2);border-color:transparent;font-weight:600}
+.dfilter{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.dfilter::-webkit-scrollbar{display:none}
+.dfilter button{flex:0 0 auto;height:27px;padding:0 10px;border-radius:8px;font-size:11px;color:var(--txt-3);
+  background:transparent;border:1px solid rgba(255,255,255,.1);cursor:pointer;white-space:nowrap}
+.dfilter button.on{color:#bfe9ff;border-color:rgba(66,226,255,.5);background:rgba(66,226,255,.10)}
+.dsearchwrap{padding-bottom:9px}
+.dscroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:14px}
+#deltaNote{flex:0 0 auto;max-width:1020px;width:100%;margin:0 auto;font-size:10.5px;line-height:1.65;color:var(--txt-3);
+  padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 10px);border-top:1px solid rgba(255,255,255,.06)}
+.dtip{font-size:11px;line-height:1.7;color:var(--txt-3);margin:2px 0 10px}
+.dtip a{color:#8ee9ae;text-decoration:none;border-bottom:1px dashed rgba(142,233,174,.45)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;align-items:start}
+.dcard{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075);border-radius:13px;padding:12px 13px;margin-bottom:10px}
+.dgrid .dcard{margin-bottom:0}
+.dhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.dhead b{font-family:var(--serif);font-size:14.5px;font-weight:600;letter-spacing:.03em;color:#eef8ff}
+.dhead .den{font-size:10.5px;color:var(--txt-3);font-family:var(--mono)}
+.dtag{margin-left:auto;font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(95,210,138,.12);
+  color:#9ff0bd;border:1px solid rgba(95,210,138,.28);white-space:nowrap}
+.ctag{margin-left:0;background:rgba(255,176,74,.10);color:#ffc27a;border-color:rgba(255,176,74,.28)}
+.dmeta{font-size:11px;color:var(--txt-3);line-height:1.7;margin-bottom:5px;font-family:var(--mono)}
+.ddesc{font-size:12.5px;line-height:1.8;color:var(--txt-2);margin:0 0 5px}
+.dlist{margin:4px 0 0;padding-left:17px}
+.dlist li{font-size:12px;line-height:1.8;color:var(--txt-2);margin-bottom:2px}
+.dstate{font-size:11px;line-height:1.7;color:var(--txt-3);margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.08)}
+.rcard{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075);border-radius:13px;padding:11px 12px;
+  display:flex;flex-direction:column;min-width:0}
+.rhead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.rhead b{font-family:var(--serif);font-size:14px;color:#eef8ff;flex:1;min-width:0}
+.rgrade{font-size:9.5px;padding:2px 6px;border-radius:5px;border:1px solid;white-space:nowrap}
+.g-顶流 .rgrade{color:#ffd166;border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.10)}
+.g-重装 .rgrade{color:#c9a7f0;border-color:rgba(201,167,240,.45);background:rgba(201,167,240,.10)}
+.g-精品 .rgrade{color:#8fd8ff;border-color:rgba(143,216,255,.45);background:rgba(143,216,255,.10)}
+.g-小红 .rgrade{color:#9fb2bf;border-color:rgba(159,178,191,.35);background:rgba(159,178,191,.08)}
+.g-限定 .rgrade{color:#ff8f9e;border-color:rgba(255,143,158,.45);background:rgba(255,143,158,.10)}
+.rprice{font-size:13px;font-weight:600;color:#ffd166;margin-bottom:6px;font-family:var(--mono)}
+.rrow{display:flex;gap:8px;font-size:11.5px;line-height:1.7;margin-bottom:1px}
+.rrow span{flex:0 0 44px;color:var(--txt-3)}
+.rrow i{font-style:normal;color:var(--txt-2)}
+.rdesc{font-size:11.5px;line-height:1.7;color:var(--txt-3);margin:6px 0 0;padding-top:6px;border-top:1px dashed rgba(255,255,255,.08)}
+.gunlist{display:flex;flex-direction:column;gap:6px}
+.gunrow{display:grid;grid-template-columns:76px 116px 104px 1fr;gap:8px;align-items:center;padding:8px 10px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.065);border-radius:10px;font-size:11.5px}
+.gunrow .gcls{font-size:10px;color:#9ff0bd;background:rgba(95,210,138,.10);border:1px solid rgba(95,210,138,.22);
+  border-radius:6px;padding:3px 0;text-align:center;white-space:nowrap}
+.gunrow .gname{font-size:12.5px;color:#eef8ff;font-weight:600}
+.gunrow .gcal{font-family:var(--mono);font-size:10.5px;color:var(--txt-3)}
+.gunrow .gnote{color:var(--txt-2);line-height:1.6}
+.dsteps{margin:6px 0 8px;padding-left:18px}
+.dsteps li{font-size:12px;line-height:1.8;color:var(--txt-2);margin-bottom:3px}
+.dreward{font-size:12px;line-height:1.7;color:#bfe9ff}
+.dreward b{color:var(--txt-3);font-weight:400;margin-right:6px}
+@media (max-width:560px){
+  .gunrow{grid-template-columns:66px 1fr;row-gap:4px}
+  .gunrow .gcal{grid-column:1/2}
+  .gunrow .gnote{grid-column:1/3}
+  .dgrid{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -534,6 +608,28 @@ input,textarea{font-family:inherit;color:inherit}
     </button>
   </header>
 
+  <section id="deltaView">
+    <div class="dtop">
+      <div class="dinner dbar">
+        <button class="wback" id="deltaBack" aria-label="返回">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="wtitle"><b id="deltaName">三角洲行动</b><span id="deltaSub">Delta Force · 阿萨拉赛季（S11）</span></div>
+        <a class="dmapbtn" id="deltaOfficial" href="https://df.qq.com/cp/a20240729directory/" target="_blank" rel="noopener">官方地图工具 ↗</a>
+      </div>
+    </div>
+    <div class="dinner dtabs" id="deltaTabs"></div>
+    <div class="dinner dfilter" id="deltaFilter"></div>
+    <div class="dinner dsearchwrap">
+      <label class="libsearch" style="margin:0">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4 4"/></svg>
+        <input id="deltaSearch" type="search" placeholder="搜索当前分类" autocomplete="off">
+      </label>
+    </div>
+    <div class="dinner dscroll" id="deltaBody"></div>
+    <div id="deltaNote"></div>
+  </section>
+
   <section id="wikiView">
     <div class="wbar">
       <button class="wback" id="wikiBack" aria-label="返回">
@@ -547,14 +643,20 @@ input,textarea{font-family:inherit;color:inherit}
   <section id="library">
     <div class="libhead">
       <h1>游戏库</h1>
-      <span class="libsub">ZELDA ON SWITCH</span>
+      <span class="libsub">GAME LIBRARY</span>
       <span class="libcount" id="libCount"></span>
     </div>
     <label class="libsearch">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4 4"/></svg>
       <input id="libSearch" type="search" placeholder="搜索作品" autocomplete="off">
     </label>
-    <div class="libtabs" id="libTabs">
+    <div class="libtabs libcats" id="libCats">
+      <button data-c="all" class="on">全部</button>
+      <button data-c="single">单机</button>
+      <button data-c="online">网游</button>
+      <button data-c="console">主机</button>
+    </div>
+    <div class="libtabs libsub" id="libTabs">
       <button data-k="all" class="on">全部</button>
       <button data-k="main">正传</button>
       <button data-k="remake">重制</button>
@@ -871,7 +973,7 @@ input,textarea{font-family:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <div class="mini" style="margin:20px 0 8px">v1.6.0 · 离线可用</div>
+      <div class="mini" style="margin:20px 0 8px">v2.0.0 · 离线可用</div>
     </div>
   </section>
 
@@ -884,13 +986,15 @@ input,textarea{font-family:inherit;color:inherit}
 <script src="data/markers.js"></script>
 <script src="data/i18n-names.js"></script>
 <script src="data/totk.js"></script>
-<script src="data/games.js?v=1.4.0"></script>
-<script src="data/wiki.js?v=1.6.0"></script>
+<script src="data/games.js?v=2.0.0"></script>
+<script src="data/wiki.js?v=2.0.0"></script>
+<script src="data/delta.js?v=2.0.0"></script>
 <script src="storage.js?v=1.2.0"></script>
 <script src="i18n.js"></script>
 <script src="legal.js?v=1.2.0"></script>
 <script src="app.js"></script>
-<script src="library.js?v=1.6.0"></script>
+<script src="library.js?v=2.0.0"></script>
+<script src="delta.js?v=2.0.0"></script>
 <script defer src="cloud-sync.js"></script>
 <script defer src="cloud-self.js?v=5.35"></script>
 <script defer src="update.js?v=1.6.0"></script>

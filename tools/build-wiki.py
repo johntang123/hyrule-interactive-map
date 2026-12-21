@@ -9,7 +9,7 @@ SRC = os.path.join(BASE, "wiki")
 OUT = os.path.join(BASE, "..", "data", "wiki.js")
 
 ORDER = ["botw", "totk", "eow", "oot", "ss", "la", "aoc", "hw", "aoi", "coh",
-         "loz", "zelda2", "altp", "dx", "ooa", "oos", "oot64", "mm", "fsa", "tmc", "ww"]
+         "loz", "zelda2", "altp", "dx", "ooa", "oos", "oot64", "mm", "fsa", "tmc", "ww", "delta"]
 
 parts = {}
 for name in ORDER:
