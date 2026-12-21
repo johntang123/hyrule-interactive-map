@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 43,
-  "versionName": "2.1.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.1.0.apk",
-  "size": 9866608,
-  "sha256": "fd076ec607edc2375dbe2d4b68d9a6959a66bce47fcf54749b4cc757936af94e",
-  "notes": "三角洲行动专区仿官方小程序重构：新增概览/活动/攻略页签；剔除杜撰大红「深渊之核」；信息以官方公告与游戏内为准",
-  "publishedAt": "2026-12-21T15:38:11+0800"
+  "versionCode": 44,
+  "versionName": "2.2.0",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.2.0.apk",
+  "size": 19021364,
+  "sha256": "828a8cf52f57663a0166b3305ac04f54f66e0b43afc3978a13e6b93c0b6845e9",
+  "notes": "三角洲地图本地化：内置官方烽火地带六图离线底图与点位，支持拖拽缩放、分类筛选、区域定位、搜索与点位详情",
+  "publishedAt": "2026-12-21T16:18:16+0800"
 }

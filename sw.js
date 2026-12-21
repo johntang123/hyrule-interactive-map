@@ -1,5 +1,5 @@
 /* 塞尔达工具助手 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v2.1.0";
+const VER = "botw-hyrule-v2.2.0";
 const CORE = [
   "./",
   "./index.html",
@@ -16,6 +16,13 @@ const CORE = [
   "./delta.js",
   "./data/games.js",
   "./data/delta.js",
+  "./data/delta-maps.js",
+  "./data/deltamaps/db.jpg",
+  "./data/deltamaps/grove.jpg",
+  "./data/deltamaps/space.jpg",
+  "./data/deltamaps/brakkesh.jpg",
+  "./data/deltamaps/tidal.jpg",
+  "./data/deltamaps/az3.jpg",
   "./data/wiki.js",
   "./feedback.js",
   "./data/totk.js",

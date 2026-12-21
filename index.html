@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
-<meta name="app-version" content="2.1.0">
+<meta name="app-version" content="2.2.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="塞尔达助手">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -549,6 +549,45 @@ input,textarea{font-family:inherit;color:inherit}
 .qcard:active{background:rgba(95,210,138,.10);border-color:rgba(95,210,138,.32)}
 .dsechead{font-family:var(--serif);font-size:12.5px;letter-spacing:.05em;color:#bfe9ff;margin:12px 0 8px;padding-left:8px;border-left:2px solid rgba(66,226,255,.55)}
 .ocard{margin-bottom:8px}
+.dmaplaunch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.dml{display:flex;align-items:center;gap:9px;padding:7px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);cursor:pointer;text-align:left;color:var(--txt-2)}
+.dml img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.dml b{display:block;font-family:var(--serif);font-size:12.5px;color:#eef8ff}
+.dml span{font-size:10px;color:var(--txt-3)}
+.dml:active{border-color:rgba(95,210,138,.35)}
+#dmapView{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;display:none;flex-direction:column;background:#0a0f14}
+#dmapView.open{display:flex}
+.dmap-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 9px) 12px 7px}
+.dmap-title{flex:1;min-width:0}
+.dmap-title b{display:block;font-family:var(--serif);font-size:14.5px;color:#eef8ff;letter-spacing:.03em}
+.dmap-title span{font-size:10.5px;color:var(--txt-3)}
+.dmapzb{flex:0 0 auto;height:30px;min-width:32px;padding:0 8px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--txt-2);font-size:14px;cursor:pointer}
+.dmapzb.wide{font-size:11px}
+.dmap-chips{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 12px 7px;scrollbar-width:none}
+.dmap-chips::-webkit-scrollbar{display:none}
+.dmap-chips button{flex:0 0 auto;height:28px;padding:0 11px;border-radius:8px;font-size:11.5px;color:var(--txt-3);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);cursor:pointer;white-space:nowrap}
+.dmap-chips button.on{color:#06140d;background:linear-gradient(135deg,#5fd28a,#a7f0c2);border-color:transparent;font-weight:600}
+.dmap-tools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 7px;align-items:center}
+.dmap-filters{display:flex;gap:5px;overflow-x:auto;max-width:100%;scrollbar-width:none;flex:1 1 100%}
+.dmap-filters::-webkit-scrollbar{display:none}
+.dmap-filters button{flex:0 0 auto;height:26px;padding:0 10px;border-radius:7px;font-size:11px;color:var(--txt-3);background:transparent;border:1px solid rgba(255,255,255,.1);cursor:pointer;white-space:nowrap}
+.dmap-filters button.on{color:#bfe9ff;border-color:rgba(66,226,255,.5);background:rgba(66,226,255,.10)}
+#dmapRegion{height:28px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--txt-2);font-size:11px;padding:0 6px;max-width:130px}
+#dmapSearch{flex:1;min-width:120px;height:28px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--txt-2);font-size:11.5px;padding:0 9px;outline:none}
+.dmap-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;background:#0a0f14;cursor:grab}
+.dmap-stage:active{cursor:grabbing}
+.dmap-inner{position:absolute;left:0;top:0;width:1024px;height:1024px;transform-origin:0 0;will-change:transform}
+.dmap-inner img{width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+.dmk{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;padding:0;border:0;background:none;cursor:pointer;line-height:0}
+.dmk img{width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));pointer-events:none}
+.dmk i{display:block;width:9px;height:9px;margin:7px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 2px rgba(0,0,0,.45);pointer-events:none}
+.dmk.on{transform:scale(1.35);z-index:5}
+.dmk.on img{filter:drop-shadow(0 0 4px #ffd166)}
+.dmap-detail{flex:0 0 auto;max-height:120px;overflow-y:auto;padding:9px 14px calc(env(safe-area-inset-bottom,0px) + 10px);font-size:12px;line-height:1.7;color:var(--txt-2);background:rgba(12,20,16,.96);border-top:1px solid rgba(95,210,138,.25)}
+.dmap-detail b{font-family:var(--serif);font-size:13.5px;color:#eef8ff;margin-right:8px}
+.dmap-detail .ddtag{font-size:10px;padding:1px 6px;border-radius:5px;background:rgba(95,210,138,.12);border:1px solid rgba(95,210,138,.3);color:#9ff0bd;margin-right:6px}
+.dmap-detail .ddnote{color:var(--txt-3);font-size:11px}
+.dmap-stage .dmap-hint{position:absolute;left:10px;bottom:8px;font-size:10px;color:rgba(255,255,255,.45);pointer-events:none;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px}
 .rcard{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075);border-radius:13px;padding:11px 12px;
   display:flex;flex-direction:column;min-width:0}
 .rhead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
@@ -629,7 +668,7 @@ input,textarea{font-family:inherit;color:inherit}
           <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
         <div class="wtitle"><b id="deltaName">三角洲行动</b><span id="deltaSub">Delta Force · 微光赛季（S12）</span></div>
-        <a class="dmapbtn" id="deltaOfficial" href="https://df.qq.com/cp/a20240729directory/" target="_blank" rel="noopener">官方地图工具 ↗</a>
+        <button class="dmapbtn" id="deltaLocalMap" type="button">本地地图</button>
       </div>
     </div>
     <div class="dinner dtabs" id="deltaTabs"></div>
@@ -642,6 +681,28 @@ input,textarea{font-family:inherit;color:inherit}
     </div>
     <div class="dinner dscroll" id="deltaBody"></div>
     <div id="deltaNote"></div>
+    <div id="dmapView">
+      <div class="dmap-bar">
+        <button class="wback" id="dmapBack" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dmap-title"><b id="dmapName"></b><span id="dmapCount"></span></div>
+        <button class="dmapzb" id="dmapZoomIn" type="button">＋</button>
+        <button class="dmapzb" id="dmapZoomOut" type="button">－</button>
+        <button class="dmapzb wide" id="dmapReset" type="button">复位</button>
+      </div>
+      <div class="dmap-chips" id="dmapMaps"></div>
+      <div class="dmap-tools">
+        <div class="dmap-filters" id="dmapFilters"></div>
+        <select id="dmapRegion" aria-label="快速定位"></select>
+        <input id="dmapSearch" type="search" placeholder="搜索点位 / 区域" autocomplete="off">
+      </div>
+      <div class="dmap-stage" id="dmapStage">
+        <div class="dmap-inner" id="dmapInner">
+          <img id="dmapImg" alt="" draggable="false">
+          <div id="dmapMarkers"></div>
+        </div>
+      </div>
+      <div class="dmap-detail" id="dmapDetail"></div>
+    </div>
   </section>
 
   <section id="wikiView">
@@ -987,7 +1048,7 @@ input,textarea{font-family:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <div class="mini" style="margin:20px 0 8px">v2.1.0 · 离线可用</div>
+      <div class="mini" style="margin:20px 0 8px">v2.2.0 · 离线可用</div>
     </div>
   </section>
 
@@ -1000,15 +1061,16 @@ input,textarea{font-family:inherit;color:inherit}
 <script src="data/markers.js"></script>
 <script src="data/i18n-names.js"></script>
 <script src="data/totk.js"></script>
-<script src="data/games.js?v=2.1.0"></script>
-<script src="data/wiki.js?v=2.1.0"></script>
-<script src="data/delta.js?v=2.1.0"></script>
+<script src="data/games.js?v=2.2.0"></script>
+<script src="data/wiki.js?v=2.2.0"></script>
+<script src="data/delta-maps.js?v=2.2.0"></script>
+<script src="data/delta.js?v=2.2.0"></script>
 <script src="storage.js?v=1.2.0"></script>
 <script src="i18n.js"></script>
 <script src="legal.js?v=1.2.0"></script>
 <script src="app.js"></script>
-<script src="library.js?v=2.1.0"></script>
-<script src="delta.js?v=2.1.0"></script>
+<script src="library.js?v=2.2.0"></script>
+<script src="delta.js?v=2.2.0"></script>
 <script defer src="cloud-sync.js"></script>
 <script defer src="cloud-self.js?v=5.35"></script>
 <script defer src="update.js?v=1.6.0"></script>
