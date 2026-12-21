@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 46,
-  "versionName": "2.3.1",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.3.1.apk",
+  "versionCode": 47,
+  "versionName": "2.3.2",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.3.2.apk",
   "size": 23279110,
-  "sha256": "093a5d77a165619a3993a8f99b60ffddfbefc061bd81a91a88a9a911795cca64",
-  "notes": "应用更名为「个人游戏助手」；包名、仓库名不变",
-  "publishedAt": "2026-12-21T17:30:04+0800"
+  "sha256": "91408a63a971b787ba6336529dfa303bbcf50a24b8a509c736bb8acd8208d8a7",
+  "notes": "修复首页/游戏库页看不到设置入口；顶栏调整为常驻并下移库页内容",
+  "publishedAt": "2026-12-21T17:56:45+0800"
 }
