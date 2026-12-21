@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 44,
-  "versionName": "2.2.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.2.0.apk",
-  "size": 19021364,
-  "sha256": "828a8cf52f57663a0166b3305ac04f54f66e0b43afc3978a13e6b93c0b6845e9",
-  "notes": "三角洲地图本地化：内置官方烽火地带六图离线底图与点位，支持拖拽缩放、分类筛选、区域定位、搜索与点位详情",
-  "publishedAt": "2026-12-21T16:18:16+0800"
+  "versionCode": 45,
+  "versionName": "2.3.0",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v2.3.0.apk",
+  "size": 23279110,
+  "sha256": "0bc56f286832febccc71fcbbb90b50f6b59d7b65598762186cfaa74efcce5608",
+  "notes": "本地地图新增楼层切换：零号大坝/长弓溪谷/巴克什/潮汐监狱/AZ3 共 23 个楼层（B1、1F-4F 等），含各楼层官方底图与点位",
+  "publishedAt": "2026-12-21T16:42:10+0800"
 }
