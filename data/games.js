@@ -12,7 +12,7 @@ window.GAMES = [
   {
     id: "gta5", zh: "侠盗猎车手V（单机版）", en: "Grand Theft Auto V",
     year: "2013", date: "2013-09-17", plat: "PC / PS5 / Xbox Series / PS4 / Xbox One",
-    kind: "main", cat: "single", note: "仅收录单机剧情模式 · 洛圣都三主角", tool: null,
+    kind: "main", cat: "single", note: "仅单机剧情模式 · 本地地图 / 32 条任务攻略", tool: "gta5",
     accent: "#7fc9a0", tag: "PC"
   },
   {

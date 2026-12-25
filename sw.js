@@ -1,5 +1,5 @@
 /* 个人游戏助手 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v3.0.1";
+const VER = "botw-hyrule-v3.0.2";
 const CORE = [
   "./",
   "./index.html",
@@ -14,6 +14,9 @@ const CORE = [
   "./legal.js",
   "./library.js",
   "./delta.js",
+  "./gta-map.js",
+  "./data/gta5-map.js",
+  "./data/gta5map/map.jpg",
   "./data/games.js",
   "./data/delta.js",
   "./data/delta-maps.js",

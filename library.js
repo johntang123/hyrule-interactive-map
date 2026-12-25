@@ -128,7 +128,7 @@
 
     var go = sheet.querySelector("#libGo");
     if (g.tool) {
-      go.textContent = T(g.tool === "delta" ? "进入专区" : "进入工具");
+      go.textContent = T(g.tool === "delta" ? "进入专区" : (g.tool === "gta5" ? "打开地图" : "进入工具"));
       go.classList.add("show");
       go.onclick = function () { enter(g.tool); };
       sheet.querySelector(".ls-hint").textContent = "";
@@ -220,7 +220,7 @@
         w.tips.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
     }
     if (g.tool) {
-      html += '<button class="wgo show" id="wGo">' + esc(T(g.tool === "delta" ? "进入专区" : "进入工具")) + "</button>";
+      html += '<button class="wgo show" id="wGo">' + esc(T(g.tool === "delta" ? "进入专区" : (g.tool === "gta5" ? "打开地图" : "进入工具"))) + "</button>";
     }
     return html;
   }
@@ -371,6 +371,10 @@
   function enter(tool) {
     if (tool === "delta") {
       if (window.Delta) { window.Delta.open(); return; }
+    }
+    if (tool === "gta5") {
+      closeSheet();
+      if (window.GtaMap) { window.GtaMap.open(); return; }
     }
     var u = new URL(location.href);
     u.searchParams.set("game", tool);
