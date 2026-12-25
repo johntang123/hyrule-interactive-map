@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 51,
-  "versionName": "3.0.3",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.0.3.apk",
+  "versionCode": 52,
+  "versionName": "3.0.3.1",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.0.3.1.apk",
   "size": 28068833,
-  "sha256": "5122c2a6479011cf78501aa6128b9e7329d91bd393121dfdeec531dd621e0f27",
-  "notes": "GTA5地图底图升级8192清晰版并替换官方HUD图标；Wiki扩充支线攻略至23条并新增随机任务18条（共64条任务攻略）",
-  "publishedAt": "2026-12-25T12:17:51+0800"
+  "sha256": "ac8802aa7fe466f547d1977dc60532ce3dc3c20950346fea615435f6bb3d8b22",
+  "notes": "修复GTA5进度面板排版错位：进度行名称左对齐、数值靠右不截断，窄屏不再溢出",
+  "publishedAt": "2026-12-25T12:31:57+0800"
 }
