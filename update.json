@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 54,
-  "versionName": "3.2.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.2.0.apk",
-  "size": 37126782,
-  "sha256": "7742c4f08f946c5647c36d9e72fdf88a8984b31f0be9455c2a2bf2eec35b0e6d",
-  "notes": "GTA仅保留7部PC版（移除无PC版5部）；GTA1/2/III/VC/SA/IV新增本地离线地图（12子图/37层/3188点位），库共29部",
-  "publishedAt": "2026-12-25T15:52:00+0800"
+  "versionCode": 55,
+  "versionName": "3.2.0.1",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.2.0.1.apk",
+  "size": 47178366,
+  "sha256": "17a86aece5e7b1b8a79aaf0add7a14a4cb28b28c536145c61e99cab0129de755",
+  "notes": "历代GTA本地地图全面中文化并升级高清底图（原图4096-6250px）；GTA5点位同步中文化；APK 45.0MB",
+  "publishedAt": "2026-12-25T16:48:21+0800"
 }

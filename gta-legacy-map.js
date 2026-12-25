@@ -181,7 +181,7 @@
     var desc = m[3] || "";
     box.innerHTML = '<div><b class="gt">' + esc(title) + '</b><span class="gcat" style="--c:' + esc(l.color) + '">' +
       '<i class="gl-gi" style="--c:' + esc(l.color) + '">' + esc(l.glyph) + "</i> " + esc(l.name) + " " + (f.i + 1) + "/" + l.markers.length + "</span>" +
-      '<span class="gmeta">' + esc(l.en) + "</span></div>" +
+      "</div>" +
       (desc ? '<div class="gdesc">' + esc(desc) + "</div>" : "") +
       (l.note ? '<div class="gnote">' + esc(l.note) + "</div>" : "") +
       '<div class="gm-acts">' +
@@ -287,7 +287,7 @@
     var img = $("glImg");
     if (img) img.src = m.img;
     var sub = $("glSub");
-    if (sub) sub.textContent = [S.group.en, m.en, "单机剧情点位"].join(" · ");
+    if (sub) sub.textContent = [S.group.name, m.name, "单机剧情点位"].join(" · ");
     layers().forEach(function (l) { ensureLayer(l.id); });
     renderMaps(); renderChips(); renderMarkers(); showDetail(null);
     requestAnimationFrame(fitView);

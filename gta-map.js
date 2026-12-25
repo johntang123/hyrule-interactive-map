@@ -161,10 +161,10 @@
     var f = findMarker(k);
     if (!f || !f.m) { box.innerHTML = ""; return; }
     var l = f.layer, m = f.m, isDone = !!S.done[k];
-    var title = m[2] && m[2] !== l.en && m[2] !== l.name ? m[2] : (l.name + " #" + (f.i + 1));
+    var title = m[2] || (l.name + " #" + (f.i + 1));
     var desc = m[3] || descFirst(m[3]);
     box.innerHTML = '<div><b class="gt">' + esc(title) + '</b><span class="gcat" style="--c:' + esc(l.color) + '"><img src="' + esc(l.icon) + '" alt=""> ' + esc(l.name) + " " + (f.i + 1) + "/" + l.markers.length + "</span>" +
-      '<span class="gmeta">' + esc(l.en) + "</span></div>" +
+      "</div>" +
       (desc ? '<div class="gdesc">' + esc(desc) + "</div>" : "") +
       '<div class="gnote">' + esc(l.note || "") + "</div>" +
       '<div class="gm-acts">' +
