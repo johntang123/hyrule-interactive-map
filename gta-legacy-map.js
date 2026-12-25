@@ -227,7 +227,7 @@
       var tot = totalCount(), dn = doneCount(), pct = tot ? Math.round(dn / tot * 100) : 0;
       var h = '<div class="gm-ringbox"><div class="gm-ring" style="--p:' + pct + '%"><span>' + pct + '%</span></div>' +
         '<div class="gm-ringtxt"><b>' + T("已收集") + " " + dn + " / " + tot + "</b>" +
-        esc(T("进度仅保存在本机（localStorage），按当前子图与应用内点位统计，不等于游戏内 100% 完成度。")) + "</div></div>";
+        esc(T("进度仅保存在本机，按当前子图与应用内点位统计，不等于游戏内 100% 完成度。")) + "</div></div>";
       h += layers().map(function (l) {
         var d = layerDone(l), n = l.markers.length, pc = n ? Math.round(d / n * 100) : 0;
         return '<div class="gm-progrow"><div class="top"><span><i class="gl-gi" style="--c:' + esc(l.color) + '">' + esc(l.glyph) + "</i> " + esc(l.name) + '</span><span>' + d + " / " + n + " · " + pc + "%</span></div>" +

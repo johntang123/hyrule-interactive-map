@@ -67,6 +67,7 @@
     var vsize = Math.max(8, Math.min(22, 8 + 14 * Math.min(1, Math.max(0, (factor - 1) / 2.4))));
     var mk = $("gtaMarkers");
     if (mk) mk.style.setProperty("--inv", ((vsize / 21) / S.s).toFixed(4));
+    syncPlaces();
   }
   function fitView() {
     var st = $("gtaStage");
@@ -108,6 +109,24 @@
     renderMarkers();
     showDetail(k);
     closePanel();
+  }
+
+  /* ---------------- 中文地名标注层 ---------------- */
+  function renderPlaces() {
+    var box = $("gtaLabels");
+    if (!box) return;
+    var arr = D().labels || [];
+    box.innerHTML = arr.map(function (l) {
+      return '<span class="t' + (l[3] || 2) + '" style="left:' + l[0] + '%;top:' + l[1] + '%">' + esc(l[2]) + "</span>";
+    }).join("");
+  }
+  function syncPlaces() {
+    var lab = $("gtaLabels");
+    if (!lab) return;
+    lab.style.fontSize = (10.5 / S.s).toFixed(2) + "px";
+    var zf = S.s / (S.fit || S.s);
+    if (zf >= 1.22) lab.classList.add("t1on"); else lab.classList.remove("t1on");
+    if (zf >= 1.8) lab.classList.add("t2on"); else lab.classList.remove("t2on");
   }
 
   /* ---------------- 图层 chips ---------------- */
@@ -214,12 +233,12 @@
       var tot = totalCount(), dn = doneCount(), pct = tot ? Math.round(dn / tot * 100) : 0;
       var h = '<div class="gm-ringbox"><div class="gm-ring" style="--p:' + pct + '%"><span>' + pct + '%</span></div>' +
         '<div class="gm-ringtxt"><b>' + T("已收集") + " " + dn + " / " + tot + "</b>" +
-        esc(T("进度仅保存在本机（localStorage），按应用内点位统计，不等于游戏内 100% 完成度。")) + "</div></div>";
+        esc(T("进度仅保存在本机，按应用内点位统计，不等于游戏内 100% 完成度。")) + "</div></div>";
       h += layers().map(function (l) {
         var d = layerDone(l.id), n = l.markers.length, pc = n ? Math.round(d / n * 100) : 0;
         return '<div class="gm-progrow"><div class="top"><span><img class="gm-taxi" src="' + esc(l.icon) + '" alt=""> ' + esc(l.name) + '</span><span>' + d + " / " + n + " · " + pc + '%</span></div><div class="gm-bar2"><i style="width:' + pc + "%;--c:" + esc(l.color) + '"></i></div></div>';
       }).join("");
-      h += '<div class="gm-pnote">' + esc(T("说明：本页点位仅涵盖《侠盗猎车手V》单机剧情模式；「猴子马赛克」属于增强版新增收集品，原版无此项。UFO 与奇力耶德山谜团属于探索彩蛋，不计入游戏内 100% 完成度。")) + "</div>";
+      h += '<div class="gm-pnote">' + esc(T("说明：本页点位仅涵盖《侠盗猎车手V》单机剧情模式；「猴子马赛克」属于增强版新增收集品，原版无此项。飞碟与奇力耶德山谜团属于探索彩蛋，不计入游戏内 100% 完成度。")) + "</div>";
       h += '<button class="gm-btn danger" data-gact2="reset" type="button">' + esc(T("清空本机地图进度")) + "</button>";
       body.innerHTML = h;
       return;
@@ -285,6 +304,7 @@
     var d = D();
     if (!d.layers || !d.layers.length) return;
     loadState();
+    renderPlaces();
 
     var back = $("gtaBack");
     if (back) back.addEventListener("click", close);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
-<meta name="app-version" content="3.2.0.1">
+<meta name="app-version" content="3.2.0.2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="个人游戏助手">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -655,6 +655,10 @@ input,textarea{font-family:inherit;color:inherit}
 .gm-stage:active{cursor:grabbing}
 .gm-inner{position:absolute;left:0;top:0;width:4096px;height:4096px;transform-origin:0 0;will-change:transform}
 .gm-inner img{width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+.gm-places{position:absolute;inset:0;pointer-events:none;overflow:hidden;line-height:1}
+.gm-places span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-weight:700;color:#4a5763;letter-spacing:.06em;text-shadow:0 0 2px rgba(255,255,255,.92),0 0 5px rgba(255,255,255,.8),0 0 9px rgba(255,255,255,.55);opacity:.88;display:none}
+.gm-places span.t1{font-size:1.18em;color:#3d4954}
+.gm-places.t1on span.t1,.gm-places.t2on span.t2{display:block}
 .gmk{position:absolute;width:21px;height:21px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--inv,1));transform-origin:center;transition:opacity .15s;line-height:0}
 .gmk img{width:21px;height:21px;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 1px 2px rgba(0,0,0,.85))}
 .gmk.done img{opacity:.34;filter:grayscale(.6) drop-shadow(0 0 1.5px #000)}
@@ -844,6 +848,7 @@ input,textarea{font-family:inherit;color:inherit}
     <div class="gm-stage" id="gtaStage">
       <div class="gm-inner" id="gtaInner">
         <img id="gtaImg" src="data/gta5map/map.jpg" alt="" draggable="false">
+        <div class="gm-places" id="gtaLabels"></div>
         <div id="gtaMarkers"></div>
       </div>
       <div class="gm-zoom">
@@ -1238,7 +1243,7 @@ input,textarea{font-family:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <div class="mini" style="margin:20px 0 8px">v3.2.0.1 · 离线可用</div>
+      <div class="mini" style="margin:20px 0 8px">v3.2.0.2 · 离线可用</div>
     </div>
   </section>
 
@@ -1251,20 +1256,20 @@ input,textarea{font-family:inherit;color:inherit}
 <script src="data/markers.js"></script>
 <script src="data/i18n-names.js"></script>
 <script src="data/totk.js"></script>
-<script src="data/games.js?v=3.2.0.1"></script>
-<script src="data/wiki.js?v=3.2.0.1"></script>
-<script src="data/delta-maps.js?v=3.2.0.1"></script>
-<script src="data/delta.js?v=3.2.0.1"></script>
-<script src="data/gta5-map.js?v=3.2.0.1"></script>
-<script src="data/gta-legacy-maps.js?v=3.2.0.1"></script>
+<script src="data/games.js?v=3.2.0.2"></script>
+<script src="data/wiki.js?v=3.2.0.2"></script>
+<script src="data/delta-maps.js?v=3.2.0.2"></script>
+<script src="data/delta.js?v=3.2.0.2"></script>
+<script src="data/gta5-map.js?v=3.2.0.2"></script>
+<script src="data/gta-legacy-maps.js?v=3.2.0.2"></script>
 <script src="storage.js?v=1.2.0"></script>
 <script src="i18n.js"></script>
 <script src="legal.js?v=1.2.0"></script>
 <script src="app.js"></script>
-<script src="library.js?v=3.2.0.1"></script>
-<script src="delta.js?v=3.2.0.1"></script>
-<script src="gta-map.js?v=3.2.0.1"></script>
-<script src="gta-legacy-map.js?v=3.2.0.1"></script>
+<script src="library.js?v=3.2.0.2"></script>
+<script src="delta.js?v=3.2.0.2"></script>
+<script src="gta-map.js?v=3.2.0.2"></script>
+<script src="gta-legacy-map.js?v=3.2.0.2"></script>
 <script defer src="cloud-sync.js"></script>
 <script defer src="cloud-self.js?v=5.35"></script>
 <script defer src="update.js?v=1.6.0"></script>

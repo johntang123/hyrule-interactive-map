@@ -1,5 +1,5 @@
 /* 个人游戏助手 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v3.2.0.1";
+const VER = "botw-hyrule-v3.2.0.2";
 const CORE = [
   "./",
   "./index.html",
@@ -118,6 +118,20 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  /* 页面导航（HTML）：网络优先，保证更新后立即拿到新版页面；断网时回退缓存 */
+  if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") >= 0) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(VER).then((c) => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")))
+    );
+    return;
+  }
 
   e.respondWith(
     caches.match(req).then((hit) => {

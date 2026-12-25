@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 55,
-  "versionName": "3.2.0.1",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.2.0.1.apk",
+  "versionCode": 56,
+  "versionName": "3.2.0.2",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.2.0.2.apk",
   "size": 47178366,
-  "sha256": "17a86aece5e7b1b8a79aaf0add7a14a4cb28b28c536145c61e99cab0129de755",
-  "notes": "历代GTA本地地图全面中文化并升级高清底图（原图4096-6250px）；GTA5点位同步中文化；APK 45.0MB",
-  "publishedAt": "2026-12-25T16:48:21+0800"
+  "sha256": "9b29139e80cc0c2abafb755d89a24070d6e59d255ad5a44330497c0d7eb3b9e0",
+  "notes": "GTA5 本地地图中文化：界面提示与说明去除英文（飞碟/本机存储等）、新增 42 处中文地名标注（大区与街区，随缩放分级显示）；点位品牌文案改中文；发布页缓存改为网络优先",
+  "publishedAt": "2026-12-25T19:48:11+0800"
 }
