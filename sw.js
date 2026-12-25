@@ -1,5 +1,5 @@
 /* 个人游戏助手 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v3.0.2";
+const VER = "botw-hyrule-v3.0.3";
 const CORE = [
   "./",
   "./index.html",

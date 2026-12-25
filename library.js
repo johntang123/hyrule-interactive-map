@@ -229,7 +229,7 @@
     var isMain = kind === "main";
     var search = [q.t, q.ch, q.meta, (q.steps || []).join(" "), q.reward, q.tip].join(" ").toLowerCase();
     var h = '<article class="wqcard" data-kind="' + kind + '" data-q="' + esc(search) + '">' +
-      '<div class="wqhead"><span class="wqkind ' + kind + '">' + esc(T(isMain ? "主线" : "支线")) + "</span><b>" + esc(q.t) + "</b>" +
+      '<div class="wqhead"><span class="wqkind ' + kind + '">' + esc(T(isMain ? "主线" : (kind === "side" ? "支线" : "随机"))) + "</span><b>" + esc(q.t) + "</b>" +
       (q.ch ? '<span class="wqch">' + esc(q.ch) + "</span>" : "") + "</div>";
     if (q.meta) h += '<div class="wqmeta">' + esc(q.meta) + "</div>";
     h += '<ol class="wqsteps">' + (q.steps || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>";
@@ -240,18 +240,20 @@
 
   function questsHtml(w) {
     var qs = (w && w.quests) || {};
-    var main = qs.main || [], side = qs.side || [];
-    if (!main.length && !side.length) return '<div class="wqempty">' + esc(T("本作暂无任务攻略。")) + "</div>";
+    var main = qs.main || [], side = qs.side || [], rnd = qs.random || [];
+    if (!main.length && !side.length && !rnd.length) return '<div class="wqempty">' + esc(T("本作暂无任务攻略。")) + "</div>";
     var html = "";
     if (qs.note) html += '<div class="wqnote">' + esc(qs.note) + "</div>";
     html += '<div class="wqbar">' +
-      '<button data-qkind="all" class="on">' + esc(T("全部")) + " " + (main.length + side.length) + "</button>" +
+      '<button data-qkind="all" class="on">' + esc(T("全部")) + " " + (main.length + side.length + rnd.length) + "</button>" +
       '<button data-qkind="main">' + esc(T("主线任务")) + " " + main.length + "</button>" +
-      '<button data-qkind="side">' + esc(T("支线任务")) + " " + side.length + "</button></div>" +
+      '<button data-qkind="side">' + esc(T("支线任务")) + " " + side.length + "</button>" +
+      (rnd.length ? '<button data-qkind="random">' + esc(T("随机任务")) + " " + rnd.length + "</button>" : "") + "</div>" +
       '<label class="wqsearch"><input id="wqSearch" type="search" placeholder="' + esc(T("搜索任务 / 章节 / 奖励")) + '" autocomplete="off"></label>' +
       '<div id="wqList">' +
       main.map(function (q) { return questCard(q, "main"); }).join("") +
       side.map(function (q) { return questCard(q, "side"); }).join("") +
+      rnd.map(function (q) { return questCard(q, "random"); }).join("") +
       '</div><div class="wqempty" id="wqEmpty" style="display:none">' + esc(T("没有匹配的任务")) + "</div>";
     return html;
   }
@@ -280,8 +282,8 @@
     $("wikiName").textContent = g.zh;
     $("wikiEn").textContent = g.en + (w ? " · " + w.tag : "");
 
-    var hasQ = !!(w && w.quests && (((w.quests.main || []).length) || ((w.quests.side || []).length)));
-    var qn = hasQ ? ((w.quests.main || []).length + (w.quests.side || []).length) : 0;
+    var hasQ = !!(w && w.quests && (((w.quests.main || []).length) || ((w.quests.side || []).length) || ((w.quests.random || []).length)));
+    var qn = hasQ ? ((w.quests.main || []).length + (w.quests.side || []).length + (w.quests.random || []).length) : 0;
     if (!hasQ && W.tab === "quests") W.tab = "wiki";
     var tabs = $("wikiTabs");
     if (tabs) {

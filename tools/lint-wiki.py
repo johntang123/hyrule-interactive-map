@@ -22,9 +22,10 @@ for p in sorted(glob.glob(os.path.join(BASE, "wiki", "*.json"))):
         qq = d.get("quests") or {}
         m = qq.get("main") or []
         sd = qq.get("side") or []
-        if not m or not sd:
-            print("任务攻略缺少主线或支线", name, "main", len(m), "side", len(sd)); errs += 1
-        for q in m + sd:
+        rd = qq.get("random") or []
+        if not m or not sd or not rd:
+            print("任务攻略缺少主线/支线/随机任务", name, "main", len(m), "side", len(sd), "random", len(rd)); errs += 1
+        for q in m + sd + rd:
             if not q.get("t") or not (q.get("steps") or []):
                 print("任务条目缺标题或步骤", name, q.get("t")); errs += 1
     secs = d.get("sections", [])

@@ -236,6 +236,8 @@
     "任务攻略": "Quest guide",
     "主线": "Main",
     "支线": "Side",
+    "随机": "Random",
+    "随机任务": "Random events",
     "主线任务": "Main quests",
     "支线任务": "Side quests",
     "搜索任务 / 章节 / 奖励": "Search quests / chapters / rewards",

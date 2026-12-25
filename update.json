@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 50,
-  "versionName": "3.0.2",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.0.2.apk",
-  "size": 25229100,
-  "sha256": "886ffbe13ee2d5158fbbfe6817d9d797ade76d74d8df81d87eedbad306ad40f5",
-  "notes": "GTA5新增本地离线交互地图：6144px底图、14类400点位，支持图层开关、缩放平移、点位详情、进度达成率、图鉴查漏与搜索",
-  "publishedAt": "2026-12-25T11:34:51+0800"
+  "versionCode": 51,
+  "versionName": "3.0.3",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.0.3.apk",
+  "size": 28068833,
+  "sha256": "5122c2a6479011cf78501aa6128b9e7329d91bd393121dfdeec531dd621e0f27",
+  "notes": "GTA5地图底图升级8192清晰版并替换官方HUD图标；Wiki扩充支线攻略至23条并新增随机任务18条（共64条任务攻略）",
+  "publishedAt": "2026-12-25T12:17:51+0800"
 }
