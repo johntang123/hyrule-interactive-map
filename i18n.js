@@ -230,7 +230,7 @@
     "进入工具": "Open tool",
     "暂无工具": "No tool yet",
     "没有匹配的作品": "No matching titles",
-    "本应用暂未提供该作的地图工具，仅收录于游戏库。": "This app does not provide a map tool for this title yet; it is listed for reference only.",
+    "本应用暂未提供该作的地图工具，可查看百科与任务攻略。": "No map tool for this title yet; view the wiki and quest guide instead.",
     "查看 Wiki": "View wiki",
     "百科": "Wiki",
     "任务攻略": "Quest guide",

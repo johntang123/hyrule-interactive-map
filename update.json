@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 52,
-  "versionName": "3.0.3.1",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.0.3.1.apk",
-  "size": 28068833,
-  "sha256": "ac8802aa7fe466f547d1977dc60532ce3dc3c20950346fea615435f6bb3d8b22",
-  "notes": "修复GTA5进度面板排版错位：进度行名称左对齐、数值靠右不截断，窄屏不再溢出",
-  "publishedAt": "2026-12-25T12:31:57+0800"
+  "versionCode": 53,
+  "versionName": "3.1.0",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.1.0.apk",
+  "size": 28794681,
+  "sha256": "08a5c4c60cffe6bf6be4a0d802b6543b3e2f7dedf5bcd7b8b52ea0a9f118fc04",
+  "notes": "新增历代GTA单机版11部（GTA1/2/III/VC/Advance/SA/LCS/VCS/IV/CW/VI），游戏库34部；每部配封面、百科Wiki、任务攻略；游戏库共12部GTA单机版",
+  "publishedAt": "2026-12-25T15:26:21+0800"
 }

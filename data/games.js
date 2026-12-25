@@ -10,10 +10,76 @@ window.GAMES = [
     accent: "#5fd28a", tag: "PC"
   },
   {
+    id: "gta1", zh: "侠盗猎车手（单机版）", en: "Grand Theft Auto",
+    year: "1997", date: "1997-10-21", plat: "PC (MS-DOS / Windows) / PS1 / GBC",
+    kind: "main", cat: "single", note: "系列初代 · 俯视犯罪沙盒 · 仅单机剧情", tool: null,
+    accent: "#e0b063", tag: "PC"
+  },
+  {
+    id: "gta2", zh: "侠盗猎车手2（单机版）", en: "Grand Theft Auto 2",
+    year: "1999", date: "1999-10-22", plat: "PC / PS1 / Dreamcast / GBC",
+    kind: "main", cat: "single", note: "未来都市 · 帮派声望 · 仅单机剧情", tool: null,
+    accent: "#e07a5f", tag: "PC"
+  },
+  {
+    id: "gta3", zh: "侠盗猎车手III（单机版）", en: "Grand Theft Auto III",
+    year: "2001", date: "2001-10-22", plat: "PS2 / PC / Xbox / iOS / Android",
+    kind: "main", cat: "single", note: "3D 开放世界开山作 · 仅单机剧情", tool: null,
+    accent: "#6fb7e0", tag: "PS2"
+  },
+  {
+    id: "gtavc", zh: "侠盗猎车手：罪恶都市（单机版）", en: "Grand Theft Auto: Vice City",
+    year: "2002", date: "2002-10-27", plat: "PS2 / PC / Xbox / iOS / Android",
+    kind: "main", cat: "single", note: "1986 罪恶都市 · 仅单机剧情", tool: null,
+    accent: "#e58fb0", tag: "PS2"
+  },
+  {
+    id: "gtaadv", zh: "侠盗猎车手Advance（单机版）", en: "Grand Theft Auto: Advance",
+    year: "2004", date: "2004-10-26", plat: "Game Boy Advance",
+    kind: "spin", cat: "single", note: "掌机外传 · 2000 自由城 · 仅单机剧情", tool: null,
+    accent: "#b0a4e0", tag: "GBA"
+  },
+  {
+    id: "gtasa", zh: "侠盗猎车手：圣安地列斯（单机版）", en: "Grand Theft Auto: San Andreas",
+    year: "2004", date: "2004-10-26", plat: "PS2 / PC / Xbox / iOS / Android",
+    kind: "main", cat: "single", note: "三城一州 · 帮派与人生模拟 · 仅单机剧情", tool: null,
+    accent: "#7fc98f", tag: "PS2"
+  },
+  {
+    id: "gtalcs", zh: "侠盗猎车手：自由城故事（单机版）", en: "Grand Theft Auto: Liberty City Stories",
+    year: "2005", date: "2005-10-24", plat: "PSP / PS2",
+    kind: "spin", cat: "single", note: "掌机外传 · 1998 自由城 · 仅单机剧情", tool: null,
+    accent: "#c9a86f", tag: "PSP"
+  },
+  {
+    id: "gtavcs", zh: "侠盗猎车手：罪恶都市传奇（单机版）", en: "Grand Theft Auto: Vice City Stories",
+    year: "2006", date: "2006-10-31", plat: "PSP / PS2",
+    kind: "spin", cat: "single", note: "掌机外传 · 1984 罪恶都市 · 仅单机剧情", tool: null,
+    accent: "#e08fb8", tag: "PSP"
+  },
+  {
+    id: "gta4", zh: "侠盗猎车手IV（单机版）", en: "Grand Theft Auto IV",
+    year: "2008", date: "2008-04-29", plat: "PS3 / Xbox 360 / PC",
+    kind: "main", cat: "single", note: "HD 时代自由城 · 含 TLAD / TBOGT 单机章节", tool: null,
+    accent: "#8fa8c0", tag: "PS3"
+  },
+  {
+    id: "gtacw", zh: "侠盗猎车手：血战唐人街（单机版）", en: "Grand Theft Auto: Chinatown Wars",
+    year: "2009", date: "2009-03-17", plat: "Nintendo DS / PSP / iOS / Android",
+    kind: "spin", cat: "single", note: "掌机外传 · 俯视自由城 · 仅单机剧情", tool: null,
+    accent: "#e0b84f", tag: "NDS"
+  },
+  {
     id: "gta5", zh: "侠盗猎车手V（单机版）", en: "Grand Theft Auto V",
-    year: "2013", date: "2013-09-17", plat: "PC / PS5 / Xbox Series / PS4 / Xbox One",
-    kind: "main", cat: "single", note: "仅单机剧情模式 · 本地地图 / 32 条任务攻略", tool: "gta5",
+    year: "2013", date: "2013-09-17", plat: "PC / PS5 / Xbox Series / PS4 / Xbox One / PS3 / Xbox 360",
+    kind: "main", cat: "single", note: "仅单机剧情模式 · 本地地图 / 64 条任务攻略", tool: "gta5",
     accent: "#7fc9a0", tag: "PC"
+  },
+  {
+    id: "gta6", zh: "侠盗猎车手VI（单机版）", en: "Grand Theft Auto VI",
+    year: "2026", date: "2026-11-19", plat: "PS5 / Xbox Series X|S",
+    kind: "main", cat: "single", note: "雷奥奈达州双主角 · 仅单机剧情", tool: null,
+    accent: "#e685b5", tag: "PS5"
   },
   {
     id: "botw", zh: "塞尔达传说 旷野之息", en: "Breath of the Wild",

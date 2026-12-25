@@ -135,7 +135,7 @@
     } else {
       go.classList.remove("show");
       go.onclick = null;
-      sheet.querySelector(".ls-hint").textContent = T("本应用暂未提供该作的地图工具，仅收录于游戏库。");
+      sheet.querySelector(".ls-hint").textContent = T("本应用暂未提供该作的地图工具，可查看百科与任务攻略。");
     }
     sheet.classList.add("open");
   }
