@@ -18,6 +18,15 @@ for p in sorted(glob.glob(os.path.join(BASE, "wiki", "*.json"))):
     m = BAD.search(txt)
     if m:
         print("疑似草稿", name, repr(txt[max(0, m.start()-30):m.end()+30])); errs += 1
+    if "quests" in d:
+        qq = d.get("quests") or {}
+        m = qq.get("main") or []
+        sd = qq.get("side") or []
+        if not m or not sd:
+            print("任务攻略缺少主线或支线", name, "main", len(m), "side", len(sd)); errs += 1
+        for q in m + sd:
+            if not q.get("t") or not (q.get("steps") or []):
+                print("任务条目缺标题或步骤", name, q.get("t")); errs += 1
     secs = d.get("sections", [])
     chars = len(re.sub(r'[\s"\[\]{},:]', '', txt))
     if len(secs) < 6 or chars < 1800:

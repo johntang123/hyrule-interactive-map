@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 48,
-  "versionName": "3.0.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.0.0.apk",
-  "size": 23348819,
-  "sha256": "58b1e81c7e4ed5169855a5816618d69600768e819676040e49f15092d3bcc466",
-  "notes": "新增《侠盗猎车手V（单机版）》：单机分类、仅单机剧情模式（不含GTA Online），含官方封面与9章百科Wiki",
-  "publishedAt": "2026-12-25T10:35:35+0800"
+  "versionCode": 49,
+  "versionName": "3.0.1",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.0.1.apk",
+  "size": 23357011,
+  "sha256": "f7a5fbf85a8a150033ced55fe200a738a30ce9f90f2376afc71ecad001bb8a51",
+  "notes": "版本规则调整为四级（基线3.0.0）；Wiki新增任务攻略模块，GTA5收录23条主线与9条支线详细攻略",
+  "publishedAt": "2026-12-25T11:00:02+0800"
 }

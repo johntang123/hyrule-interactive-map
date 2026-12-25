@@ -15,6 +15,7 @@
   };
 
   var S = { cat: "all", kind: "all", q: "", open: null };
+  var W = { g: null, tab: "wiki", kind: "all", q: "" };
   var CATS = { all: "全部", single: "单机", online: "网游", console: "主机" };
 
   function $(id) { return document.getElementById(id); }
@@ -191,46 +192,116 @@
     return h;
   }
 
-  function openWiki(g) {
-    var w = (window.WIKI || {})[g.id];
-    var view = $("wikiView");
-    if (!view) return;
-    closeSheet();
-    $("wikiName").textContent = g.zh;
-    $("wikiEn").textContent = g.en + (w ? " · " + w.tag : "");
-
+  function wikiHtml(g, w) {
     var html = "";
     html += '<div class="wcover" id="wCover"><img alt=""></div>';
-
     if (!w) {
       html += '<p class="wlead">' + esc(T("本作暂无 Wiki 条目。")) + "</p>";
-    } else {
-      html += '<div class="wtagline">' + esc(w.tag) + "</div>";
-      paras(w.lead).forEach(function (p) { html += '<p class="wlead">' + esc(p) + "</p>"; });
-      html += '<div class="wfacts">' + (w.facts || []).map(function (f) {
-        return '<div class="wfact"><span>' + esc(f[0]) + "</span><b>" + esc(f[1]) + "</b></div>";
-      }).join("") + "</div>";
+      return html;
+    }
+    html += '<div class="wtagline">' + esc(w.tag) + "</div>";
+    paras(w.lead).forEach(function (p) { html += '<p class="wlead">' + esc(p) + "</p>"; });
+    html += '<div class="wfacts">' + (w.facts || []).map(function (f) {
+      return '<div class="wfact"><span>' + esc(f[0]) + "</span><b>" + esc(f[1]) + "</b></div>";
+    }).join("") + "</div>";
 
-      var secs = w.sections || [];
-      if (secs.length > 2) {
-        html += '<div class="wtoc"><span>' + esc(T("目录")) + "</span>" +
-          secs.map(function (sec, i) {
-            return '<button data-jump="wsec' + i + '">' + esc(sec.h) + "</button>";
-          }).join("") + "</div>";
-      }
-      secs.forEach(function (sec, i) {
-        html += '<div class="wsec" id="wsec' + i + '"><h3>' + esc(sec.h) + "</h3>" + secBody(sec) + "</div>";
-      });
-      if (w.tips && w.tips.length) {
-        html += '<div class="wtips"><h3>' + esc(T("上手要点")) + "</h3><ul>" +
-          w.tips.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
-      }
+    var secs = w.sections || [];
+    if (secs.length > 2) {
+      html += '<div class="wtoc"><span>' + esc(T("目录")) + "</span>" +
+        secs.map(function (sec, i) {
+          return '<button data-jump="wsec' + i + '">' + esc(sec.h) + "</button>";
+        }).join("") + "</div>";
+    }
+    secs.forEach(function (sec, i) {
+      html += '<div class="wsec" id="wsec' + i + '"><h3>' + esc(sec.h) + "</h3>" + secBody(sec) + "</div>";
+    });
+    if (w.tips && w.tips.length) {
+      html += '<div class="wtips"><h3>' + esc(T("上手要点")) + "</h3><ul>" +
+        w.tips.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
     }
     if (g.tool) {
       html += '<button class="wgo show" id="wGo">' + esc(T(g.tool === "delta" ? "进入专区" : "进入工具")) + "</button>";
     }
+    return html;
+  }
+
+  function questCard(q, kind) {
+    var isMain = kind === "main";
+    var search = [q.t, q.ch, q.meta, (q.steps || []).join(" "), q.reward, q.tip].join(" ").toLowerCase();
+    var h = '<article class="wqcard" data-kind="' + kind + '" data-q="' + esc(search) + '">' +
+      '<div class="wqhead"><span class="wqkind ' + kind + '">' + esc(T(isMain ? "主线" : "支线")) + "</span><b>" + esc(q.t) + "</b>" +
+      (q.ch ? '<span class="wqch">' + esc(q.ch) + "</span>" : "") + "</div>";
+    if (q.meta) h += '<div class="wqmeta">' + esc(q.meta) + "</div>";
+    h += '<ol class="wqsteps">' + (q.steps || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>";
+    if (q.reward) h += '<div class="wqrew"><b>' + esc(T("奖励")) + "</b>" + esc(q.reward) + "</div>";
+    if (q.tip) h += '<div class="wqtip"><b>' + esc(T("提示")) + "</b>" + esc(q.tip) + "</div>";
+    return h + "</article>";
+  }
+
+  function questsHtml(w) {
+    var qs = (w && w.quests) || {};
+    var main = qs.main || [], side = qs.side || [];
+    if (!main.length && !side.length) return '<div class="wqempty">' + esc(T("本作暂无任务攻略。")) + "</div>";
+    var html = "";
+    if (qs.note) html += '<div class="wqnote">' + esc(qs.note) + "</div>";
+    html += '<div class="wqbar">' +
+      '<button data-qkind="all" class="on">' + esc(T("全部")) + " " + (main.length + side.length) + "</button>" +
+      '<button data-qkind="main">' + esc(T("主线任务")) + " " + main.length + "</button>" +
+      '<button data-qkind="side">' + esc(T("支线任务")) + " " + side.length + "</button></div>" +
+      '<label class="wqsearch"><input id="wqSearch" type="search" placeholder="' + esc(T("搜索任务 / 章节 / 奖励")) + '" autocomplete="off"></label>' +
+      '<div id="wqList">' +
+      main.map(function (q) { return questCard(q, "main"); }).join("") +
+      side.map(function (q) { return questCard(q, "side"); }).join("") +
+      '</div><div class="wqempty" id="wqEmpty" style="display:none">' + esc(T("没有匹配的任务")) + "</div>";
+    return html;
+  }
+
+  function applyQuestFilter() {
     var body = $("wikiBody");
-    body.innerHTML = html;
+    if (!body) return;
+    var q = W.q.trim().toLowerCase();
+    var cards = body.querySelectorAll(".wqcard"), shown = 0;
+    Array.prototype.forEach.call(cards, function (c) {
+      var okKind = W.kind === "all" || c.getAttribute("data-kind") === W.kind;
+      var okQ = !q || (c.getAttribute("data-q") || "").indexOf(q) >= 0;
+      var on = okKind && okQ;
+      c.style.display = on ? "" : "none";
+      if (on) shown++;
+    });
+    var emp = $("wqEmpty");
+    if (emp) emp.style.display = shown ? "none" : "";
+  }
+
+  function drawWiki() {
+    var g = W.g;
+    var view = $("wikiView");
+    if (!g || !view) return;
+    var w = (window.WIKI || {})[g.id];
+    $("wikiName").textContent = g.zh;
+    $("wikiEn").textContent = g.en + (w ? " · " + w.tag : "");
+
+    var hasQ = !!(w && w.quests && (((w.quests.main || []).length) || ((w.quests.side || []).length)));
+    var qn = hasQ ? ((w.quests.main || []).length + (w.quests.side || []).length) : 0;
+    if (!hasQ && W.tab === "quests") W.tab = "wiki";
+    var tabs = $("wikiTabs");
+    if (tabs) {
+      if (hasQ) {
+        tabs.innerHTML = '<button data-wtab="wiki"' + (W.tab === "wiki" ? ' class="on"' : "") + ">" + esc(T("百科")) + "</button>" +
+          '<button data-wtab="quests"' + (W.tab === "quests" ? ' class="on"' : "") + ">" + esc(T("任务攻略")) + ' · ' + qn + "</button>";
+      } else {
+        tabs.innerHTML = "";
+      }
+      tabs.onclick = function (e) {
+        var b = e.target.closest("[data-wtab]");
+        if (!b) return;
+        W.tab = b.getAttribute("data-wtab");
+        drawWiki();
+      };
+    }
+
+    var body = $("wikiBody");
+    if (!body) return;
+    body.innerHTML = (W.tab === "quests" && hasQ) ? questsHtml(w) : wikiHtml(g, w);
     body.scrollTop = 0;
 
     Array.prototype.forEach.call(body.querySelectorAll("[data-jump]"), function (b) {
@@ -240,25 +311,51 @@
       });
     });
 
-    /* 封面：优先 webp，再 jpg，都没有就隐藏区块 */
-    var cw = $("wCover"), ci = cw && cw.querySelector("img");
-    if (ci) {
-      ci.dataset.fallback = "";
-      ci.src = coverSrc(g.id, "webp");
-      ci.onerror = function () {
-        if (ci.dataset.fallback !== "jpg") {
-          ci.dataset.fallback = "jpg";
-          ci.src = "data/covers/" + g.id + ".jpg";
-        } else {
-          cw.classList.add("none");
-        }
-      };
+    if (W.tab === "quests" && hasQ) {
+      Array.prototype.forEach.call(body.querySelectorAll("[data-qkind]"), function (b) {
+        b.addEventListener("click", function () {
+          W.kind = b.getAttribute("data-qkind");
+          Array.prototype.forEach.call(body.querySelectorAll("[data-qkind]"), function (x) {
+            x.classList.toggle("on", x === b);
+          });
+          applyQuestFilter();
+        });
+      });
+      var sq = $("wqSearch");
+      if (sq) sq.addEventListener("input", function () { W.q = sq.value; applyQuestFilter(); });
+      W.q = "";
+      applyQuestFilter();
+    } else {
+      /* 封面：优先 webp，再 jpg，都没有就隐藏区块 */
+      var cw = $("wCover"), ci = cw && cw.querySelector("img");
+      if (ci) {
+        ci.dataset.fallback = "";
+        ci.src = coverSrc(g.id, "webp");
+        ci.onerror = function () {
+          if (ci.dataset.fallback !== "jpg") {
+            ci.dataset.fallback = "jpg";
+            ci.src = "data/covers/" + g.id + ".jpg";
+          } else {
+            cw.classList.add("none");
+          }
+        };
+      }
+      var go2 = $("wGo");
+      if (go2) go2.onclick = function () { closeWiki(); enter(g.tool); };
     }
-    var go2 = $("wGo");
-    if (go2) go2.onclick = function () { closeWiki(); enter(g.tool); };
+  }
 
+  function openWiki(g) {
+    var view = $("wikiView");
+    if (!view) return;
+    closeSheet();
+    W.g = g;
+    W.tab = "wiki";
+    W.kind = "all";
+    W.q = "";
     view.classList.add("open");
     view.dataset.game = g.id;
+    drawWiki();
   }
 
   function closeWiki() {
@@ -384,9 +481,22 @@
     render();
     bind();
     /* 无 game 参数即为一级页面：直接展示游戏库 */
-    var g = null;
-    try { g = new URLSearchParams(location.search).get("game"); } catch (e) { /* 忽略 */ }
+    var g = null, wk = null, wt = null;
+    try {
+      var qs = new URLSearchParams(location.search);
+      g = qs.get("game");
+      wk = qs.get("wiki");
+      wt = qs.get("wtab");
+    } catch (e) { /* 忽略 */ }
     if (!g) show();
+    if (wk) {
+      var wg = (window.GAMES || []).filter(function (x) { return x.id === wk; })[0];
+      if (wg) {
+        show();
+        openWiki(wg);
+        if (wt === "quests") { W.tab = "quests"; drawWiki(); }
+      }
+    }
   }
 
   window.Library = {

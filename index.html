@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
-<meta name="app-version" content="3.0.0">
+<meta name="app-version" content="3.0.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="个人游戏助手">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -460,6 +460,31 @@ input,textarea{font-family:inherit;color:inherit}
 .wcover{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);margin-bottom:14px}
 .wcover img{display:block;width:100%;height:clamp(150px,26vh,230px);object-fit:cover;object-position:center 35%}
 .wcover.none{display:none}
+.wtabs{display:flex;gap:6px;padding:0 14px 8px;flex:0 0 auto;flex-wrap:wrap}
+.wtabs:empty{display:none}
+.wtabs button{height:30px;padding:0 13px;border-radius:9px;font-size:12px;color:var(--txt-3);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);cursor:pointer;white-space:nowrap}
+.wtabs button.on{color:#06140d;background:linear-gradient(135deg,#42e2ff,#a7e9ff);border-color:transparent;font-weight:600}
+.wqnote{font-size:11px;line-height:1.75;color:var(--txt-3);background:rgba(66,226,255,.05);border:1px solid rgba(66,226,255,.14);border-radius:10px;padding:9px 11px;margin:0 0 10px}
+.wqbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.wqbar button{height:29px;padding:0 11px;border-radius:8px;font-size:11.5px;color:var(--txt-3);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);cursor:pointer}
+.wqbar button.on{color:#bfe9ff;border-color:rgba(66,226,255,.5);background:rgba(66,226,255,.12);font-weight:600}
+.wqsearch{display:flex;align-items:center;height:36px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);padding:0 11px;margin-bottom:10px}
+.wqsearch input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--txt);font-size:12.5px}
+.wqcard{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:12px 13px;margin-bottom:10px}
+.wqhead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.wqhead b{font-family:var(--serif);font-size:14px;color:#eef8ff;letter-spacing:.02em}
+.wqkind{font-size:10px;padding:2px 7px;border-radius:6px;border:1px solid;white-space:nowrap}
+.wqkind.main{color:#ffd166;border-color:rgba(255,209,102,.45);background:rgba(255,209,102,.1)}
+.wqkind.side{color:#9ff0bd;border-color:rgba(95,210,138,.4);background:rgba(95,210,138,.1)}
+.wqch{font-size:10.5px;color:var(--txt-3);font-family:var(--mono);margin-left:auto}
+.wqmeta{font-size:11px;color:var(--txt-3);line-height:1.7;margin-bottom:5px}
+.wqsteps{margin:5px 0 7px;padding-left:19px}
+.wqsteps li{font-size:12.5px;line-height:1.85;color:var(--txt-2);margin-bottom:2px}
+.wqrew{font-size:11.5px;line-height:1.75;color:#bfe9ff;background:rgba(66,226,255,.06);border-left:2px solid rgba(66,226,255,.45);padding:5px 9px;border-radius:0 7px 7px 0;margin-top:6px}
+.wqrew b{color:#eef8ff;margin-right:6px;font-weight:600}
+.wqtip{font-size:11px;line-height:1.75;color:var(--txt-3);margin-top:6px}
+.wqtip b{color:var(--txt-2);margin-right:5px}
+.wqempty{font-size:12px;color:var(--txt-3);text-align:center;padding:26px 0}
 .wtagline{font-family:var(--serif);font-size:16px;line-height:1.7;letter-spacing:.02em;margin:2px 0 12px;color:#eaf4fb}
 .wlead{font-size:13px;line-height:1.85;color:var(--txt-2);margin:0 0 14px}
 .wfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:18px}
@@ -719,6 +744,7 @@ input,textarea{font-family:inherit;color:inherit}
       </button>
       <div class="wtitle"><b id="wikiName"></b><span id="wikiEn"></span></div>
     </div>
+    <div class="wtabs" id="wikiTabs"></div>
     <div id="wikiBody"></div>
   </section>
 
@@ -1055,7 +1081,7 @@ input,textarea{font-family:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <div class="mini" style="margin:20px 0 8px">v3.0.0 · 离线可用</div>
+      <div class="mini" style="margin:20px 0 8px">v3.0.1 · 离线可用</div>
     </div>
   </section>
 
@@ -1068,16 +1094,16 @@ input,textarea{font-family:inherit;color:inherit}
 <script src="data/markers.js"></script>
 <script src="data/i18n-names.js"></script>
 <script src="data/totk.js"></script>
-<script src="data/games.js?v=3.0.0"></script>
-<script src="data/wiki.js?v=3.0.0"></script>
-<script src="data/delta-maps.js?v=3.0.0"></script>
-<script src="data/delta.js?v=3.0.0"></script>
+<script src="data/games.js?v=3.0.1"></script>
+<script src="data/wiki.js?v=3.0.1"></script>
+<script src="data/delta-maps.js?v=3.0.1"></script>
+<script src="data/delta.js?v=3.0.1"></script>
 <script src="storage.js?v=1.2.0"></script>
 <script src="i18n.js"></script>
 <script src="legal.js?v=1.2.0"></script>
 <script src="app.js"></script>
-<script src="library.js?v=3.0.0"></script>
-<script src="delta.js?v=3.0.0"></script>
+<script src="library.js?v=3.0.1"></script>
+<script src="delta.js?v=3.0.1"></script>
 <script defer src="cloud-sync.js"></script>
 <script defer src="cloud-self.js?v=5.35"></script>
 <script defer src="update.js?v=1.6.0"></script>
