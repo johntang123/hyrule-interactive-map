@@ -10,6 +10,12 @@ window.GAMES = [
     accent: "#5fd28a", tag: "PC"
   },
   {
+    id: "gta5", zh: "侠盗猎车手V（单机版）", en: "Grand Theft Auto V",
+    year: "2013", date: "2013-09-17", plat: "PC / PS5 / Xbox Series / PS4 / Xbox One",
+    kind: "main", cat: "single", note: "仅收录单机剧情模式 · 洛圣都三主角", tool: null,
+    accent: "#7fc9a0", tag: "PC"
+  },
+  {
     id: "botw", zh: "塞尔达传说 旷野之息", en: "Breath of the Wild",
     year: "2017", date: "2017-03-03", plat: "Switch / Switch 2",
     kind: "main", cat: "console", note: "开放世界原点", tool: "botw", accent: "#e0a644"
