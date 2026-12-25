@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 53,
-  "versionName": "3.1.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.1.0.apk",
-  "size": 28794681,
-  "sha256": "08a5c4c60cffe6bf6be4a0d802b6543b3e2f7dedf5bcd7b8b52ea0a9f118fc04",
-  "notes": "新增历代GTA单机版11部（GTA1/2/III/VC/Advance/SA/LCS/VCS/IV/CW/VI），游戏库34部；每部配封面、百科Wiki、任务攻略；游戏库共12部GTA单机版",
-  "publishedAt": "2026-12-25T15:26:21+0800"
+  "versionCode": 54,
+  "versionName": "3.2.0",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.2.0.apk",
+  "size": 37126782,
+  "sha256": "7742c4f08f946c5647c36d9e72fdf88a8984b31f0be9455c2a2bf2eec35b0e6d",
+  "notes": "GTA仅保留7部PC版（移除无PC版5部）；GTA1/2/III/VC/SA/IV新增本地离线地图（12子图/37层/3188点位），库共29部",
+  "publishedAt": "2026-12-25T15:52:00+0800"
 }

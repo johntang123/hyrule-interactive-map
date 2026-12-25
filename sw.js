@@ -1,5 +1,5 @@
 /* 个人游戏助手 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v3.1.0";
+const VER = "botw-hyrule-v3.2.0";
 const CORE = [
   "./",
   "./index.html",
@@ -17,6 +17,20 @@ const CORE = [
   "./gta-map.js",
   "./data/gta5-map.js",
   "./data/gta5map/map.jpg",
+  "./gta-legacy-map.js",
+  "./data/gta-legacy-maps.js",
+  "./data/gta-legacy/gta1-liberty.webp",
+  "./data/gta-legacy/gta1-sanandreas.webp",
+  "./data/gta-legacy/gta1-vicecity.webp",
+  "./data/gta-legacy/gta2-downtown.webp",
+  "./data/gta-legacy/gta2-industrial.webp",
+  "./data/gta-legacy/gta2-residential.webp",
+  "./data/gta-legacy/gta3-city.webp",
+  "./data/gta-legacy/gtavc-city.webp",
+  "./data/gta-legacy/gtasa-state.webp",
+  "./data/gta-legacy/gtasa-ls.webp",
+  "./data/gta-legacy/gtasa-sf.webp",
+  "./data/gta-legacy/gta4-city.webp",
   "./data/games.js",
   "./data/delta.js",
   "./data/delta-maps.js",

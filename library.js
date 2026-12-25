@@ -16,6 +16,8 @@
 
   var S = { cat: "all", kind: "all", q: "", open: null };
   var W = { g: null, tab: "wiki", kind: "all", q: "" };
+  var GTA_MAP_TOOLS = { gta1: 1, gta2: 1, gta3: 1, gtavc: 1, gtasa: 1, gta4: 1, gta5: 1 };
+  function isGtaMap(t) { return !!GTA_MAP_TOOLS[t]; }
   var CATS = { all: "全部", single: "单机", online: "网游", console: "主机" };
 
   function $(id) { return document.getElementById(id); }
@@ -128,7 +130,7 @@
 
     var go = sheet.querySelector("#libGo");
     if (g.tool) {
-      go.textContent = T(g.tool === "delta" ? "进入专区" : (g.tool === "gta5" ? "打开地图" : "进入工具"));
+      go.textContent = T(g.tool === "delta" ? "进入专区" : (isGtaMap(g.tool) ? "打开地图" : "进入工具"));
       go.classList.add("show");
       go.onclick = function () { enter(g.tool); };
       sheet.querySelector(".ls-hint").textContent = "";
@@ -220,7 +222,7 @@
         w.tips.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
     }
     if (g.tool) {
-      html += '<button class="wgo show" id="wGo">' + esc(T(g.tool === "delta" ? "进入专区" : (g.tool === "gta5" ? "打开地图" : "进入工具"))) + "</button>";
+      html += '<button class="wgo show" id="wGo">' + esc(T(g.tool === "delta" ? "进入专区" : (isGtaMap(g.tool) ? "打开地图" : "进入工具"))) + "</button>";
     }
     return html;
   }
@@ -377,6 +379,11 @@
     if (tool === "gta5") {
       closeSheet();
       if (window.GtaMap) { window.GtaMap.open(); return; }
+    }
+    if (isGtaMap(tool) && window.GtaLegacyMap) {
+      closeSheet();
+      window.GtaLegacyMap.open(tool);
+      return;
     }
     var u = new URL(location.href);
     u.searchParams.set("game", tool);

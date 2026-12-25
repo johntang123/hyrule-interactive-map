@@ -7,11 +7,11 @@
 | 10 部商业作品 | 已内置 | 任天堂美区商店页 `og:image`（360 宽，jpg） |
 | 11 部经典库作品 | 已内置 | 人工补充的原平台盒装封面（webp/jpg 混用） |
 | 三角洲行动 / GTA5 | 已内置 | 官方宣传图 / Steam 官方商店头图（jpg） |
-| 历代 GTA 11 部 | 已内置 | gta.wiki 原平台盒装封面（420×518 JPG；id：gta1、gta2、gta3、gtavc、gtaadv、gtasa、gtalcs、gtavcs、gta4、gtacw、gta6） |
+| 历代 GTA 6 部（PC 版） | 已内置 | gta.wiki 原平台盒装封面（420×518 JPG；id：gta1、gta2、gta3、gtavc、gtasa、gta4；GTA V 沿用 Steam 头图） |
 
 补入的 11 部：`loz` 初代（金色卡带）、`zelda2` 林克的冒险、`altp` 众神的三角力量、`dx` 织梦岛 DX、`ooa` 大地之章、`oos` 时空之章、`oot64` 时之笛 N64、`mm` 姆吉拉的假面、`fsa` 四支剑、`tmc` 缩小帽、`ww` 风之律动。原始备选图归档在 `raw/covers/`，不随应用打包。
 
-前端按 `{id}.webp` → `{id}.jpg` 顺序探测，都没有才回退占位块。当前共 34 部作品封面（`gta5.jpg` 与历代 GTA 11 张 `gt*.jpg` 为 2026-12 新增）。
+前端按 `{id}.webp` → `{id}.jpg` 顺序探测，都没有才回退占位块。当前共 29 部作品封面（含 `gta5.jpg` 与 6 张 PC 版历代 GTA 盒装封面）。
 
 ## 如何补齐
 
