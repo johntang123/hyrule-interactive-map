@@ -10,6 +10,12 @@ window.GAMES = [
     accent: "#5fd28a", tag: "PC"
   },
   {
+    id: "genshin", zh: "原神", en: "Genshin Impact",
+    year: "2020", date: "2020-09-28", plat: "PC / iOS / Android / PS5 / Xbox Series X|S",
+    kind: "online", cat: "online", note: "开放世界 · 七元素 · Wiki / 任务攻略", tool: null,
+    accent: "#6fd0c8", tag: "PC"
+  },
+  {
     id: "gta1", zh: "侠盗猎车手（单机版）", en: "Grand Theft Auto",
     year: "1997", date: "1997-10-21", plat: "PC (MS-DOS / Windows) / PS1 / GBC",
     kind: "main", cat: "single", note: "本地地图 · 仅单机剧情 · Wiki / 任务攻略", tool: "gta1",
