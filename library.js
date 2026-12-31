@@ -17,7 +17,9 @@
   var S = { cat: "all", kind: "all", q: "", open: null };
   var W = { g: null, tab: "wiki", kind: "all", q: "" };
   var GTA_MAP_TOOLS = { gta1: 1, gta2: 1, gta3: 1, gtavc: 1, gtasa: 1, gta4: 1, gta5: 1 };
+  var OTHER_MAP_TOOLS = { genshin: 1 };
   function isGtaMap(t) { return !!GTA_MAP_TOOLS[t]; }
+  function isMapTool(t) { return isGtaMap(t) || !!OTHER_MAP_TOOLS[t]; }
   var CATS = { all: "全部", single: "单机", online: "网游", console: "主机" };
 
   function $(id) { return document.getElementById(id); }
@@ -130,7 +132,7 @@
 
     var go = sheet.querySelector("#libGo");
     if (g.tool) {
-      go.textContent = T(g.tool === "delta" ? "进入专区" : (isGtaMap(g.tool) ? "打开地图" : "进入工具"));
+      go.textContent = T(g.tool === "delta" ? "进入专区" : (isMapTool(g.tool) ? "打开地图" : "进入工具"));
       go.classList.add("show");
       go.onclick = function () { enter(g.tool); };
       sheet.querySelector(".ls-hint").textContent = "";
@@ -375,6 +377,10 @@
   function enter(tool) {
     if (tool === "delta") {
       if (window.Delta) { window.Delta.open(); return; }
+    }
+    if (tool === "genshin") {
+      closeSheet();
+      if (window.GenshinMap) { window.GenshinMap.open(); return; }
     }
     if (tool === "gta5") {
       closeSheet();

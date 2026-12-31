@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 57,
-  "versionName": "3.3.0",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.3.0.apk",
-  "size": 47223502,
-  "sha256": "9fb28ab8cafeb74fed5e6a4c2640f9524f1e59090b01c782c1c6742b4094633b",
-  "notes": "新增《原神》作品：封面、百科 Wiki（8 章、约 7,000 字）与任务攻略 14 条（主线 7 + 支线 7）；游戏库 30 部（21 塞尔达 + 三角洲行动 + 原神 + 7 部 PC 版 GTA）",
-  "publishedAt": "2026-12-31T19:14:01+0800"
+  "versionCode": 58,
+  "versionName": "3.3.1",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.3.1.apk",
+  "size": 49685918,
+  "sha256": "0499ac285d0eedd659b642d6cf250a0338e7626a81f422c5f87ea55fed2ffe44",
+  "notes": "新增《原神》分层本地地图：7 个分层（提瓦特大地图/渊下宫/层岩巨渊地下矿区/旧日之海/远古圣山/空之神殿/霜月）、40 图层、4080 点位；支持分层切换、图层、进度、图鉴与搜索",
+  "publishedAt": "2026-12-31T20:07:34+0800"
 }

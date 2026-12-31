@@ -12,7 +12,7 @@ window.GAMES = [
   {
     id: "genshin", zh: "原神", en: "Genshin Impact",
     year: "2020", date: "2020-09-28", plat: "PC / iOS / Android / PS5 / Xbox Series X|S",
-    kind: "online", cat: "online", note: "开放世界 · 七元素 · Wiki / 任务攻略", tool: null,
+    kind: "online", cat: "online", note: "分层地图 · 七元素 · Wiki / 任务攻略", tool: "genshin",
     accent: "#6fd0c8", tag: "PC"
   },
   {
