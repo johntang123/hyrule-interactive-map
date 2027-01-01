@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
-<meta name="app-version" content="3.3.1">
+<meta name="app-version" content="3.4.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="个人游戏助手">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -626,9 +626,10 @@ input,textarea{font-family:inherit;color:inherit}
 #gtaLegacyView{position:absolute;top:0;right:0;bottom:0;left:0;z-index:66;display:none;flex-direction:column;background:#071018}
 #gtaLegacyView.open{display:flex}
 #gtaLegacyView .gm-stage{background:#04121c}
-#genshinMapView{position:absolute;top:0;right:0;bottom:0;left:0;z-index:66;display:none;flex-direction:column;background:#071018}
-#genshinMapView.open{display:flex}
-#genshinMapView .gm-stage{background:#08131c}
+#genshinMapView,#starrailMapView{position:absolute;top:0;right:0;bottom:0;left:0;z-index:66;display:none;flex-direction:column;background:#071018}
+#genshinMapView.open,#starrailMapView.open{display:flex}
+#genshinMapView .gm-stage,#starrailMapView .gm-stage{background:#08131c}
+#starrailMapView .gm-top{max-height:52vh;overflow-y:auto}
 .gm-chip .ys-sub{opacity:.62;font-size:9px;margin-left:1px}
 #glMaps{flex:0 0 auto}
 .gl-gi{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-style:normal;font-size:10px;line-height:1;font-weight:600;color:var(--c,#9fe0ff);border:1px solid var(--c,#9fe0ff);background:rgba(6,12,18,.86);flex:0 0 18px;font-family:var(--sans);vertical-align:-3px}
@@ -938,6 +939,40 @@ input,textarea{font-family:inherit;color:inherit}
     </div>
   </section>
 
+  <section id="starrailMapView">
+    <div class="gm-top">
+      <div class="gm-bar">
+        <button class="wback" id="srBack" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="wtitle"><b id="srTitle">崩坏：星穹铁道 · 分层地图</b><span id="srSub">大区 · 子图 · 官方分层地图</span></div>
+        <button class="gm-hbtn" id="srProgressBtn" type="button">进度</button>
+        <button class="gm-hbtn" id="srAtlasBtn" type="button">图鉴</button>
+      </div>
+      <div class="gm-chips" id="srGroups"></div>
+      <div class="gm-chips" id="srMaps"></div>
+      <div class="gm-chips" id="srLayers"></div>
+      <div class="gm-searchrow">
+        <input id="srSearch" type="search" placeholder="搜索点位 / 图层" autocomplete="off">
+        <span id="srStat"></span>
+      </div>
+    </div>
+    <div class="gm-stage" id="srStage">
+      <div class="gm-inner" id="srInner" style="width:1024px;height:1024px">
+        <img id="srImg" alt="" draggable="false">
+        <div id="srMarkers"></div>
+      </div>
+      <div class="gm-zoom">
+        <button id="srZoomIn" type="button" aria-label="放大">＋</button>
+        <button id="srZoomOut" type="button" aria-label="缩小">－</button>
+        <button id="srReset" type="button">复位</button>
+      </div>
+      <div class="gm-hint" id="srHint">拖动平移 · 滚轮 / 双指缩放 · 上方切换分层与图层</div>
+    </div>
+    <div class="gm-detail" id="srDetail"></div>
+    <div class="gm-panel" id="srPanel">
+      <div class="gm-panelhead"><b id="srPanelTitle"></b><button class="gm-x" id="srPanelClose" type="button" aria-label="关闭">✕</button></div>
+      <div class="gm-panelbody" id="srPanelBody"></div>
+    </div>
+  </section>
   <section id="wikiView">
     <div class="wbar">
       <button class="wback" id="wikiBack" aria-label="返回">
@@ -1282,7 +1317,7 @@ input,textarea{font-family:inherit;color:inherit}
           </div>
         </div>
       </div>
-      <div class="mini" style="margin:20px 0 8px">v3.3.1 · 离线可用</div>
+      <div class="mini" style="margin:20px 0 8px">v3.4.0 · 离线可用</div>
     </div>
   </section>
 
@@ -1295,22 +1330,24 @@ input,textarea{font-family:inherit;color:inherit}
 <script src="data/markers.js"></script>
 <script src="data/i18n-names.js"></script>
 <script src="data/totk.js"></script>
-<script src="data/games.js?v=3.3.1"></script>
-<script src="data/wiki.js?v=3.3.1"></script>
-<script src="data/delta-maps.js?v=3.3.1"></script>
-<script src="data/delta.js?v=3.3.1"></script>
-<script src="data/gta5-map.js?v=3.3.1"></script>
-<script src="data/gta-legacy-maps.js?v=3.3.1"></script>
+<script src="data/games.js?v=3.4.0"></script>
+<script src="data/wiki.js?v=3.4.0"></script>
+<script src="data/delta-maps.js?v=3.4.0"></script>
+<script src="data/delta.js?v=3.4.0"></script>
+<script src="data/gta5-map.js?v=3.4.0"></script>
+<script src="data/gta-legacy-maps.js?v=3.4.0"></script>
 <script src="storage.js?v=1.2.0"></script>
 <script src="i18n.js"></script>
 <script src="legal.js?v=1.2.0"></script>
 <script src="app.js"></script>
-<script src="library.js?v=3.3.1"></script>
-<script src="delta.js?v=3.3.1"></script>
-<script src="gta-map.js?v=3.3.1"></script>
-<script src="gta-legacy-map.js?v=3.3.1"></script>
-<script src="data/genshin-map.js?v=3.3.1"></script>
-<script src="genshin-map.js?v=3.3.1"></script>
+<script src="library.js?v=3.4.0"></script>
+<script src="delta.js?v=3.4.0"></script>
+<script src="gta-map.js?v=3.4.0"></script>
+<script src="gta-legacy-map.js?v=3.4.0"></script>
+<script src="data/genshin-map.js?v=3.4.0"></script>
+<script src="genshin-map.js?v=3.4.0"></script>
+<script src="data/starrail-map.js?v=3.4.0"></script>
+<script src="starrail-map.js?v=3.4.0"></script>
 <script defer src="cloud-sync.js"></script>
 <script defer src="cloud-self.js?v=5.35"></script>
 <script defer src="update.js?v=1.6.0"></script>

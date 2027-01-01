@@ -274,6 +274,7 @@
     if (window.Delta && window.Delta.close) try { window.Delta.close(); } catch (e) { /* 忽略 */ }
     if (window.GtaLegacyMap && window.GtaLegacyMap.close) try { window.GtaLegacyMap.close(); } catch (e) { /* 忽略 */ }
     if (window.GenshinMap && window.GenshinMap.close) try { window.GenshinMap.close(); } catch (e) { /* 忽略 */ }
+    if (window.StarRailMap && window.StarRailMap.close) try { window.StarRailMap.close(); } catch (e) { /* 忽略 */ }
   }
   function open() {
     var v = $("gtaMapView");

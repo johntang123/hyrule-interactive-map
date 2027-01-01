@@ -16,6 +16,12 @@ window.GAMES = [
     accent: "#6fd0c8", tag: "PC"
   },
   {
+    id: "starrail", zh: "崩坏：星穹铁道", en: "Honkai: Star Rail",
+    year: "2023", date: "2023-04-26", plat: "PC / iOS / Android / PS5",
+    kind: "online", cat: "online", note: "分层地图 · 回合制 · Wiki / 任务攻略", tool: "starrail",
+    accent: "#f0c674", tag: "PC"
+  },
+  {
     id: "gta1", zh: "侠盗猎车手（单机版）", en: "Grand Theft Auto",
     year: "1997", date: "1997-10-21", plat: "PC (MS-DOS / Windows) / PS1 / GBC",
     kind: "main", cat: "single", note: "本地地图 · 仅单机剧情 · Wiki / 任务攻略", tool: "gta1",

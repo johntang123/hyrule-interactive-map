@@ -1536,6 +1536,8 @@
      不再依赖 WebView 历史回退——回退会把页面退回旧状态，造成存档污染。 */
   window.__shellBack = function () {
     try {
+      /* 崩坏：星穹铁道 分层地图 */
+      if (window.StarRailMap && window.StarRailMap.isOpen && window.StarRailMap.isOpen()) { window.StarRailMap.close(); return true; }
       /* 原神分层地图 */
       if (window.GenshinMap && window.GenshinMap.isOpen && window.GenshinMap.isOpen()) { window.GenshinMap.close(); return true; }
       /* 历代 PC 版 GTA 本地地图 */

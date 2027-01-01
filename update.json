@@ -1,10 +1,10 @@
 {
   "app": "hyrule-map",
-  "versionCode": 58,
-  "versionName": "3.3.1",
-  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.3.1.apk",
-  "size": 49685918,
-  "sha256": "0499ac285d0eedd659b642d6cf250a0338e7626a81f422c5f87ea55fed2ffe44",
-  "notes": "新增《原神》分层本地地图：7 个分层（提瓦特大地图/渊下宫/层岩巨渊地下矿区/旧日之海/远古圣山/空之神殿/霜月）、40 图层、4080 点位；支持分层切换、图层、进度、图鉴与搜索",
-  "publishedAt": "2026-12-31T20:07:34+0800"
+  "versionCode": 59,
+  "versionName": "3.4.0",
+  "url": "http://47.96.84.212:18080/download/HyruleMap-v3.4.0.apk",
+  "size": 52653321,
+  "sha256": "13b1b0319a348ef51e7c6842de2246cee61a2662b6da58fedf4aa09d933e7f14",
+  "notes": "新增《崩坏：星穹铁道》作品：9 大区域分层本地地图（177 张子图 / 11 类图层 / 3534 点位）、Wiki 9 章约 9000 字与 17 条任务攻略；游戏库 31 部",
+  "publishedAt": "2027-01-01T10:09:40+0800"
 }

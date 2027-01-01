@@ -1,5 +1,5 @@
 /* 个人游戏助手 · Service Worker —— 离线优先 */
-const VER = "botw-hyrule-v3.3.1";
+const VER = "botw-hyrule-v3.4.0";
 const CORE = [
   "./",
   "./index.html",
@@ -33,6 +33,8 @@ const CORE = [
   "./data/gta-legacy/gta4-city.webp",
   "./genshin-map.js",
   "./data/genshin-map.js",
+  "./starrail-map.js",
+  "./data/starrail-map.js",
   "./data/genshin/teyvat.webp",
   "./data/genshin/enkanomiya.webp",
   "./data/genshin/chasm.webp",

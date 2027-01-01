@@ -17,7 +17,7 @@
   var S = { cat: "all", kind: "all", q: "", open: null };
   var W = { g: null, tab: "wiki", kind: "all", q: "" };
   var GTA_MAP_TOOLS = { gta1: 1, gta2: 1, gta3: 1, gtavc: 1, gtasa: 1, gta4: 1, gta5: 1 };
-  var OTHER_MAP_TOOLS = { genshin: 1 };
+  var OTHER_MAP_TOOLS = { genshin: 1, starrail: 1 };
   function isGtaMap(t) { return !!GTA_MAP_TOOLS[t]; }
   function isMapTool(t) { return isGtaMap(t) || !!OTHER_MAP_TOOLS[t]; }
   var CATS = { all: "全部", single: "单机", online: "网游", console: "主机" };
@@ -381,6 +381,10 @@
     if (tool === "genshin") {
       closeSheet();
       if (window.GenshinMap) { window.GenshinMap.open(); return; }
+    }
+    if (tool === "starrail") {
+      closeSheet();
+      if (window.StarRailMap) { window.StarRailMap.open(); return; }
     }
     if (tool === "gta5") {
       closeSheet();
